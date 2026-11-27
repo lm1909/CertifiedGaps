@@ -21,6 +21,10 @@ weaker seed. The proof uses the proved moment inequalities and the chain, never 
 temperature, and covers the rings of 36 to 58 sites from the seed at 36 sites, `β = 49/4`, in one
 step. Its rate `r^{8/17}` at the bridge is checked as `r⁸ z¹⁷ < (1 - z)¹⁷`, since
 `(49/4) / (833/32) = 8/17`.
+
+`small_seed` starts from the ring of 60 sites at `β₀ = 49/2`, whose seed defects
+`models/spin1_small_seed` bounds in exact rationals from twisted traces on rings of at most 12
+sites and the length-120 trial.
 -/
 
 namespace Leaderboard.Records.SpinOneHeisenberg
@@ -44,5 +48,14 @@ theorem temperature_lifting :
     rw [partitionFunction_spectrum]
     exact (spatialMomentBounds β hβ).mono (by norm_num)) _
     Chains.SpinOneHeisenberg.temperature_lifting_valid 8 17
+
+/-- The spin-1 Heisenberg chain, from the small seed at 60 sites (`β₀ = 49/2`) of
+`models/spin1_small_seed`, whose finite inputs are rings of at most 12 sites. -/
+theorem small_seed :
+    Record.Seeded spectrum 60 26068284e-7 (49 / 2) 60 47914768e-9 11257855e-8 :=
+  Record.Seeded.of_chain spectrum (fun β hβ ↦ by
+    rw [partitionFunction_spectrum]
+    exact (spatialMomentBounds β hβ).mono (by norm_num)) _
+    Chains.SpinOneHeisenberg.small_seed_valid
 
 end Leaderboard.Records.SpinOneHeisenberg

@@ -45,4 +45,18 @@ def heisenberg : ChainCertificate where
 
 theorem heisenberg_valid : heisenberg.Valid := by decide +kernel
 
+/-- `spin1-small-seed-bound`: seed `(n₀, β₀) = (60, 49/2)` from
+`data/models/spin1_small_seed/certificate.json`; `log r / β₀ ≥ 0.039107522`. -/
+def small_seed : ChainCertificate where
+  s := [47914768e-9, 29557403e-9, 66001845e-10, 18955983e-11, 10372057e-14, 23996044e-21,
+      1164639e-33, 27131089e-61, 14721921e-114, 43346992e-221, 37579235e-434, 28243979e-860,
+      15954447e-1712, 50908876e-3417, 51834274e-6826]
+  t := [11257855e-8, 47582945e-9, 6021534e-9, 76194877e-12, 11629789e-15, 27050456e-23,
+      14634544e-38, 42833976e-69, 3669499e-129, 26930446e-252, 14504979e-496, 42078884e-985,
+      3541265e-1961, 25081116e-3916, 12581248e-7824]
+  r := 26068284e-7
+  ε := 51834274e-6826
+
+theorem small_seed_valid : small_seed.Valid := by decide +kernel
+
 end Leaderboard.Chains.SpinOneHeisenberg

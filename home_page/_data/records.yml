@@ -169,8 +169,9 @@ challenges:
     need: >-
       The seed calculation on rings of at most 12 sites (error $10^{-3}$) is now
       computer-certified as record `spin1-small-seed-bound` (`code/models/spin1_small_seed/`):
-      $\Delta_L > 0.039036761$ for all even $L \ge 60$. Remaining: check the trace tables
-      inside the Lean 4 kernel, so the bound becomes unconditional (see
+      $\Delta_L > 0.039036761$ for all even $L \ge 60$, and Lean 4 proves $\Delta_L > 0.039107522$
+      from its two seed inequalities. Remaining: check the trace tables inside the Lean 4 kernel,
+      so the bound becomes unconditional (see
       `code/models/lean_seeds`).
     link: code/models/lean_seeds/README.md
 
@@ -233,15 +234,16 @@ records:
     family: spin1-heisenberg
     parameter: 'periodic ring'
     lengths: {L0: 60}
-    bound: {value: "39036761//1000000000", decimal: "0.039036761", display: '\Delta_L > 0.039036761'}
+    bound: {r: "6517071/2500000", beta: "49/2", decimal: "0.039107522", display: '\log(2.6068284)/(49/2)'}
     seed: {n0: 60, beta0: "49/2", text: 'Twisted traces on even rings $n \le 12$ (twists $I, P$) at $\beta = 49/4$ with error $10^{-3}$, temperature-lifted to $\beta_0 = 49/2$; length-120 integer MPS trial'}
     numerical_gap: "0.41048"
-    tier: certified
-    method: 'small seed from rings of at most 12 sites'
+    tier: lean-conditional
+    method: 'small seed from rings of at most 12 sites, 14-step Lean 4 chain'
+    lean: {name: Leaderboard.Records.SpinOneHeisenberg.small_seed, r: "6517071/2500000", beta: "49/2", decimal: "0.039107522"}
     certificate: data/models/spin1_small_seed/certificate.json
     check: code/models/spin1_small_seed/check.jl
-    date: "2026-10-30"
-    pr: 116
+    date: "2026-11-26"
+    pr: null
     contributors: ['lm1909']
     notes: >-
       The finite inputs are the 10 twisted thermal traces on even rings of at most 12 sites at
@@ -250,9 +252,14 @@ records:
       the stored length-120 integer MPS trial. Exact rational replay (design C of
       `code/models/lean_seeds`) bounds the seed defects at $(60, 49/2)$ by
       $p < 0.047914768$ and $q < 0.112578548$; the 9-step rational doubling chain gives
-      $\Delta_L > 39036761/10^9$ for every even $L \ge 60$. The seed uses rings of at most 12
-      sites only, so it is small enough to be checked inside the Lean 4 kernel (open; see
+      $\Delta_L > 39036761/10^9$ for every even $L \ge 60$. The Lean 4 theorem proves the bound
+      shown with a 14-step chain from the same defects rounded up to 8 digits, assuming the two
+      seed inequalities that the certificate proves. The seed uses rings of at most 12 sites
+      only, so it is small enough to be checked inside the Lean 4 kernel (open; see
       `code/models/lean_seeds`).
+    history:
+      - {date: "2026-10-30", decimal: "0.039036761", lengths: 'even L ≥ 60', tier: certified, pr: 116,
+         method: 'small seed from rings of at most 12 sites, 9-step rational chain'}
   # ---------------------------------------------------------------- heisenberg-staggered-field
   - id: staggered-h-1
     family: heisenberg-staggered-field

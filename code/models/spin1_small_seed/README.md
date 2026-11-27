@@ -81,6 +81,12 @@ and dominates the published target $`\log(20)/784`$ (checked as the exact intege
 $`r^{32} > 20`$). The full record is `results/certificate.json` (exact rational strings, source
 hashes, and run metadata).
 
+From the same seed defects (rounded up to 8 digits), the Lean 4 theorem
+`Leaderboard.Records.SpinOneHeisenberg.small_seed` proves the sharper
+$`\Delta_L > \log(2.6068284)/(49/2) > 0.039107522`$ for every even $`L \ge 60`$ with a
+14-step chain, conditional on the two seed inequalities that this certificate proves (the
+leaderboard row shows that bound).
+
 ## Reproduce
 
 From the repository root with Julia 1.12 and `OPENBLAS_NUM_THREADS=1` (times measured on an
