@@ -42,3 +42,18 @@ Route 2 works. At the survey's seed length $n_0 = 128$ cells, $\beta_0 = 175/2$,
 bound is $\Delta_L \ge 0.951567$ for every even $L \ge 128$ cells (exact gap $1$, survey estimate
 $0.932$). The RP factorization in the frame $(H \otimes H)\,\mathrm{CS}$ has two factors with
 entries in $\{0, \pm 1, \pm i\}$ and unit weights.
+
+## Third parameter point: g = 9/10 (2026-11-29)
+
+Point very near the critical point $g = 1$ (exact gap $2(1-g) = 1/5$), closer than $g = 4/5$.
+The closed form serves every $g \ne 1$, so only the `POINTS` entry changes.
+`scripts/scan.jl 9//10 "[256,384]" "60:1//4:200"` (diagnostic, 256-bit intervals) gives $0.1721$
+at $n_0 = 256$ cells, $\beta_0 = 133$, and $0.1806$ at 384 cells; the point
+$(g, n_0, \beta_0) = (9/10, 256, 133)$ was added to `POINTS`.
+
+## Outcome
+
+At $(n_0, \beta_0) = (256, 133)$ cells the certified bound is $\Delta_L \ge 0.172137$ for every
+even $L \ge 256$ cells (exact gap $1/5$, exact chain $0.172042$). The $g = 1/2$ certificate was
+regenerated with the new sources and every certified number in it is identical to the previous
+commit; only its `metadata` source hashes changed.
