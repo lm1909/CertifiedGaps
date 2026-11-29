@@ -36,9 +36,21 @@ Route 2 at $J_x = -1$, $h = 1$, and $J_y \in \{1/4, 1/2, 1\}$, with exact gaps $
 The interval code mirrors `tfim_free_fermions/src/FreeFermions.jl`, including its BigFloat
 precision safeguards (see that model's `METHOD.md`).
 
+## Fourth parameter point: h = 3 (2026-11-29)
+
+The family certified $(J_y, h) \in \{(1/4, 1), (1/2, 1), (1, 1)\}$ at $J_x = -1$. The larger field
+$h = 3$ at $J_y = 1$ (exact gap $2(h - |J_x + J_y|) = 6$) deepens the paramagnetic phase, so the
+defects are far smaller and the bound much closer to the exact gap. The closed form serves every
+admissible $(J_x, J_y, h)$, so the only change is the `POINTS` entry;
+`scripts/scan.jl -1 1 3 "[64,128,256]" "16:1//4:40"` (diagnostic, 256-bit intervals) gives the best
+bound $5.8134$ at $n_0 = 128$, $\beta_0 = 101/4$, the same seed length as the other rows.
+
 ## Outcome
 
-Route 2 works. At $n_0 = 128$ the certified bounds are $\Delta_L \ge 0.43756$ ($J_y = 1/4$),
-$0.91890$ ($J_y = 1/2$) and $1.86496$ ($J_y = 1$) for every even $L \ge 128$, against exact gaps
-$1/2$, $1$ and $2$. Certification takes under a second per point. The interval code mirrors
-`tfim_free_fermions`, including its BigFloat precision safeguards.
+Route 2 works. At $n_0 = 128$ the certified bounds are $\Delta_L \ge 0.43756$ ($J_y = 1/4$, $h = 1$),
+$0.91890$ ($J_y = 1/2$, $h = 1$), $1.86496$ ($J_y = 1$, $h = 1$) and $5.81342$ ($J_y = 1$, $h = 3$)
+for every even $L \ge 128$, against exact gaps $1/2$, $1$, $2$ and $6$. Certification takes under a
+second per point. The interval code mirrors `tfim_free_fermions`, including its BigFloat
+precision safeguards. The three pre-existing certificates were regenerated with the new sources
+and every certified number in them is identical to the previous commit; only their `metadata`
+source hashes changed.

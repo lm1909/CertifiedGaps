@@ -1318,6 +1318,22 @@ records:
     date: "2026-10-30"
     pr: 112
     contributors: ['lm1909']
+  - id: xy-Jx-m1-Jy-1-h-3
+    family: xy-field
+    parameter: '$J_x = -1,\\ J_y = 1,\\ h = 3$'
+    params: {Jx: "-1", Jy: "1", h: "3"}
+    lengths: {L0: 128}
+    bound: {value: "6545326259787871//1125899906842624", decimal: "5.813417"}
+    seed: {n0: 128, beta0: "101/4", text: 'Free-fermion closed form for $Z_L$ in 512-bit interval arithmetic'}
+    numerical_gap: "6"
+    tier: certified
+    method: 'free-fermion closed form, interval arithmetic'
+    certificate: data/models/xy_field/certificate_Jxm1_1_Jy1_1_h3_1.json.gz
+    check: code/models/xy_field/check.jl
+    date: "2026-11-29"
+    pr: null
+    contributors: ['lm1909']
+    notes: 'Larger field $h = 3$ at $J_y = 1$; the exact gap is $2(h - |J_x + J_y|) = 6$'
   # ---------------------------------------------------------------- cluster
   - id: cluster-g-1-2
     family: cluster
