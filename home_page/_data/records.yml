@@ -1273,6 +1273,21 @@ records:
     contributors: ['lm1909']
     notes: 'Floating-point survey estimate before certification: 0.178 at $(384, 161)$'
   # ---------------------------------------------------------------- xy-field
+  - id: xy-Jx-m1-Jy-1-2-h-2
+    family: xy-field
+    parameter: '$J_x = -1,\ J_y = 1,\ h = 2$'
+    params: {Jx: "-1", Jy: "1", h: "2"}
+    lengths: {L0: 128}
+    bound: {value: "8646277553609281/2251799813685248", decimal: "3.839718"}
+    seed: {n0: 128, beta0: "28", text: 'Free-fermion closed form for $Z_L$ in 512-bit interval arithmetic'}
+    numerical_gap: "4"
+    tier: certified
+    method: 'free-fermion closed form, interval arithmetic'
+    certificate: data/models/xy_field/certificate_Jxm1_1_Jy1_1_h2_1.json.gz
+    check: code/models/xy_field/check.jl
+    date: "2026-11-29"
+    pr: null
+    contributors: ['lm1909']
   - id: xy-Jx-m1-Jy-1-4-h-1
     family: xy-field
     parameter: '$J_x = -1,\ J_y = 1/4,\ h = 1$'

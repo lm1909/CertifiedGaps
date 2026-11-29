@@ -1,16 +1,18 @@
 # XY chain in a field (free fermions)
 
-**Certified at three points of the paramagnetic phase with $J_x J_y < 0$.** For $J_x = -1$,
-$h = 1$ and $J_y \in \{1/4, 1/2, 1\}$, every even periodic ring of $L \ge 128$ sites has a unique
-ground state and a spectral gap at least the interval bound below, within $`6.8\text{–}12.5\%`$ of the
-exact gap $2(h - |J_x + J_y|)$. The partition functions of the 128- and 256-site seed rings come
-from the free-fermion closed form, enclosed in 512-bit BigFloat interval arithmetic.
+**Certified at four points of the paramagnetic phase with $J_x J_y < 0$.** For $J_x = -1$ and
+$(J_y, h) \in \{(1/4, 1), (1/2, 1), (1, 1), (1, 2)\}$, every even periodic ring of $L \ge 128$ sites
+has a unique ground state and a spectral gap at least the interval bound below, within
+$`4.0\text{–}12.5\%`$ of the exact gap $2(h - |J_x + J_y|)$. The partition functions of the
+128- and 256-site seed rings come from the free-fermion closed form, enclosed in 512-bit
+BigFloat interval arithmetic.
 
 | parameter $(J_x, J_y, h)$ | seed $(n_0, \beta_0)$ | certified gap $\ge$ | lengths covered |
 |---|---|---:|---|
 | $(-1,\ 1/4,\ 1)$ | $(128,\ 189/4)$ | $0.43756$ (exact gap $1/2$) | every even $L \ge 128$ |
 | $(-1,\ 1/2,\ 1)$ | $(128,\ 157/4)$ | $0.91890$ (exact gap $1$) | every even $L \ge 128$ |
 | $(-1,\ 1,\ 1)$ | $(128,\ 121/4)$ | $1.86496$ (exact gap $2$) | every even $L \ge 128$ |
+| $(-1,\ 1,\ 2)$ | $(128,\ 28)$ | $3.83971$ (exact gap $4$) | every even $L \ge 128$ |
 
 ## Model
 
@@ -63,9 +65,10 @@ significant digits (exact values in [`results/summary.json`](results/summary.jso
 
 | $J_y$ | $\beta_0$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval bound $\Delta_L \ge$ | exact chain $\Delta_L >$ | exact gap |
 |---|---:|---:|---:|---:|---:|---:|
-| $1/4$ | $189/4$ | $1.3475289 \times 10^{-10}$ | $4.4330057 \times 10^{-10}$ | $0.437562$ | $0.437294$ | $1/2$ |
-| $1/2$ | $157/4$ | $2.3271068 \times 10^{-17}$ | $9.3710855 \times 10^{-17}$ | $0.918905$ | $0.918583$ | $1$ |
-| $1$ | $121/4$ | $2.2848453 \times 10^{-26}$ | $1.4063191 \times 10^{-25}$ | $1.864960$ | $1.864542$ | $2$ |
+| $1/4$ ($h = 1$) | $189/4$ | $1.3475289 \times 10^{-10}$ | $4.4330057 \times 10^{-10}$ | $0.437562$ | $0.437294$ | $1/2$ |
+| $1/2$ ($h = 1$) | $157/4$ | $2.3271068 \times 10^{-17}$ | $9.3710855 \times 10^{-17}$ | $0.918905$ | $0.918583$ | $1$ |
+| $1$ ($h = 1$) | $121/4$ | $2.2848453 \times 10^{-26}$ | $1.4063191 \times 10^{-25}$ | $1.864960$ | $1.864542$ | $2$ |
+| $1$ ($h = 2$) | $28$ | $1.9110094 \times 10^{-48}$ | $8.8934226 \times 10^{-48}$ | $3.839718$ | $3.839266$ | $4$ |
 
 The interval bound is `certified_gap_bound`. The exact chain is `rational_gap_chain` with 6
 doublings on a rounding grid that resolves $\varepsilon^{2^6}$. Smaller seeds give weaker bounds.
@@ -83,6 +86,7 @@ julia --project=code/julia code/models/xy_field/check.jl            # 10 s
 julia --project=code/julia code/models/xy_field/check.jl --full     # 11 s
 julia --project=code/julia code/models/xy_field/test/runtests.jl    # 16 s
 julia --project=code/julia code/models/xy_field/scripts/scan.jl -1 1//2 1 "[128]" "36:1//4:42"
+julia --project=code/julia code/models/xy_field/scripts/scan.jl -1 1 2 "[128]" "4:1//4:28"
 ```
 
 ## What is rigorous

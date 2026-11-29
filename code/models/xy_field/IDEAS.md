@@ -32,13 +32,14 @@ fixes $Z$. The certificates use $J_x = -1$.
 
 ## Choice
 
-Route 2 at $J_x = -1$, $h = 1$, and $J_y \in \{1/4, 1/2, 1\}$, with exact gaps $1/2$, $1$ and $2$.
-The interval code mirrors `tfim_free_fermions/src/FreeFermions.jl`, including its BigFloat
-precision safeguards (see that model's `METHOD.md`).
+Route 2 at $J_x = -1$ and $(J_y, h) \in \{(1/4, 1), (1/2, 1), (1, 1), (1, 2)\}$, with exact gaps
+$1/2$, $1$, $2$ and $4$. The interval code mirrors `tfim_free_fermions/src/FreeFermions.jl`,
+including its BigFloat precision safeguards (see that model's `METHOD.md`).
 
 ## Outcome
 
-Route 2 works. At $n_0 = 128$ the certified bounds are $\Delta_L \ge 0.43756$ ($J_y = 1/4$),
-$0.91890$ ($J_y = 1/2$) and $1.86496$ ($J_y = 1$) for every even $L \ge 128$, against exact gaps
-$1/2$, $1$ and $2$. Certification takes under a second per point. The interval code mirrors
+Route 2 works. At $n_0 = 128$ the certified bounds are $\Delta_L \ge 0.43756$ ($J_y = 1/4$,
+$h = 1$), $0.91890$ ($J_y = 1/2$, $h = 1$), $1.86496$ ($J_y = 1$, $h = 1$) and $3.83971$
+($J_y = 1$, $h = 2$) for every even $L \ge 128$, against exact gaps $1/2$, $1$, $2$ and $4$.
+Certification takes under a second per point. The interval code mirrors
 `tfim_free_fermions`, including its BigFloat precision safeguards.
