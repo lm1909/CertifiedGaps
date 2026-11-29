@@ -1238,6 +1238,23 @@ records:
     pr: 111
     contributors: ['lm1909']
     notes: 'Floating-point survey estimate before certification: 1.885 at $(n_0, \beta_0) = (128, 32)$'
+  - id: ising-g-7-4-h-0
+    family: ising-longitudinal
+    parameter: '$g = 7/4,\\ h = 0$'
+    params: {g: "7/4", h: "0"}
+    lengths: {L0: 128}
+    bound: {value: "6426066874979359//4503599627370496", decimal: "1.426873"}
+    seed: {n0: 128, beta0: "47", text: 'Free-fermion closed form for $Z_L$ in 512-bit interval arithmetic'}
+    numerical_gap: "1.5"
+    gap_source: 'exact (free fermions)'
+    tier: certified
+    method: 'free-fermion closed form, interval arithmetic'
+    certificate: data/models/tfim_free_fermions/certificate_g7_4.json.gz
+    check: code/models/tfim_free_fermions/check.jl
+    date: "2026-11-29"
+    pr: null
+    contributors: ['lm1909']
+    notes: 'Free-fermion point at $h = 0$ between $g = 2$ and $g = 3/2$; the exact gap is $2(g-1) = 3/2$'
   - id: ising-g-5-4-h-0
     family: ising-longitudinal
     parameter: '$g = 5/4,\ h = 0$'
