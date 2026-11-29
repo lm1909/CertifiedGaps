@@ -1221,6 +1221,23 @@ records:
     history:
       - {date: "2026-10-12", decimal: "3.491169", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
+  - id: ising-g-3-h-0
+    family: ising-longitudinal
+    parameter: '$g = 3,\\ h = 0$'
+    params: {g: "3", h: "0"}
+    lengths: {L0: 128}
+    bound: {value: "2190419548837303//562949953421312", decimal: "3.890966"}
+    seed: {n0: 128, beta0: "139/4", text: 'Free-fermion closed form for $Z_L$ in 512-bit interval arithmetic'}
+    numerical_gap: "4"
+    gap_source: 'exact (free fermions)'
+    tier: certified
+    method: 'free-fermion closed form, interval arithmetic'
+    certificate: data/models/tfim_free_fermions/certificate_g3_1.json.gz
+    check: code/models/tfim_free_fermions/check.jl
+    date: "2026-11-29"
+    pr: null
+    contributors: ['lm1909']
+    notes: 'Free-fermion point at $h = 0$ beyond $g = 2$; the exact gap is $2(g-1) = 4$'
   - id: ising-g-2-h-0
     family: ising-longitudinal
     parameter: '$g = 2,\ h = 0$'
