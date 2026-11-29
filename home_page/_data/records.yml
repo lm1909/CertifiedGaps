@@ -1318,6 +1318,22 @@ records:
     date: "2026-10-30"
     pr: 112
     contributors: ['lm1909']
+  - id: xy-Jx-m1-Jy-1-h-1-10
+    family: xy-field
+    parameter: '$J_x = -1,\\ J_y = 1,\\ h = 1/10$'
+    params: {Jx: "-1", Jy: "1", h: "1/10"}
+    lengths: {L0: 2048}
+    bound: {value: "6900257829521765//36028797018963968", decimal: "0.191520"}
+    seed: {n0: 2048, beta0: "506", text: 'Free-fermion closed form for $Z_L$ in 512-bit interval arithmetic'}
+    numerical_gap: "0.2"
+    tier: certified
+    method: 'free-fermion closed form, interval arithmetic'
+    certificate: data/models/xy_field/certificate_Jxm1_1_Jy1_1_h1_10.json.gz
+    check: code/models/xy_field/check.jl
+    date: "2026-11-29"
+    pr: null
+    contributors: ['lm1909']
+    notes: 'Near-critical point ($h \\to 0$ at $J_x + J_y = 0$); the exact gap is $2(h - |J_x + J_y|) = 1/5$'
   # ---------------------------------------------------------------- cluster
   - id: cluster-g-1-2
     family: cluster
