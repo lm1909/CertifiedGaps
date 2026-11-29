@@ -42,3 +42,19 @@ Route 2 works. At $n_0 = 128$ the certified bounds are $\Delta_L \ge 0.43756$ ($
 $0.91890$ ($J_y = 1/2$) and $1.86496$ ($J_y = 1$) for every even $L \ge 128$, against exact gaps
 $1/2$, $1$ and $2$. Certification takes under a second per point. The interval code mirrors
 `tfim_free_fermions`, including its BigFloat precision safeguards.
+
+## Fifth parameter point: J_y = 1/8 (2026-11-29)
+
+The family certified $J_y \in \{1/4, 1/2, 1\}$ at $J_x = -1$, $h = 1$. The point $J_y = 1/8$
+(exact gap $2(h - |J_x + J_y|) = 1/4$) approaches the phase boundary $h = |J_x + J_y|$. The
+closed form serves every admissible $(J_x, J_y, h)$, so only the `POINTS` entry changes.
+`scripts/scan.jl -1 1//8 1 "[128,192,256,384]" "20:1//4:120"` (diagnostic, 256-bit intervals)
+gives $0.199$ at $n_0 = 128$, $0.214$ at 192, $0.2220$ at 256 and $0.2229$ at 384; the point
+$(J_x, J_y, h, n_0, \beta_0) = (-1, 1/8, 1, 256, 107)$ was added to `POINTS`.
+
+## Outcome
+
+At $(n_0, \beta_0) = (256, 107)$ the certified bound is $\Delta_L \ge 0.221953$ for every even
+$L \ge 256$ (exact gap $1/4$, exact chain $0.221835$). The three existing certificates were
+regenerated with the new sources and every certified number in them is identical to the previous
+commit; only their `metadata` source hashes changed.

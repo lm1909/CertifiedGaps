@@ -1273,6 +1273,22 @@ records:
     contributors: ['lm1909']
     notes: 'Floating-point survey estimate before certification: 0.178 at $(384, 161)$'
   # ---------------------------------------------------------------- xy-field
+  - id: xy-Jx-m1-Jy-1-8-h-1
+    family: xy-field
+    parameter: '$J_x = -1,\\ J_y = 1/8,\\ h = 1$'
+    params: {Jx: "-1", Jy: "1/8", h: "1"}
+    lengths: {L0: 256}
+    bound: {value: "7996731178420677//36028797018963968", decimal: "0.221953"}
+    seed: {n0: 256, beta0: "107", text: 'Free-fermion closed form for $Z_L$ in 512-bit interval arithmetic'}
+    numerical_gap: "0.25"
+    tier: certified
+    method: 'free-fermion closed form, interval arithmetic'
+    certificate: data/models/xy_field/certificate_Jxm1_1_Jy1_8_h1_1.json.gz
+    check: code/models/xy_field/check.jl
+    date: "2026-11-29"
+    pr: null
+    contributors: ['lm1909']
+    notes: 'Point near the phase boundary $h = |J_x + J_y|$; the exact gap is $2(h - |J_x + J_y|) = 1/4$'
   - id: xy-Jx-m1-Jy-1-4-h-1
     family: xy-field
     parameter: '$J_x = -1,\ J_y = 1/4,\ h = 1$'
