@@ -46,3 +46,19 @@ more (for example $1.9498$ at $n_0 = 256$ for $g = 2$, from the scan).
 Two pitfalls showed up on the way, both documented in `METHOD.md`: Julia's
 `Rational{BigInt}(::BigFloat)` rounds to the global precision, and `IntervalArithmetic`'s BigFloat
 `expm1` is not an enclosure when its argument carries more bits than the global precision.
+
+## Fourth parameter point: g = 3/2 (2026-11-29)
+
+The family certified the survey's open targets $g = 2$, $5/4$, $11/10$. The grid point
+$g = 3/2$ (exact gap $2(g-1) = 1$) fills the interval between the $g = 2$ and $g = 5/4$ rows.
+The closed form serves every $g > 1$, so the only change is the `POINTS` entry;
+`scripts/scan.jl 3//2 "[96,128,160,192,256]" "8:1//4:80"` (diagnostic, reduced-precision
+intervals) gives the best bound $0.9356$ at $n_0 = 128$, $\beta_0 = 51$, the same seed length
+as the $g = 2$ row.
+
+## Outcome
+
+At $(n_0, \beta_0) = (128, 51)$ the certified bound is $\Delta_L \ge 0.935570$ for every even
+$L \ge 128$ (exact gap $1$, exact chain $0.935322$). The three existing certificates were
+regenerated with the new sources and every certified number in them is identical to the previous
+commit; only their `metadata` source hashes changed.
