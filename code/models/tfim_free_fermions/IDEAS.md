@@ -35,13 +35,27 @@ Route 2. The closed form is classical (Lieb–Schultz–Mattis 1961, Pfeuty 1970
 compare it with exact diagonalization of rings of 4 to 10 sites. The certificate reuses the core
 `Seeds.seed_defects`, `certified_gap_bound` and `rational_gap_chain`.
 
+## Fourth parameter point: g = 21/20 (2026-11-29)
+
+The family certified the survey's open targets $g = 2$, $5/4$, $11/10$. The near-critical point
+$g = 21/20$ (exact gap $2(g-1) = 1/10$, half the $g = 11/10$ gap) probes the approach to the
+critical point $g = 1$. The closed form serves every $g > 1$, so the only change is the `POINTS`
+entry. The correlation length doubles against $g = 11/10$, so the seed scan
+`scripts/scan.jl 21//20 "[256,512,768,1024]" "16:4:400"` and follow-ups (diagnostic,
+reduced-precision intervals) needed $n_0$ up to $4096$: the bound grows from $0.0783$ at
+$(256, 124)$ to $0.0964$ at $(2048, 1973/2)$ and saturates near $0.0974$ at $(3072, 1472)$.
+Certified at $n_0 = 2048$, $\beta_0 = 1973/2$ (grid step $1/2$), which keeps $L_0 = 2048$ while
+reaching $96.4\%$ of the exact gap.
+
 ## Outcome
 
-Route 2 works at all three points, at the survey's seed lengths: $\Delta_L \ge 1.91897$
-($g = 2$, $L \ge 128$), $0.45128$ ($g = 5/4$, $L \ge 144$) and $0.18259$ ($g = 11/10$,
-$L \ge 384$). These are within $`4\text{–}10\%`$ of the exact gaps and at least the survey's
-floating-point estimates. Certification takes under a second per point. Larger $n_0$ would give
-more (for example $1.9498$ at $n_0 = 256$ for $g = 2$, from the scan).
+Route 2 works at all four points: $\Delta_L \ge 1.91897$ ($g = 2$, $L \ge 128$), $0.45128$
+($g = 5/4$, $L \ge 144$), $0.18259$ ($g = 11/10$, $L \ge 384$) and $0.09637$ ($g = 21/20$,
+$L \ge 2048$). These are within $`3.6\text{–}10\%`$ of the exact gaps and at least the survey's
+floating-point estimates. Certification takes under three seconds per point. Larger $n_0$ would
+give more (for example $1.9498$ at $n_0 = 256$ for $g = 2$, from the scan). The three existing
+certificates were regenerated with the new sources and every certified number in them is
+identical to the previous commit; only their `metadata` source hashes changed.
 
 Two pitfalls showed up on the way, both documented in `METHOD.md`: Julia's
 `Rational{BigInt}(::BigFloat)` rounds to the global precision, and `IntervalArithmetic`'s BigFloat
