@@ -1,14 +1,16 @@
 # Cluster chain in a transverse field (free fermions)
 
-**Certified at $g = 1/2$ (cluster phase).** Every even periodic ring of $L \ge 128$ two-site
-cells has a unique ground state and a spectral gap $\Delta_L \ge 0.95156$, against the exact gap
-$2(1 - g) = 1$ and the survey estimate $0.932$. Reflection positivity holds in an exact rotated
-cell frame. The partition functions of the 256- and 512-site seed rings come from the
-free-fermion closed form, enclosed in 512-bit BigFloat interval arithmetic.
+**Certified at $g = 1/2$ (cluster phase) and $g = 39/40$ (near critical).** Every even periodic
+ring of $L \ge n_0$ two-site cells has a unique ground state and a spectral gap at least the
+interval bound below, within $`4.1\text{–}4.8\%`$ of the exact gap $2(1 - g)$. Reflection
+positivity holds in an exact rotated cell frame. The partition functions of the seed rings (up
+to 16384 sites) come from the free-fermion closed form, enclosed in 512-bit BigFloat interval
+arithmetic.
 
 | parameter | seed $(n_0, \beta_0)$ | certified gap $\ge$ | lengths covered |
 |---|---|---:|---|
 | $g = 1/2$ | $(128 \text{ cells},\ 175/2)$ | $0.95156$ (exact gap $1$) | every even $L \ge 128$ cells |
+| $g = 39/40$ | $(4096 \text{ cells},\ 2050)$ | $0.04791$ (exact gap $1/20$) | every even $L \ge 4096$ cells |
 
 ## Model
 
@@ -58,13 +60,16 @@ stores the record, and `check.jl` recomputes and compares it.
 
 ## Seeds and certified bounds
 
-$n_0 = 128$ cells is the survey's seed length, and $\beta_0$ maximizes the interval bound on a grid
-of step $1/4$ (`scripts/scan.jl`). The defects are the upper ends of the interval enclosures,
-rounded up to 8 significant digits (exact values in [`results/summary.json`](results/summary.json)):
+$n_0 = 128$ cells is the survey's seed length for $g = 1/2$; for $g = 39/40$ the seed length is
+$n_0 = 4096$ cells. At each $n_0$, $\beta_0$ maximizes the interval bound on a grid of step $1/4$
+($10$ for $g = 39/40$) (`scripts/scan.jl`). The defects are the upper ends of the interval
+enclosures, rounded up to 8 significant digits (exact values in
+[`results/summary.json`](results/summary.json)):
 
 | $g$ | $n_0$ (cells) | $\beta_0$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval bound $\Delta_L \ge$ | exact chain $\Delta_L >$ | survey estimate |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | $1/2$ | 128 | $175/2$ | $4.4636947 \times 10^{-38}$ | $3.0980687 \times 10^{-37}$ | $0.951567$ | $0.951422$ | $0.932$ |
+| $39/40$ | 4096 | $2050$ | $1.4800681 \times 10^{-44}$ | $1.0019197 \times 10^{-43}$ | $0.047905$ | $0.047899$ | — |
 
 The interval bound is `certified_gap_bound`. The exact chain is `rational_gap_chain` with 6
 doublings on a rounding grid that resolves $\varepsilon^{2^6}$. Smaller seeds give $0.684$
@@ -77,11 +82,12 @@ From the repository root, in the core environment, with Julia 1.12 and
 loading and compilation:
 
 ```sh
-julia --project=code/julia code/models/cluster_chain/certify.jl          # 12 s
-julia --project=code/julia code/models/cluster_chain/check.jl            # 12 s
-julia --project=code/julia code/models/cluster_chain/check.jl --full     # 12 s
-julia --project=code/julia code/models/cluster_chain/test/runtests.jl    # 19 s
+julia --project=code/julia code/models/cluster_chain/certify.jl          # 10 s
+julia --project=code/julia code/models/cluster_chain/check.jl            # 13 s
+julia --project=code/julia code/models/cluster_chain/check.jl --full     # 24 s
+julia --project=code/julia code/models/cluster_chain/test/runtests.jl    # 20 s
 julia --project=code/julia code/models/cluster_chain/scripts/scan.jl 1//2 "[128]" "86:1//4:90"
+julia --project=code/julia code/models/cluster_chain/scripts/scan.jl 39//40 "[4096]" "2000:10:2100"
 ```
 
 ## What is rigorous

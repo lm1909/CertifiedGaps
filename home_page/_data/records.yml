@@ -1335,6 +1335,22 @@ records:
     pr: 113
     contributors: ['lm1909']
     notes: 'Floating-point survey estimate before certification: 0.932 at $(n_0, \beta_0) = (128, 64)$ cells'
+  - id: cluster-g-39-40
+    family: cluster
+    parameter: '$g = 39/40$'
+    params: {g: "39/40"}
+    lengths: {L0: 4096}
+    bound: {value: "6903845232906633//144115188075855872", decimal: "0.047905"}
+    seed: {n0: 4096, beta0: "2050", text: 'Two-site cells; free-fermion closed form for $Z_L$ in 512-bit interval arithmetic; reflection positive in the cell frame $(H \otimes H)\,\mathrm{CS}$'}
+    numerical_gap: "0.05"
+    tier: certified
+    method: 'free-fermion closed form, interval arithmetic'
+    certificate: data/models/cluster_chain/certificate_g39_40.json.gz
+    check: code/models/cluster_chain/check.jl
+    date: "2026-11-30"
+    pr: null
+    contributors: ['lm1909']
+    notes: 'Near-critical point beyond $g = 19/20$; the exact gap is $2(1-g) = 1/20$'
   # ---------------------------------------------------------------- open targets (estimates only)
   - id: target-blbq-theta-0-1
     family: spin1-blbq
