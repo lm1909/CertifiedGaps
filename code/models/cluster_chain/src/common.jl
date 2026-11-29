@@ -23,9 +23,11 @@ chain_grid(eps_s, eps_t) =
 
 """
 Parameter point (g, n₀, β₀), with n₀ in two-site cells: the open target g = 1/2 at the survey's
-n₀ = 128 cells; β₀ maximizes the interval bound on a grid of step 1/4 (scripts/scan.jl).
+n₀ = 128 cells, and g = 4/5 (toward the critical point g = 1) at n₀ = 256 cells; β₀ maximizes
+the interval bound on a grid of step 1/4 (scripts/scan.jl).
 """
-const POINTS = [(g = 1 // 2, n0 = 128, beta0 = 175 // 2)]
+const POINTS = [(g = 1 // 2, n0 = 128, beta0 = 175 // 2),
+    (g = 4 // 5, n0 = 256, beta0 = 563 // 4)]
 
 tag(g) = "g$(numerator(g))_$(denominator(g))"
 certificate_path(g) = joinpath(ROOT, "results", "certificate_$(tag(g)).json.gz")

@@ -1,14 +1,16 @@
 # Cluster chain in a transverse field (free fermions)
 
-**Certified at $g = 1/2$ (cluster phase).** Every even periodic ring of $L \ge 128$ two-site
-cells has a unique ground state and a spectral gap $\Delta_L \ge 0.95156$, against the exact gap
-$2(1 - g) = 1$ and the survey estimate $0.932$. Reflection positivity holds in an exact rotated
-cell frame. The partition functions of the 256- and 512-site seed rings come from the
-free-fermion closed form, enclosed in 512-bit BigFloat interval arithmetic.
+**Certified at $g = 1/2$ and $g = 4/5$ (cluster phase).** Every even periodic ring of $L \ge 128$
+two-site cells has a unique ground state and a spectral gap $\Delta_L \ge 0.95156$ at $g = 1/2$
+(exact gap $2(1 - g) = 1$, survey estimate $0.932$) and $\Delta_L \ge 0.371398$ at $g = 4/5$
+(exact gap $2/5$, near the critical point $g = 1$) for every even $L \ge 256$ cells. Reflection
+positivity holds in an exact rotated cell frame. The partition functions of the seed rings come
+from the free-fermion closed form, enclosed in 512-bit BigFloat interval arithmetic.
 
 | parameter | seed $(n_0, \beta_0)$ | certified gap $\ge$ | lengths covered |
 |---|---|---:|---|
 | $g = 1/2$ | $(128 \text{ cells},\ 175/2)$ | $0.95156$ (exact gap $1$) | every even $L \ge 128$ cells |
+| $g = 4/5$ | $(256 \text{ cells},\ 563/4)$ | $0.371398$ (exact gap $2/5$) | every even $L \ge 256$ cells |
 
 ## Model
 
@@ -58,17 +60,20 @@ stores the record, and `check.jl` recomputes and compares it.
 
 ## Seeds and certified bounds
 
-$n_0 = 128$ cells is the survey's seed length, and $\beta_0$ maximizes the interval bound on a grid
-of step $1/4$ (`scripts/scan.jl`). The defects are the upper ends of the interval enclosures,
-rounded up to 8 significant digits (exact values in [`results/summary.json`](results/summary.json)):
+$n_0 = 128$ cells is the survey's seed length at $g = 1/2$, and $\beta_0$ maximizes the interval
+bound on a grid of step $1/4$ (`scripts/scan.jl`), at each $g$. The defects are the upper ends of
+the interval enclosures, rounded up to 8 significant digits (exact values in
+[`results/summary.json`](results/summary.json)):
 
 | $g$ | $n_0$ (cells) | $\beta_0$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval bound $\Delta_L \ge$ | exact chain $\Delta_L >$ | survey estimate |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | $1/2$ | 128 | $175/2$ | $4.4636947 \times 10^{-38}$ | $3.0980687 \times 10^{-37}$ | $0.951567$ | $0.951422$ | $0.932$ |
+| $4/5$ | 256 | $563/4$ | $1.8615563 \times 10^{-24}$ | $8.6817733 \times 10^{-24}$ | $0.371398$ | $0.371308$ | — |
 
 The interval bound is `certified_gap_bound`. The exact chain is `rational_gap_chain` with 6
 doublings on a rounding grid that resolves $\varepsilon^{2^6}$. Smaller seeds give $0.684$
-(16 cells), $0.833$ (32) and $0.910$ (64) in the scan.
+(16 cells), $0.833$ (32) and $0.910$ (64) in the scan at $g = 1/2$, and $0.347$ (128 cells) at
+$g = 4/5$; larger seeds approach the exact gap ($0.380$ at 384 cells, $g = 4/5$).
 
 ## Reproduce
 
@@ -77,11 +82,12 @@ From the repository root, in the core environment, with Julia 1.12 and
 loading and compilation:
 
 ```sh
-julia --project=code/julia code/models/cluster_chain/certify.jl          # 12 s
-julia --project=code/julia code/models/cluster_chain/check.jl            # 12 s
-julia --project=code/julia code/models/cluster_chain/check.jl --full     # 12 s
-julia --project=code/julia code/models/cluster_chain/test/runtests.jl    # 19 s
+julia --project=code/julia code/models/cluster_chain/certify.jl          # 16 s
+julia --project=code/julia code/models/cluster_chain/check.jl            # 13 s
+julia --project=code/julia code/models/cluster_chain/check.jl --full     # 14 s
+julia --project=code/julia code/models/cluster_chain/test/runtests.jl    # 22 s
 julia --project=code/julia code/models/cluster_chain/scripts/scan.jl 1//2 "[128]" "86:1//4:90"
+julia --project=code/julia code/models/cluster_chain/scripts/scan.jl 4//5 "[128,192,256,384]" "40:1//4:240"
 ```
 
 ## What is rigorous
@@ -122,7 +128,8 @@ directory's `results/` is a relative symlink to that location.
 | `scripts/scan.jl` | seed scan (256-bit intervals; diagnostics only) |
 | `test/runtests.jl` | cell model, ED and Arb cross-checks, RP record, stored certificate, tampering |
 | `IDEAS.md` | route analysis |
-| `results/certificate_g1_2.json.gz` | certificate (gzip JSON) |
+| `results/certificate_g1_2.json.gz` | certificate at $g = 1/2$ (gzip JSON) |
+| `results/certificate_g4_5.json.gz` | certificate at $g = 4/5$ (gzip JSON) |
 | `results/summary.json` | exact $g, n_0, \beta_0, \varepsilon_{\mathrm{s}}, \varepsilon_\tau$ and the bounds |
 
 No file is hash-pinned apart from the model-local sources recorded in the certificate's
