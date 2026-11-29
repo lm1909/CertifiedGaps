@@ -42,3 +42,19 @@ Route 2 works. At $n_0 = 128$ the certified bounds are $\Delta_L \ge 0.43756$ ($
 $0.91890$ ($J_y = 1/2$) and $1.86496$ ($J_y = 1$) for every even $L \ge 128$, against exact gaps
 $1/2$, $1$ and $2$. Certification takes under a second per point. The interval code mirrors
 `tfim_free_fermions`, including its BigFloat precision safeguards.
+
+## Fourth parameter point: J_y = 3/4 (2026-11-29)
+
+The family certified $J_y \in \{1/4, 1/2, 1\}$ at $J_x = -1$, $h = 1$. The grid point
+$J_y = 3/4$ (exact gap $2(h - |J_x + J_y|) = 3/2$) fills the interval between the $J_y = 1/2$
+and $J_y = 1$ rows. The closed form serves every admissible $(J_x, J_y, h)$, so the only change is
+the `POINTS` entry; `scripts/scan.jl -1 3//4 1 "[64,128,256]" "16:1//4:96"` (diagnostic, 256-bit
+intervals) gives the best bound $1.4028$ at $n_0 = 128$, $\beta_0 = 34$, the same seed length as
+the other rows.
+
+## Outcome
+
+At $(n_0, \beta_0) = (128, 34)$ the certified bound is $\Delta_L \ge 1.402765$ for every even
+$L \ge 128$ (exact gap $3/2$, exact chain $1.402393$). The three existing certificates were
+regenerated with the new sources and every certified number in them is identical to the previous
+commit; only their `metadata` source hashes changed.

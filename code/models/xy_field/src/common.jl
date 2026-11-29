@@ -20,13 +20,14 @@ chain_grid(eps_s, eps_t) =
     big(10)^(ceil(Int, -log10(Float64(max(eps_s, eps_t)))) * 2^CHAIN_STEPS + 40)
 
 """
-Parameter points (J_x, J_y, h, n₀, β₀): J_x = −1, h = 1 and three values of J_y, with exact gaps
-2(h − |J_x + J_y|) = 1/2, 1, 2. β₀ maximizes the interval bound at n₀ = 128 on a grid of step
-1/4 (scripts/scan.jl).
+Parameter points (J_x, J_y, h, n₀, β₀): J_x = −1, h = 1 and four values of J_y, with exact gaps
+2(h − |J_x + J_y|) = 1/2, 1, 3/2, 2. β₀ maximizes the interval bound at n₀ = 128 on a grid of
+step 1/4 (scripts/scan.jl).
 """
 const POINTS = [
     (Jx = -1 // 1, Jy = 1 // 4, h = 1 // 1, n0 = 128, beta0 = 189 // 4),
     (Jx = -1 // 1, Jy = 1 // 2, h = 1 // 1, n0 = 128, beta0 = 157 // 4),
+    (Jx = -1 // 1, Jy = 3 // 4, h = 1 // 1, n0 = 128, beta0 = 34 // 1),
     (Jx = -1 // 1, Jy = 1 // 1, h = 1 // 1, n0 = 128, beta0 = 121 // 4),
 ]
 

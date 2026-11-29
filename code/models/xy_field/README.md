@@ -1,7 +1,7 @@
 # XY chain in a field (free fermions)
 
-**Certified at three points of the paramagnetic phase with $J_x J_y < 0$.** For $J_x = -1$,
-$h = 1$ and $J_y \in \{1/4, 1/2, 1\}$, every even periodic ring of $L \ge 128$ sites has a unique
+**Certified at four points of the paramagnetic phase with $J_x J_y < 0$.** For $J_x = -1$,
+$h = 1$ and $J_y \in \{1/4, 1/2, 3/4, 1\}$, every even periodic ring of $L \ge 128$ sites has a unique
 ground state and a spectral gap at least the interval bound below, within $`6.8\text{–}12.5\%`$ of the
 exact gap $2(h - |J_x + J_y|)$. The partition functions of the 128- and 256-site seed rings come
 from the free-fermion closed form, enclosed in 512-bit BigFloat interval arithmetic.
@@ -10,6 +10,7 @@ from the free-fermion closed form, enclosed in 512-bit BigFloat interval arithme
 |---|---|---:|---|
 | $(-1,\ 1/4,\ 1)$ | $(128,\ 189/4)$ | $0.43756$ (exact gap $1/2$) | every even $L \ge 128$ |
 | $(-1,\ 1/2,\ 1)$ | $(128,\ 157/4)$ | $0.91890$ (exact gap $1$) | every even $L \ge 128$ |
+| $(-1,\ 3/4,\ 1)$ | $(128,\ 34)$ | $1.40276$ (exact gap $3/2$) | every even $L \ge 128$ |
 | $(-1,\ 1,\ 1)$ | $(128,\ 121/4)$ | $1.86496$ (exact gap $2$) | every even $L \ge 128$ |
 
 ## Model
@@ -65,6 +66,7 @@ significant digits (exact values in [`results/summary.json`](results/summary.jso
 |---|---:|---:|---:|---:|---:|---:|
 | $1/4$ | $189/4$ | $1.3475289 \times 10^{-10}$ | $4.4330057 \times 10^{-10}$ | $0.437562$ | $0.437294$ | $1/2$ |
 | $1/2$ | $157/4$ | $2.3271068 \times 10^{-17}$ | $9.3710855 \times 10^{-17}$ | $0.918905$ | $0.918583$ | $1$ |
+| $3/4$ | $34$ | $1.6859405 \times 10^{-22}$ | $8.5187965 \times 10^{-22}$ | $1.402765$ | $1.402393$ | $3/2$ |
 | $1$ | $121/4$ | $2.2848453 \times 10^{-26}$ | $1.4063191 \times 10^{-25}$ | $1.864960$ | $1.864542$ | $2$ |
 
 The interval bound is `certified_gap_bound`. The exact chain is `rational_gap_chain` with 6
@@ -78,11 +80,12 @@ From the repository root, in the core environment, with Julia 1.12 and
 loading:
 
 ```sh
-julia --project=code/julia code/models/xy_field/certify.jl          # 11 s
-julia --project=code/julia code/models/xy_field/check.jl            # 10 s
-julia --project=code/julia code/models/xy_field/check.jl --full     # 11 s
-julia --project=code/julia code/models/xy_field/test/runtests.jl    # 16 s
+julia --project=code/julia code/models/xy_field/certify.jl          # 13 s
+julia --project=code/julia code/models/xy_field/check.jl            # 11 s
+julia --project=code/julia code/models/xy_field/check.jl --full     # 12 s
+julia --project=code/julia code/models/xy_field/test/runtests.jl    # 17 s
 julia --project=code/julia code/models/xy_field/scripts/scan.jl -1 1//2 1 "[128]" "36:1//4:42"
+julia --project=code/julia code/models/xy_field/scripts/scan.jl -1 3//4 1 "[64,128,256]" "16:1//4:96"
 ```
 
 ## What is rigorous
