@@ -96,7 +96,7 @@ end
 end
 
 @testset "stored certificate and tampering" begin
-    p = POINTS[1]
+  for p in POINTS
     data = read_result(certificate_path(p.g), Dict{String,Any})
     b, c = check_point(data, p.g, p.n0, p.beta0)
     @test 0 < c < b < 2abs(1 - p.g)
@@ -112,4 +112,5 @@ end
     bad2 = deepcopy(data)
     bad2["reflection_positivity"]["weights"][1] = "2"
     @test_throws ErrorException check_point(bad2, p.g, p.n0, p.beta0)
+  end
 end

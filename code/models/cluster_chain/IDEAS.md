@@ -42,3 +42,27 @@ Route 2 works. At the survey's seed length $n_0 = 128$ cells, $\beta_0 = 175/2$,
 bound is $\Delta_L \ge 0.951567$ for every even $L \ge 128$ cells (exact gap $1$, survey estimate
 $0.932$). The RP factorization in the frame $(H \otimes H)\,\mathrm{CS}$ has two factors with
 entries in $\{0, \pm 1, \pm i\}$ and unit weights.
+
+## Second parameter point: g = 3/4 (2026-11-29)
+
+The family had a single certified point, $g = 1/2$. A second point toward the critical point
+$g = 1$ (exact gap $2(1-g) = 1/2$) adds information about how the certified bound degrades
+near criticality. Routes considered:
+
+1. **Verified spectra of cell rings:** up to about 10 cells, far below any admissible seed at
+   $g = 3/4$ (the scan needs $n_0 \ge 64$ cells). Not viable.
+2. **Free-fermion closed form at a new $g$:** the same `logZ` code serves every $g \ne 1$; only
+   the `POINTS` entry changes. Cost is linear in the ring size and the scan/certification runs
+   in seconds. Chosen.
+
+`scripts/scan.jl 3//4 "[64,128,256]" "30:1//4:200"` (256-bit intervals, diagnostic) gives the
+best bound $0.4471$ at $n_0 = 128$ cells, $\beta_0 = 145/2$ (and $0.4715$ at 256 cells,
+$\beta_0 = 581/4$). The point $(g, n_0, \beta_0) = (3/4, 128, 145/2)$ was added to `POINTS`;
+the same seed length as the $g = 1/2$ row keeps the two rows directly comparable.
+
+## Outcome
+
+At $(n_0, \beta_0) = (128, 145/2)$ cells the certified bound is $\Delta_L \ge 0.447098$ for every
+even $L \ge 128$ cells (exact gap $1/2$, exact chain $0.446924$). The $g = 1/2$ certificate was
+regenerated with the new sources and every certified number in it is identical to the previous
+commit; only its `metadata` source hashes changed.
