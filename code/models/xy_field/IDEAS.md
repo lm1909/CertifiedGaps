@@ -36,9 +36,22 @@ Route 2 at $J_x = -1$, $h = 1$, and $J_y \in \{1/4, 1/2, 1\}$, with exact gaps $
 The interval code mirrors `tfim_free_fermions/src/FreeFermions.jl`, including its BigFloat
 precision safeguards (see that model's `METHOD.md`).
 
+## Fifth parameter point: h = 1/80 (2026-11-30)
+
+The near-critical point $(J_x, J_y, h) = (-1, 1, 1/80)$ (exact gap $2h = 1/40$) probes the approach
+to the critical field $h = 0$ twice as closely as $h = 1/40$. The closed form serves every $h$, so
+the only change is the `POINTS` entry. The correlation length doubles again, so the seed scan
+`scripts/scan.jl -1 1 1//80 "[16384]" "4000:4000:4000"` (diagnostic, 256-bit intervals) needed
+$n_0 = 16384$ sites: at $\beta_0 = 4000$ the bound is $0.023933$, which is $95.7\%$ of the exact
+gap. Certified at $n_0 = 16384$, $\beta_0 = 4000$, keeping $L_0 = 16384$ sites.
+
 ## Outcome
 
-Route 2 works. At $n_0 = 128$ the certified bounds are $\Delta_L \ge 0.43756$ ($J_y = 1/4$),
-$0.91890$ ($J_y = 1/2$) and $1.86496$ ($J_y = 1$) for every even $L \ge 128$, against exact gaps
-$1/2$, $1$ and $2$. Certification takes under a second per point. The interval code mirrors
-`tfim_free_fermions`, including its BigFloat precision safeguards.
+Route 2 works at all four points. At $n_0 = 128$ the certified bounds are $\Delta_L \ge 0.43756$
+($J_y = 1/4$), $0.91890$ ($J_y = 1/2$) and $1.86496$ ($J_y = 1$) for every even $L \ge 128$, and at
+$n_0 = 16384$ the bound is $\Delta_L \ge 0.023933$ ($h = 1/80$) for every even $L \ge 16384$,
+against exact gaps $1/2$, $1$, $2$ and $1/40$. Certification takes under a second per point at
+$n_0 = 128$ and 11 s at $n_0 = 16384$. The interval code mirrors `tfim_free_fermions`, including
+its BigFloat precision safeguards. The pre-existing certificates were regenerated with the new
+sources and every certified number in them is identical to the previous commit; only their
+`metadata` source hashes changed.
