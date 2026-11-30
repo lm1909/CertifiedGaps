@@ -1,16 +1,18 @@
 # XY chain in a field (free fermions)
 
-**Certified at three points of the paramagnetic phase with $J_x J_y < 0$.** For $J_x = -1$,
-$h = 1$ and $J_y \in \{1/4, 1/2, 1\}$, every even periodic ring of $L \ge 128$ sites has a unique
-ground state and a spectral gap at least the interval bound below, within $`6.8\text{–}12.5\%`$ of the
-exact gap $2(h - |J_x + J_y|)$. The partition functions of the 128- and 256-site seed rings come
-from the free-fermion closed form, enclosed in 512-bit BigFloat interval arithmetic.
+**Certified at four points of the paramagnetic phase with $J_x J_y < 0$.** For $J_x = -1$,
+$h = 1$ and $J_y \in \{1/4, 1/2, 1\}$, and for the near-critical point $(J_x, J_y, h) =
+(-1, 1, 1/20)$, every even periodic ring of $L \ge n_0$ sites has a unique ground state and a
+spectral gap at least the interval bound below, within $`4.3\text{–}12.5\%`$ of the exact gap
+$2(h - |J_x + J_y|)$. The partition functions of the seed rings (up to 8192 sites) come from the
+free-fermion closed form, enclosed in 512-bit BigFloat interval arithmetic.
 
 | parameter $(J_x, J_y, h)$ | seed $(n_0, \beta_0)$ | certified gap $\ge$ | lengths covered |
 |---|---|---:|---|
 | $(-1,\ 1/4,\ 1)$ | $(128,\ 189/4)$ | $0.43756$ (exact gap $1/2$) | every even $L \ge 128$ |
 | $(-1,\ 1/2,\ 1)$ | $(128,\ 157/4)$ | $0.91890$ (exact gap $1$) | every even $L \ge 128$ |
 | $(-1,\ 1,\ 1)$ | $(128,\ 121/4)$ | $1.86496$ (exact gap $2$) | every even $L \ge 128$ |
+| $(-1,\ 1,\ 1/20)$ | $(4096,\ 1000)$ | $0.09573$ (exact gap $1/10$) | every even $L \ge 4096$ |
 
 ## Model
 
@@ -57,15 +59,17 @@ under the on-site rotation $X \to Y$, $Y \to -X$ (which fixes $Z$). It is not ce
 
 ## Seeds and certified bounds
 
-All points use $n_0 = 128$, with $\beta_0$ maximizing the interval bound on a grid of step $1/4$
-(`scripts/scan.jl`). The defects are the upper ends of the interval enclosures, rounded up to 8
-significant digits (exact values in [`results/summary.json`](results/summary.json)):
+All points with $h = 1$ use $n_0 = 128$; the near-critical point $h = 1/20$ uses $n_0 = 4096$.
+At each $n_0$, $\beta_0$ maximizes the interval bound on a grid of step $1/4$ ($25$ for
+$h = 1/20$) (`scripts/scan.jl`). The defects are the upper ends of the interval enclosures,
+rounded up to 8 significant digits (exact values in [`results/summary.json`](results/summary.json)):
 
-| $J_y$ | $\beta_0$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval bound $\Delta_L \ge$ | exact chain $\Delta_L >$ | exact gap |
-|---|---:|---:|---:|---:|---:|---:|
-| $1/4$ | $189/4$ | $1.3475289 \times 10^{-10}$ | $4.4330057 \times 10^{-10}$ | $0.437562$ | $0.437294$ | $1/2$ |
-| $1/2$ | $157/4$ | $2.3271068 \times 10^{-17}$ | $9.3710855 \times 10^{-17}$ | $0.918905$ | $0.918583$ | $1$ |
-| $1$ | $121/4$ | $2.2848453 \times 10^{-26}$ | $1.4063191 \times 10^{-25}$ | $1.864960$ | $1.864542$ | $2$ |
+| $J_y$ | $h$ | $n_0$ | $\beta_0$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval bound $\Delta_L \ge$ | exact chain $\Delta_L >$ | exact gap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| $1/4$ | $1$ | 128 | $189/4$ | $1.3475289 \times 10^{-10}$ | $4.4330057 \times 10^{-10}$ | $0.437562$ | $0.437294$ | $1/2$ |
+| $1/2$ | $1$ | 128 | $157/4$ | $2.3271068 \times 10^{-17}$ | $9.3710855 \times 10^{-17}$ | $0.918905$ | $0.918583$ | $1$ |
+| $1$ | $1$ | 128 | $121/4$ | $2.2848453 \times 10^{-26}$ | $1.4063191 \times 10^{-25}$ | $1.864960$ | $1.864542$ | $2$ |
+| $1$ | $1/20$ | 4096 | $1000$ | $5.3994358 \times 10^{-44}$ | $1.2203200 \times 10^{-42}$ | $0.095734$ | $0.095721$ | $1/10$ |
 
 The interval bound is `certified_gap_bound`. The exact chain is `rational_gap_chain` with 6
 doublings on a rounding grid that resolves $\varepsilon^{2^6}$. Smaller seeds give weaker bounds.
@@ -78,11 +82,12 @@ From the repository root, in the core environment, with Julia 1.12 and
 loading:
 
 ```sh
-julia --project=code/julia code/models/xy_field/certify.jl          # 11 s
+julia --project=code/julia code/models/xy_field/certify.jl          # 7 s
 julia --project=code/julia code/models/xy_field/check.jl            # 10 s
-julia --project=code/julia code/models/xy_field/check.jl --full     # 11 s
-julia --project=code/julia code/models/xy_field/test/runtests.jl    # 16 s
+julia --project=code/julia code/models/xy_field/check.jl --full     # 17 s
+julia --project=code/julia code/models/xy_field/test/runtests.jl    # 17 s
 julia --project=code/julia code/models/xy_field/scripts/scan.jl -1 1//2 1 "[128]" "36:1//4:42"
+julia --project=code/julia code/models/xy_field/scripts/scan.jl -1 1 1//20 "[4096]" "900:25:1300"
 ```
 
 ## What is rigorous

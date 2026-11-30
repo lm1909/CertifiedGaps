@@ -35,6 +35,18 @@
             "exact_gap": "2//1",
             "h": "1//1",
             "n0": 128
+        },
+        {
+            "beta0": "1000//1",
+            "eps_t": "7627//6250000000000000000000000000000000000000000000",
+            "Jy": "1//1",
+            "eps_s": "539943583//10000000000000000000000000000000000000000000000000000",
+            "chain_bound_decimal": 0.095720926,
+            "Jx": "-1//1",
+            "interval_bound_decimal": 0.09573355947299811,
+            "exact_gap": "1//10",
+            "h": "1//20",
+            "n0": 4096
         }
     ],
     "format": "CertifiedGaps XY-field free-fermion ring certificate v1 summary"
