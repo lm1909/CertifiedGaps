@@ -21,13 +21,15 @@ chain_grid(eps_s, eps_t) =
 
 """
 Parameter points (J_x, J_y, h, n₀, β₀): J_x = −1, h = 1 and three values of J_y, with exact gaps
-2(h − |J_x + J_y|) = 1/2, 1, 2. β₀ maximizes the interval bound at n₀ = 128 on a grid of step
-1/4 (scripts/scan.jl).
+2(h − |J_x + J_y|) = 1/2, 1, 2, plus the near-critical points (−1, 1, 1/20) at n₀ = 4096 and
+(−1, 1, 1/40) at n₀ = 8192 with exact gaps 1/10 and 1/20. β₀ maximizes the interval bound at each
+n₀ on a grid of step 1/4 (25 for h = 1/20, 100 for h = 1/40) (scripts/scan.jl).
 """
 const POINTS = [
     (Jx = -1 // 1, Jy = 1 // 4, h = 1 // 1, n0 = 128, beta0 = 189 // 4),
     (Jx = -1 // 1, Jy = 1 // 2, h = 1 // 1, n0 = 128, beta0 = 157 // 4),
     (Jx = -1 // 1, Jy = 1 // 1, h = 1 // 1, n0 = 128, beta0 = 121 // 4),
+    (Jx = -1 // 1, Jy = 1 // 1, h = 1 // 40, n0 = 8192, beta0 = 2000 // 1),
 ]
 
 qtag(x) = (x < 0 ? "m" : "") * "$(abs(numerator(x)))_$(denominator(x))"

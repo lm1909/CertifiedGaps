@@ -36,9 +36,24 @@ Route 2 at $J_x = -1$, $h = 1$, and $J_y \in \{1/4, 1/2, 1\}$, with exact gaps $
 The interval code mirrors `tfim_free_fermions/src/FreeFermions.jl`, including its BigFloat
 precision safeguards (see that model's `METHOD.md`).
 
+## Fourth parameter point: (J_x, J_y, h) = (−1, 1, 1/40) (2026-11-30)
+
+The near-critical point $h = 1/40$ at $J_x = -1$, $J_y = 1$ (exact gap $2h = 1/20$) probes the
+approach to the critical line $h = |J_x + J_y| = 0$ twice as closely as $h = 1/20$. The closed
+form serves every point of the paramagnetic phase, so the only change is the `POINTS` entry. The
+correlation length doubles against $h = 1/20$, so the seed scan
+`scripts/scan.jl -1 1 1//40 "[4096,8192]" "1800:100:2400"` (diagnostic, 256-bit intervals) needed
+$n_0$ up to $8192$ sites: the bound grows from $0.0264$ at $(4096, 1800)$ to $0.0479$ at
+$(8192, 2000)$, which is $95.7\%$ of the exact gap. Certified at $n_0 = 8192$, $\beta_0 = 2000$
+(grid step $100$), keeping $L_0 = 8192$ sites.
+
 ## Outcome
 
-Route 2 works. At $n_0 = 128$ the certified bounds are $\Delta_L \ge 0.43756$ ($J_y = 1/4$),
-$0.91890$ ($J_y = 1/2$) and $1.86496$ ($J_y = 1$) for every even $L \ge 128$, against exact gaps
-$1/2$, $1$ and $2$. Certification takes under a second per point. The interval code mirrors
-`tfim_free_fermions`, including its BigFloat precision safeguards.
+Route 2 works at all four points. At $n_0 = 128$ the certified bounds are $\Delta_L \ge 0.43756$
+($J_y = 1/4$), $0.91890$ ($J_y = 1/2$) and $1.86496$ ($J_y = 1$) for every even $L \ge 128$, and at
+$n_0 = 8192$ the bound is $\Delta_L \ge 0.047867$ for $(J_x, J_y, h) = (-1, 1, 1/40)$ and every
+even $L \ge 8192$, against exact gaps $1/2$, $1$, $2$ and $1/20$. Certification takes under a
+second per point at $n_0 = 128$ and 11 s at $n_0 = 8192$. The interval code mirrors
+`tfim_free_fermions`, including its BigFloat precision safeguards. The pre-existing certificates
+were regenerated with the new sources and every certified number in them is identical to the
+previous commit; only their `metadata` source hashes changed.
