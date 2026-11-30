@@ -1,16 +1,18 @@
 # Transverse-field Ising chain at zero longitudinal field (free fermions)
 
-**Certified at three points of the paramagnetic phase.** For $g = 2$, $5/4$ and $11/10$, every
-even periodic ring of $L \ge n_0$ sites has a unique ground state and a spectral gap at least the
-interval bound below, within $`4\text{–}10\%`$ of the exact gap $2(g - 1)$. The seed rings of
-$128$ to $768$ sites are far beyond exact diagonalization. The partition functions come from the
-free-fermion closed form, enclosed in 512-bit BigFloat interval arithmetic.
+**Certified at four points of the paramagnetic phase.** For $g = 2$, $5/4$, $11/10$ and the
+near-critical $161/160$, every even periodic ring of $L \ge n_0$ sites has a unique ground state
+and a spectral gap at least the interval bound below, within $`3.6\text{–}10\%`$ of the exact gap
+$2(g - 1)$. The seed rings of $128$ to $16384$ sites are far beyond exact diagonalization. The
+partition functions come from the free-fermion closed form, enclosed in 512-bit BigFloat interval
+arithmetic.
 
 | parameter | seed $(n_0, \beta_0)$ | certified gap $\ge$ | lengths covered |
 |---|---|---:|---|
 | $g = 2$ | $(128,\ 175/4)$ | $1.91897$ (exact gap $2$) | every even $L \ge 128$ |
 | $g = 5/4$ | $(144,\ 63)$ | $0.45128$ (exact gap $1/2$) | every even $L \ge 144$ |
 | $g = 11/10$ | $(384,\ 359/2)$ | $0.18259$ (exact gap $1/5$) | every even $L \ge 384$ |
+| $g = 161/160$ | $(16384,\ 8000)$ | $0.01205$ (exact gap $1/80$) | every even $L \ge 16384$ |
 
 ## Model
 
@@ -51,16 +53,18 @@ identities in exact rational arithmetic. It stores the record in each certificat
 
 ## Seeds and certified bounds
 
-The seed lengths are those of the floating-point survey that listed these points as open targets.
-At each $n_0$, $\beta_0$ maximizes the interval bound on a grid of step $1/4$ ($1/2$ for
-$g = 11/10$) (`scripts/scan.jl`). The defects are the upper ends of the interval enclosures,
-rounded up to 8 significant digits (exact values in [`results/summary.json`](results/summary.json)):
+The seed lengths are those of the floating-point survey that listed the first three points as open
+targets; $g = 161/160$ uses $n_0 = 16384$. At each $n_0$, $\beta_0$ maximizes the interval bound on a
+grid of step $1/4$ ($1/2$ for $g = 11/10$, $100$ for $g = 161/160$) (`scripts/scan.jl`). The defects
+are the upper ends of the interval enclosures, rounded up to 8 significant digits (exact values in
+[`results/summary.json`](results/summary.json)):
 
 | $g$ | $n_0$ | $\beta_0$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval bound $\Delta_L \ge$ | exact chain $\Delta_L >$ | survey estimate |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | $2$ | 128 | $175/4$ | $2.2318474 \times 10^{-38}$ | $1.5490343 \times 10^{-37}$ | $1.918977$ | $1.918687$ | $1.885$ |
 | $5/4$ | 144 | $63$ | $4.9855656 \times 10^{-14}$ | $1.9344913 \times 10^{-13}$ | $0.451282$ | $0.451081$ | $0.451$ |
 | $11/10$ | 384 | $359/2$ | $6.0964519 \times 10^{-16}$ | $2.5256604 \times 10^{-15}$ | $0.182594$ | $0.182523$ | $0.178$ |
+| $161/160$ | 16384 | $8000$ | $3.6787325 \times 10^{-44}$ | $6.0826024 \times 10^{-43}$ | $0.012053$ | $0.012052$ | — |
 
 The interval bound is `certified_gap_bound` (48 interval doublings). The exact chain is
 `rational_gap_chain` with 6 doublings, on a rounding grid fine enough to resolve
@@ -75,11 +79,12 @@ with Julia 1.12 and `export OPENBLAS_NUM_THREADS=1`. Times are wall-clock on a 2
 and are dominated by package loading:
 
 ```sh
-julia --project=code/julia code/models/tfim_free_fermions/certify.jl          # 12 s
+julia --project=code/julia code/models/tfim_free_fermions/certify.jl          # 27 s
 julia --project=code/julia code/models/tfim_free_fermions/check.jl            # 10 s
-julia --project=code/julia code/models/tfim_free_fermions/check.jl --full     # 10 s
-julia --project=code/julia code/models/tfim_free_fermions/test/runtests.jl    # 14 s
+julia --project=code/julia code/models/tfim_free_fermions/check.jl --full     # 20 s
+julia --project=code/julia code/models/tfim_free_fermions/test/runtests.jl    # 15 s
 julia --project=code/julia code/models/tfim_free_fermions/scripts/scan.jl 2 "[128]" "40:1//4:48"
+julia --project=code/julia code/models/tfim_free_fermions/scripts/scan.jl 161//160 "[16384]" "8000:8:8000"
 ```
 
 ## What is rigorous
