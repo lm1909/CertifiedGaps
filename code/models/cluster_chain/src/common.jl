@@ -22,10 +22,12 @@ chain_grid(eps_s, eps_t) =
     big(10)^(ceil(Int, -log10(Float64(max(eps_s, eps_t)))) * 2^CHAIN_STEPS + 40)
 
 """
-Parameter point (g, n₀, β₀), with n₀ in two-site cells: the open target g = 1/2 at the survey's
-n₀ = 128 cells; β₀ maximizes the interval bound on a grid of step 1/4 (scripts/scan.jl).
+Parameter points (g, n₀, β₀), with n₀ in two-site cells: the open target g = 1/2 at the survey's
+n₀ = 128 cells, and the near-critical g = 159/160 at n₀ = 16384 cells; β₀ maximizes the interval
+bound on a grid of step 1/4 (100 for g = 159/160) (scripts/scan.jl).
 """
-const POINTS = [(g = 1 // 2, n0 = 128, beta0 = 175 // 2)]
+const POINTS = [(g = 1 // 2, n0 = 128, beta0 = 175 // 2),
+    (g = 159 // 160, n0 = 16384, beta0 = 8000)]
 
 tag(g) = "g$(numerator(g))_$(denominator(g))"
 certificate_path(g) = joinpath(ROOT, "results", "certificate_$(tag(g)).json.gz")
