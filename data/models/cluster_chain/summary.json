@@ -9,6 +9,16 @@
             "exact_gap": "1//1",
             "n0_cells": 128,
             "beta0": "175//2"
+        },
+        {
+            "eps_t": "122222737//100000000000000000000000000000000000000000000000000",
+            "g": "319//320",
+            "eps_s": "227323133//5000000000000000000000000000000000000000000000000000",
+            "chain_bound_decimal": 0.005982559,
+            "interval_bound_decimal": 0.005983349446339334,
+            "exact_gap": "1//160",
+            "n0_cells": 32768,
+            "beta0": "16000//1"
         }
     ],
     "format": "CertifiedGaps cluster-chain free-fermion ring certificate v1 summary"

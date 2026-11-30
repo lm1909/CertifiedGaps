@@ -36,9 +36,20 @@ $\mathrm{CS}$, $H \otimes H$ and the identity fail.
 Route 2, with the interval code of `code/models/tfim_free_fermions/` adapted to $\cos 2k$ and
 two-site cells.
 
+## Fifth parameter point: g = 319/320 (2026-11-30)
+
+The near-critical point $g = 319/320$ (exact gap $2(1-g) = 1/160$) probes the approach to the
+critical point $g = 1$ twice as closely as $g = 159/160$. The closed form serves every $g$, so the
+only change is the `POINTS` entry. The correlation length doubles again, so the seed scan
+`scripts/scan.jl 319//320 "[32768]" "16000:16000:16000"` (diagnostic, 256-bit intervals) needed
+$n_0 = 32768$ cells: at $\beta_0 = 16000$ the bound is $0.005983$, which is $95.7\%$ of the exact
+gap. Certified at $n_0 = 32768$ cells, $\beta_0 = 16000$, keeping $L_0 = 32768$ cells.
+
 ## Outcome
 
-Route 2 works. At the survey's seed length $n_0 = 128$ cells, $\beta_0 = 175/2$, the certified
-bound is $\Delta_L \ge 0.951567$ for every even $L \ge 128$ cells (exact gap $1$, survey estimate
-$0.932$). The RP factorization in the frame $(H \otimes H)\,\mathrm{CS}$ has two factors with
-entries in $\{0, \pm 1, \pm i\}$ and unit weights.
+Route 2 works at both points: $\Delta_L \ge 0.951567$ ($g = 1/2$, $L \ge 128$ cells) and
+$\Delta_L \ge 0.005983$ ($g = 319/320$, $L \ge 32768$ cells), within $`4.1\text{–}4.3\%`$ of the
+exact gaps. The RP factorization in the frame $(H \otimes H)\,\mathrm{CS}$ has two factors with
+entries in $\{0, \pm 1, \pm i\}$ and unit weights. The pre-existing certificate was regenerated
+with the new sources and every certified number in it is identical to the previous commit; only
+its `metadata` source hashes changed.
