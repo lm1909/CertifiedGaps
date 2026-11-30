@@ -1272,6 +1272,23 @@ records:
     pr: 111
     contributors: ['lm1909']
     notes: 'Floating-point survey estimate before certification: 0.178 at $(384, 161)$'
+  - id: ising-g-81-80-h-0
+    family: ising-longitudinal
+    parameter: '$g = 81/80,\ h = 0$'
+    params: {g: "81/80", h: "0"}
+    lengths: {L0: 8192}
+    bound: {value: "6948035632466849//288230376151711744", decimal: "0.024105"}
+    seed: {n0: 8192, beta0: "4000", text: 'Free-fermion closed form for $Z_L$ in 512-bit interval arithmetic'}
+    numerical_gap: "0.025"
+    gap_source: 'exact (free fermions)'
+    tier: certified
+    method: 'free-fermion closed form, interval arithmetic'
+    certificate: data/models/tfim_free_fermions/certificate_g81_80.json.gz
+    check: code/models/tfim_free_fermions/check.jl
+    date: "2026-11-30"
+    pr: null
+    contributors: ['lm1909']
+    notes: 'Near-critical point beyond $g = 41/40$; the exact gap is $2(g-1) = 1/40$'
   # ---------------------------------------------------------------- xy-field
   - id: xy-Jx-m1-Jy-1-4-h-1
     family: xy-field

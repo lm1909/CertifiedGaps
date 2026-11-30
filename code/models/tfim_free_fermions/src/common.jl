@@ -22,13 +22,15 @@ chain_grid(eps_s, eps_t) =
 
 """
 Parameter points (g, n₀, β₀). The seed lengths are those of the floating-point survey that
-listed these points as open targets; β₀ maximizes the interval bound at that n₀ on a grid of
-step 1/4 (1/2 for g = 11/10) with scripts/scan.jl.
+listed the first three points as open targets, plus the near-critical g = 81/80 at n₀ = 8192;
+β₀ maximizes the interval bound at that n₀ on a grid of step 1/4 (1/2 for g = 11/10, 200 for
+g = 81/80) with scripts/scan.jl.
 """
 const POINTS = [
     (g = 2 // 1, n0 = 128, beta0 = 175 // 4),
     (g = 5 // 4, n0 = 144, beta0 = 63 // 1),
     (g = 11 // 10, n0 = 384, beta0 = 359 // 2),
+    (g = 81 // 80, n0 = 8192, beta0 = 4000 // 1),
 ]
 
 tag(g) = "g$(numerator(g))_$(denominator(g))"
