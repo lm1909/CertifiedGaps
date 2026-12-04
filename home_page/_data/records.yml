@@ -341,6 +341,20 @@ records:
     history:
       - {date: "2026-10-12", decimal: "0.214486", lengths: 'even L ≥ 8', tier: certified, pr: 2,
          method: 'an earlier computation from the same seed'}
+  - id: staggered-h-1-5
+    family: heisenberg-staggered-field
+    parameter: '$h = 1/5$'
+    params: {h: "1/5"}
+    lengths: {L0: 8}
+    bound: {value: "7841789092774227/72057594037927936", decimal: "0.108826"}
+    seed: {n0: 8, beta0: "27/4"}
+    numerical_gap: "0.70992328"
+    tier: certified
+    certificate: data/models/heisenberg_staggered_field/certificate_1_5.json
+    date: "2026-12-04"
+    pr: null
+    contributors: ['lm1909']
+    method: 'seed (8, 27/4) from verified spectra of the 8- and 16-site rings'
   # ---------------------------------------------------------------- dimerized-heisenberg
   - id: dimerized-delta-1-2
     family: dimerized-heisenberg

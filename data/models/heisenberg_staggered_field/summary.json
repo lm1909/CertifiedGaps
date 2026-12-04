@@ -49,6 +49,16 @@
             "gap_lower_bound_decimal": 0.214238387,
             "h": "1//4",
             "n0": 8
+        },
+        {
+            "beta0": "27//4",
+            "eps_t": "26813174305583//500000000000000",
+            "eps_s": "133739699620563//1000000000000000",
+            "gap_lower_bound": "108709361//1000000000",
+            "interval_bound_decimal": 0.10882668506315456,
+            "gap_lower_bound_decimal": 0.108709361,
+            "h": "1//5",
+            "n0": 8
         }
     ],
     "description": "Seeds and gap bounds of results/certificate_<h>.json; every even L >= 8 sites"

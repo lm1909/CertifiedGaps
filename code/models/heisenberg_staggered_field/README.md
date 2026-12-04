@@ -1,8 +1,8 @@
 # Spin-1/2 Heisenberg chain in a staggered field
 
-**Certified at $h = 1, 3/4, 1/2, 7/20, 1/4$: a unique ground state and a uniform spectral gap
-$\Delta_L \ge 1.148970, 0.890950, 0.594821, 0.383520, 0.214491$ for every even chain length
-$L \ge 8$ sites.** Each certificate is produced by the shared core pipeline
+**Certified at $h = 1, 3/4, 1/2, 7/20, 1/4, 1/5$: a unique ground state and a uniform spectral
+gap $\Delta_L \ge 1.148970, 0.890950, 0.594821, 0.383520, 0.214491, 0.108826$ for every even
+chain length $L \ge 8$ sites.** Each certificate is produced by the shared core pipeline
 (`CertifiedGaps.GapCertificates.certify_point`) from verified complete spectra of the 8- and
 16-site rings. These spectra are split by an exact two-site blocking with a conserved U(1) cell
 charge. Derivations, sector data and the 20-site exploration are in [`METHOD.md`](METHOD.md);
@@ -15,6 +15,7 @@ the route memo is in [`IDEAS.md`](IDEAS.md).
 | $1/2$ | $(8, 11/2)$ | $0.594821$ | every even $L \ge 8$ sites |
 | $7/20$ | $(8, 23/4)$ | $0.383520$ | every even $L \ge 8$ sites |
 | $1/4$ | $(8, 25/4)$ | $0.214491$ | every even $L \ge 8$ sites |
+| $1/5$ | $(8, 27/4)$ | $0.108826$ | every even $L \ge 8$ sites |
 
 ## Model
 
@@ -74,6 +75,7 @@ exchange is not on-site, so no charge flip is used.
 | $1/2$ | $(8, 11/2)$ | $1.074 \times 10^{-2}$ | $1.115 \times 10^{-2}$ | $0.594821$ | $0.594245333$ | $1.23131976$ |
 | $7/20$ | $(8, 23/4)$ | $3.265 \times 10^{-2}$ | $2.743 \times 10^{-2}$ | $0.383520$ | $0.383244983$ | $0.994380622$ |
 | $1/4$ | $(8, 25/4)$ | $7.987 \times 10^{-2}$ | $4.476 \times 10^{-2}$ | $0.214491$ | $0.214238387$ | $0.812031433$ |
+| $1/5$ | $(8, 27/4)$ | $1.337 \times 10^{-1}$ | $5.363 \times 10^{-2}$ | $0.108826$ | $0.108709361$ | $0.70992328$ |
 
 The exact seed defects are stored as `seed.eps_s` and `seed.eps_t` in
 `results/certificate_<h>.json`. They are upper ends of the defect intervals, rounded up to the grid
@@ -81,11 +83,11 @@ $10^{-15}$. For $h = 1$ they are `27705127843//40000000000000` and
 `364207460943//500000000000000`. The headline bounds are `interval_bound_decimal`
 (`certified_gap_bound(εₛ, εₜ, β₀)`, outward-rounded interval arithmetic), rounded down to six
 decimals. The certificate's claim `gap_lower_bound` is the strict exact rational chain bound
-(`rational_gap_chain`), which is slightly smaller. Every $\varepsilon$ is at most the seed constant
-hardcoded in `code/lean/CertifiedGaps/Models/StaggeredHeisenberg.lean` (first entries of `s` and `t`),
-and `check.jl` checks this in exact rationals
-(`GapCertificates.lean_points`). The 16-site exact diagonalization gaps
-are floating-point references.
+(`rational_gap_chain`), which is slightly smaller. For the first five fields every $\varepsilon$ is
+at most the seed constant hardcoded in `code/lean/CertifiedGaps/Models/StaggeredHeisenberg.lean`
+(first entries of `s` and `t`), and `check.jl` checks this in exact rationals
+(`GapCertificates.lean_points`). The point $h = 1/5$ has no Lean theorem. The 16-site exact
+diagonalization gaps are floating-point references.
 
 ## Reproduce
 
@@ -94,13 +96,17 @@ environment (the model has no environment of its own):
 
 ```sh
 julia --project=code/julia -e 'using Pkg; Pkg.instantiate()'
-# All five certificates and results/summary.json (or one field: certify.jl '1//2'):
+# All six certificates and results/summary.json (or one field: certify.jl '1//2'):
 julia --project=code/julia code/models/heisenberg_staggered_field/certify.jl
 julia --project=code/julia code/models/heisenberg_staggered_field/check.jl
 julia --project=code/julia code/models/heisenberg_staggered_field/check.jl --full
 julia --project=code/julia code/models/heisenberg_staggered_field/test/runtests.jl
 # Exploratory floating-point seed scan (gitignored output):
 julia --project=code/julia code/models/heisenberg_staggered_field/scripts/scan.jl 16
+# Screening scan of coupled n0 = 10 seeds (IDEAS.md, route 5; writes no certificate):
+julia --project=code/julia code/models/heisenberg_staggered_field/scripts/ritz_scan.jl '1//5'
+# Metadata refresh of the earlier certificates after a source change (numbers unchanged):
+julia --project=code/julia code/models/heisenberg_staggered_field/scripts/refresh_metadata.jl
 ```
 
 Measured run times (Julia 1.12, 1 BLAS thread, Apple M-series laptop under heavy concurrent
@@ -110,6 +116,10 @@ load, so wall times are about twice the CPU times):
 - `check.jl --full`: 15 min wall time (488 s CPU), re-verifying the 8- and 16-site spectra of
   all five certificates (122–241 s per field);
 - `test/runtests.jl`: 34 tests, 56 s wall time (28 s CPU).
+
+After adding $h = 1/5$ (aarch64 Linux, Julia 1.12.7, two shared cores): `certify.jl '1//5'`
+190 s; `check.jl` 24 s; `check.jl --full` 727 s for all six fields (110–146 s per field);
+`test/runtests.jl` 40 tests, 42 s; `scripts/refresh_metadata.jl` 28 s.
 
 ## What is rigorous
 
@@ -135,6 +145,12 @@ load, so wall times are about twice the CPU times):
   most the stored $\varepsilon$.
 - **Floating point only:** `scripts/scan.jl`, the 16-site reference gaps and the 20-site
   candidate seeds in `METHOD.md`.
+- **Screening only:** `scripts/ritz_scan.jl` computes rigorous coupled-seed defects at
+  $n_0 = 10$ (verified 10-site spectrum, Rayleigh–Ritz bounds of the 20-site ring) but writes no
+  certificate; its bounds over the $\beta_0$ grid are reported in `IDEAS.md` as a negative result.
+- **Platform:** the $h = 1/5$ certificate was generated on aarch64 Linux (Julia 1.12.7), the
+  other five on an Apple M-series laptop; `check.jl` recomputes the interval bound and requires
+  it to equal the stored `interval_bound_decimal` on the checking platform.
 
 ## Layout
 
@@ -148,6 +164,10 @@ this directory's `results/` is a relative symlink to that canonical location.
   blocking `BLOCKING`, the points `SEEDS` and their arguments `point(h)`.
 - `scripts/scan.jl`: floating-point seed scan (`float_ring_spectrum` of the certificate's blocks
   up to 16 sites, the core Lanczos exact diagonalization beyond).
+- `scripts/ritz_scan.jl`: screening scan of coupled seeds at $n_0 = 10$ (IDEAS.md, route 5).
+- `scripts/refresh_metadata.jl`: rewrites only the `metadata` of stored certificates after a
+  model-local source change, after re-deriving every other value through the core and requiring
+  it to equal the stored one exactly.
 - `test/runtests.jl`: exact frame, RP, reflection and blocking tests, and verified spectra
   against an independent physical-frame exact diagonalization.
 - `results/certificate_<h>.json`: core-format gap certificates (one per field), with
@@ -178,3 +198,10 @@ No file is hash-pinned by its working-tree path.
   uses `is_frame_change` on two-site cells, the site model records its reflection $P = I$, and
   every certificate records `params`. The regenerated certificates have exactly the same seeds,
   defects and bounds.
+- New point $h = 1/5$ at $(8, 27/4)$, $\Delta_L \ge 0.108826$, below the previous smallest
+  field $h = 1/4$; $h = 3/20$ has no admissible seed at $n_0 = 8$. Adding it to `SEEDS` changed
+  `src/common.jl` and `check.jl` (which skips the Lean comparison at $h = 1/5$), so the five
+  earlier certificates got a metadata-only refresh (`scripts/refresh_metadata.jl`; every value
+  outside `metadata` is unchanged; the new certificate was refreshed the same way after a
+  comment fix in `certify.jl`). Coupled seeds at $n_0 = 10$ from Rayleigh–Ritz bounds on the
+  20-site ring were screened and are weaker than the $n_0 = 8$ seeds (IDEAS.md, route 5).

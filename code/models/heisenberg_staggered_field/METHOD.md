@@ -14,6 +14,14 @@ ground-state uniqueness and $\Delta_L \ge \Delta_{\mathrm{cert}}$. Each certific
 certificate (`CertifiedGaps.GapCertificates`, format `CertifiedGaps ring gap certificate v1`) with
 no model-local numerical code.
 
+The field $h = 1/5$, below the five original targets, is certified the same way at
+$(n_0, \beta_0) = (8, 27/4)$ with $\varepsilon_{\mathrm{s}} = 0.1337$, $\varepsilon_\tau = 0.0536$
+and $\Delta_L \ge 0.108826$; the large spatial defect is tolerated by the asymmetric recurrence. At
+$h = 3/20$ no $\beta_0$ on the grid $1/8$ in $[5, 10]$ is admissible at $n_0 = 8$. Coupled seeds
+at $n_0 = 10$ (complete 10-site spectrum and Rayleigh–Ritz lower bounds on the 20-site partition
+functions) are weaker than the $n_0 = 8$ seeds at $h = 1/4$ and $1/5$ and inadmissible at
+$h = 3/20$ (`IDEAS.md`, route 5; `scripts/ritz_scan.jl`).
+
 An exploratory numerical scan reaches $2n_0 = 20$ sites ($n_0 = 10$). Its candidate bounds are
 reported below as non-certified benchmarks.
 
