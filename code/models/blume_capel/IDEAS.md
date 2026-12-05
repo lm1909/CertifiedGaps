@@ -96,4 +96,22 @@ $D \in \{0, 1/2, 1, 3/2\}$ and $g \in \{1/4, 1/2, 1, 3/2, 2, 5/2\}$.
 
 ## Outcome
 
-*(To be recorded after certification and verification.)*
+Succeeded across all 12 planned grid points ($D \in \{0, 1/2, 1, 3/2\}$,
+$g \in \{1/4, 1/2, 1, 3/2, 2, 5/2\}$) using coupled $n_0 = 6$ Ritz seeds ($L = 6$ complete
+verified spectrum + $L = 12$ rigorous Rayleigh–Ritz bounds on 8 levels per block, 14 real
+symmetric blocks, max dim $22{,}218$) with a $10^{-8}$ defect pad and verified $L = 4$
+`finite_bridge`, certifying a unique ground state and uniform spectral gap for every even
+$L \ge 4$ sites:
+
+- $D = 0$ (spin-1 TFIM): $g = 5/2$ ($\ge 0.537675$), $g = 2$ ($\ge 0.043292$). At $g = 7/4$,
+  coupled $n_0 = 6$ is inadmissible.
+- $D = 1/2$: $g = 5/2$ ($\ge 0.883495$), $g = 2$ ($\ge 0.483042$). At $g = 3/2$, coupled $n_0 = 6$
+  is inadmissible.
+- $D = 1$ (tricritical neighborhood): $g = 2$ ($\ge 0.890709$), $g = 3/2$ ($\ge 0.556332$),
+  $g = 1$ ($\ge 0.263517$), $g = 1/2$ ($\ge 0.081579$). At $g = 1/4$, coupled $n_0 = 6$ is
+  inadmissible.
+- $D = 3/2$ (crystal-field paramagnetic phase): $g = 2$ ($\ge 1.312742$), $g = 1$ ($\ge 0.875178$),
+  $g = 1/2$ ($\ge 0.933544$), $g = 1/4$ ($\ge 1.100157$).
+
+All 12 certificates generated in 5 m 58 s (peak RSS 1.40 GB), and passed `check.jl`,
+`check.jl --full`, `test/runtests.jl`, and `check_records.jl`.
