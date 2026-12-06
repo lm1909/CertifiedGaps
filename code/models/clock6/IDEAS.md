@@ -81,4 +81,20 @@ $g \in \{12, 10, 8, 7, 6, 23/4\}$.
 
 ## Outcome
 
-*(To be recorded after certification and verification.)*
+Succeeded at all six planned transverse fields ($g \in \{12, 10, 8, 7, 6, 23/4\}$) using coupled
+$n_0 = 4$ Ritz seeds ($L = 4$ complete verified spectrum + $L = 8$ rigorous Rayleigh–Ritz upper
+bounds on 8 levels per block, 30 real symmetric blocks, max dim $35{,}050$) with a $10^{-8}$
+defect pad and verified $L = 2$ `finite_bridge`, certifying a unique ground state and uniform
+spectral gap for every even $L \ge 2$ sites:
+
+- $g = 12$: $\Delta_L \ge 4.453425$ (chain $> 4.448818$), seed $(4, 11/16)$
+- $g = 10$: $\Delta_L \ge 3.153797$ (chain $> 3.149898$), seed $(4, 13/16)$
+- $g = 8$: $\Delta_L \ge 1.844209$ (chain $> 1.842625$), seed $(4, 1)$
+- $g = 7$: $\Delta_L \ge 1.184633$ (chain $> 1.183225$), seed $(4, 9/8)$
+- $g = 6$: $\Delta_L \ge 0.467077$ (chain $> 0.466473$), seed $(4, 21/16)$
+- $g = 23/4$: $\Delta_L \ge 0.236266$ (chain $> 0.235990$), seed $(4, 23/16)$
+
+At $g = 11/2$, coupled $n_0 = 4$ is inadmissible (checked with both 8 and 16 levels per block).
+All 6 certificates generated in 4 min 38 s (peak RSS 1.67 GB) and passed `check.jl` (42.3 s),
+`check.jl --full` (4 min 35 s, peak RSS 1.76 GB), `test/runtests.jl` (36/36, 44.3 s), and
+`check_records.jl`.
