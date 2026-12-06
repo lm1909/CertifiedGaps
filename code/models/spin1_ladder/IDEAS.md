@@ -80,4 +80,20 @@ formalization in `Leaderboard.Models.SpinOneLadder`, `Leaderboard.Chains.SpinOne
 
 ## Outcome
 
-*(To be recorded after certification, Lean 4 formalization, and verification.)*
+Succeeded at all five planned rung couplings ($J_\perp \in \{16, 14, 12, 10, 9\}$) using
+coupled $n_0 = 4$ selective Ritz seeds ($L = 4$ complete verified spectrum + 6 key $S^z = 0$
+blocks of the 8-rung ring, max dim $163{,}129$, $10^{-8}$ defect pad), proving a unique ground
+state and uniform gap for every even $L \ge 4$ rungs ($N \ge 8$ spins, $4 \mid N$):
+
+- $J_\perp = 16$: $\Delta_L \ge 5.062407$ (Lean $> 5.062308$), seed $(4, 9/16)$
+- $J_\perp = 14$: $\Delta_L \ge 3.815730$ (Lean $> 3.815640$), seed $(4, 5/8)$
+- $J_\perp = 12$: $\Delta_L \ge 2.581652$ (Lean $> 2.581570$), seed $(4, 11/16)$
+- $J_\perp = 10$: $\Delta_L \ge 1.323101$ (Lean $> 1.323032$), seed $(4, 13/16)$
+- $J_\perp = 9$: $\Delta_L \ge 0.618341$ (Lean $> 0.618281$), seed $(4, 15/16)$
+
+At $J_\perp = 17/2$ and $8$, coupled $n_0 = 4$ is inadmissible. All 5 points generated in
+21 min 03 s (peak RSS 2.85 GB) and passed `check.jl` (2 min 26 s), `check.jl --full`
+(20 min 08 s, peak RSS 2.82 GB), `test/runtests.jl` (27/27, 1 min 32 s), plus full Lean 4
+formalization (`Leaderboard.Models.SpinOneLadder`, `Leaderboard.Chains.SpinOneLadder`,
+`Leaderboard.Records.SpinOneLadder`), `leaderboard_audit`, `leanchecker`, and
+`check_records.jl`.

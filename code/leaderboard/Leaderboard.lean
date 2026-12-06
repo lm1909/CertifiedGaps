@@ -15,6 +15,7 @@ import Leaderboard.Records.StaggeredHeisenberg
 import Leaderboard.Records.DimerizedHeisenberg
 import Leaderboard.Records.SpinOneDimerized
 import Leaderboard.Records.SpinOneLargeD
+import Leaderboard.Records.SpinOneLadder
 import Leaderboard.Records.HeisenbergLadder
 import Leaderboard.Records.TwoLegIsing
 import Leaderboard.Records.IsingLongitudinal
