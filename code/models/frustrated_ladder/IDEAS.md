@@ -79,4 +79,21 @@ Lean 4 formalization in `Leaderboard.Models.FrustratedLadder`,
 
 ## Outcome
 
-*(To be recorded after certification, Lean 4 formalization, and verification.)*
+Succeeded at all 16 grid points ($J_\times \in \{1/4, 1/2, 3/4, 1\}$) using complete verified
+spectra of the 4- and 8-rung rings ($n_0 = 4$, 91 real blocks, max dim $715$) in the unrotated
+physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$, proving a unique ground
+state and uniform gap for every even $L \ge 4$ rungs ($N \ge 8$ spins, $4 \mid N$):
+
+- $J_\times = 1/4$: $J_\perp = 3$ ($\ge 0.764833$), $5/2$ ($\ge 0.430957$).
+- $J_\times = 1/2$: $J_\perp = 3$ ($\ge 1.110072$), $5/2$ ($\ge 0.766362$), $2$ ($\ge 0.394574$),
+  $7/4$ ($\ge 0.172028$).
+- $J_\times = 3/4$: $J_\perp = 3$ ($\ge 1.545482$), $5/2$ ($\ge 1.169921$), $2$ ($\ge 0.774432$),
+  $7/4$ ($\ge 0.541698$), $3/2$ ($\ge 0.180199$).
+- $J_\times = 1$ (composite-spin line): $J_\perp = 3$ ($\ge 2.270259$), $5/2$ ($\ge 1.890571$),
+  $2$ ($\ge 1.490974$), $7/4$ ($\ge 0.905666$), $13/8$ ($\ge 0.451007$).
+
+All 16 points generated in 2 min 45 s (peak RSS 1.25 GB) and passed `check.jl` (25.3 s),
+`check.jl --full` (2 min 23 s), `test/runtests.jl` (29/29, 25.2 s), plus full Lean 4
+formalization (`Leaderboard.Models.FrustratedLadder`, `Leaderboard.Chains.FrustratedLadder`,
+`Leaderboard.Records.FrustratedLadder`), `leaderboard_audit`, `leanchecker`, and
+`check_records.jl`.

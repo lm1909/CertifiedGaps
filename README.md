@@ -57,6 +57,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Spin-1 dimerized Heisenberg chain | 2 | $0.5288$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/spin1_dimerized`](code/models/spin1_dimerized/) |
 | Spin-1 Heisenberg chain with single-ion anisotropy | 4 | $0.8994$, at $D = 4$ | even $L \ge 6$ | [`code/models/spin1_largeD`](code/models/spin1_largeD/) |
 | Two-leg spin-½ Heisenberg ladder | 5 | $1.1024$, at $J_\perp = 4$ | even $L \ge 4$ | [`code/models/heisenberg_ladder`](code/models/heisenberg_ladder/) |
+| Frustrated two-leg spin-½ Heisenberg ladder | 16 | $2.2702$, at $J_\times = 1, J_\perp = 3$ | even $L \ge 4$ | [`code/models/frustrated_ladder`](code/models/frustrated_ladder/) |
 | Two-leg transverse-field Ising ladder | 3 | $2.5466$, at $g = 4$ | even $L \ge 4$ | [`code/models/two_leg_tfim`](code/models/two_leg_tfim/) |
 
 The following genuinely two-dimensional result uses verified Julia seed arithmetic and the
