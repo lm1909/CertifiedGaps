@@ -92,8 +92,8 @@ julia --project=code/julia code/models/blbq_lifted_seed/certify.jl
 
 Measured on a shared two-core aarch64 machine: `certify.jl` from the stored levels 4 min 55 s and `check.jl`
 2 min 29 s for the three points; `julia -t 2 check.jl --full theta_m1_20` 15 min 33 s for one point; the tests
-with the first two points 4 min 49 s. Most of this is waiting for the processor; the processor times are 67 s, 55 s, 7 min 50 s, and
-56 s. `check.jl` accepts the names of points, for example `check.jl --full theta_0`.
+58 s. Much of this is waiting for the processor; the processor times are 67 s, 55 s, 7 min 50 s, and 50 s.
+`check.jl` accepts the names of points, for example `check.jl --full theta_0`.
 
 ## What is rigorous
 
