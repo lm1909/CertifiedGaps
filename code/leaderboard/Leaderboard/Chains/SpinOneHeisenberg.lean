@@ -18,7 +18,7 @@ namespace Leaderboard.Chains.SpinOneHeisenberg
 open CertifiedGaps
 
 /-- `spin1-temperature-lifting`: seed `(n₀, β₀) = (60, 833/32)` from
-`models/spin1/experiments/temperature-lift.json`; `log r / β₀ ≥ 0.072930044`. -/
+`data/models/spin1/experiments/temperature-lift.json`; `log r / β₀ ≥ 0.072930044`. -/
 def temperature_lifting : ChainCertificate where
   s := [30530206e-9, 69112113e-10, 20498089e-11, 12001763e-14, 31952866e-21, 20628361e-34,
       85114607e-61, 14488993e-113, 41986184e-219, 35256793e-430, 2486083e-851, 12361218e-1696,
@@ -31,8 +31,22 @@ def temperature_lifting : ChainCertificate where
 
 theorem temperature_lifting_valid : temperature_lifting.Valid := by decide +kernel
 
+/-- `spin1-partial-spectra`: seed `(n₀, β₀) = (56, 667/32)` from
+`data/models/blbq_lifted_seed/certificate_theta_0.json`; `log r / β₀ ≥ 0.150146`. -/
+def partial_spectra : ChainCertificate where
+  s := [83823633e-10, 56626127e-11, 14458954e-13, 62495996e-19, 88813869e-30, 16020605e-51,
+      51344036e-95, 52724204e-182, 55596834e-356, 6182016e-703, 76434644e-1400, 1168451e-2790,
+      27305555e-5575, 14911867e-11142, 44472756e-22277]
+  t := [16132177e-9, 56607877e-11, 6436213e-13, 82850641e-20, 13728458e-31, 37694112e-55,
+      28416922e-102, 1615043e-195, 52167278e-385, 54428498e-762, 59249228e-1516, 70209421e-3024,
+      98587256e-6040, 19438895e-12071, 75574128e-24135]
+  r := 22864973e-6
+  ε := 44472756e-22277
+
+theorem partial_spectra_valid : partial_spectra.Valid := by decide +kernel
+
 /-- `spin1-source1`: seed `(n₀, β₀) = (2304, 784)` from
-`models/spin1/results/scalars.json`; `log r / β₀ ≥ 0.004742`. -/
+`data/models/spin1/scalars.json`; `log r / β₀ ≥ 0.004742`. -/
 def heisenberg : ChainCertificate where
   s := [84513e-7, 25862131e-11, 16930006e-14, 60177313e-21, 7259296e-33, 10539532e-59,
       22216347e-111, 98713215e-215, 19488598e-421, 75961091e-835, 11540175e-1661, 26635128e-3315,

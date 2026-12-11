@@ -18,5 +18,6 @@ import Leaderboard.Records.SpinOneLargeD
 import Leaderboard.Records.HeisenbergLadder
 import Leaderboard.Records.TwoLegIsing
 import Leaderboard.Records.IsingLongitudinal
+import Leaderboard.Records.BilinearBiquadratic
 
 /-! # The spectral-gap leaderboard: record statements and records (see `leaderboard/README.md`) -/

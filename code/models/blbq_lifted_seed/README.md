@@ -37,8 +37,8 @@ $Q_{\alpha\beta} = -\frac12 (G_\alpha G_\beta + G_\beta G_\alpha)$. Then
      - \sin\theta \sum_{\alpha\beta} Q_{\alpha\beta} \otimes Q_{\alpha\beta}, \qquad o = 0,
 ```
 
-with nonnegative weights at both angles (the second one vanishes at $\theta = 0$). `verify_rp` in [`src/BLBQLiftedSeed.jl`](src/BLBQLiftedSeed.jl)
-checks the operator identity $`X^2 = \frac12 \sum G \otimes G + \sum Q \otimes Q`$ over the rationals, the sign of
+with nonnegative weights at both angles (the second one vanishes at $\theta = 0$). `verify_rp` in
+[`src/BLBQLiftedSeed.jl`](src/BLBQLiftedSeed.jl) checks the operator identity $`X^2 = \frac12 \sum G \otimes G + \sum Q \otimes Q`$ over the rationals, the sign of
 both weights in interval arithmetic, and the unitary equivalence of this bond with the $S^z$-basis matrix
 of the spectra. The factors are real with $o = 0$, so each bond has the form
 $`-h = \sum_a C_a \otimes \overline{C_a}`$.
@@ -73,8 +73,8 @@ The results, with the defects rounded up, are:
 The interval bound is `certified_gap_bound`, the rational chain is `rational_gap_chain`. Both hold for every
 even $L \ge n_0$. The column $\beta$ is the inverse temperature of the seed, $\beta_0$ in the first table.
 
-At $\theta = -1/10$, rings of at most 12 sites admit no seed in our scan. Two more sites make the difference, because the cap
-of the $I$ sector must exceed 1 only slightly.
+At $\theta = -1/10$, rings of at most 12 sites admit no seed in our scan. Two more
+sites make the difference, because the cap of the $I$ sector must exceed 1 only slightly.
 
 ## Reproduce
 
@@ -87,10 +87,9 @@ julia --project=code/julia code/models/blbq_lifted_seed/test/runtests.jl
 julia --project=code/julia code/models/blbq_lifted_seed/certify.jl
 ```
 
-Measured on a shared two-core aarch64 machine: `check.jl` 2 min 13 s, `julia -t 2 check.jl --full` 20 min
-37 s, the tests 6 min 36 s, and `certify.jl` from the stored levels 3 min. Most of this is waiting for the
-processor; the processor times are 38 s, 7 min 37 s, 58 s, and 44 s. Computing the levels for a new
-point takes about 10 minutes.
+Measured on a shared two-core aarch64 machine for both points together: `certify.jl` from the stored levels
+1 min 24 s, `julia -t 2 check.jl --full` 33 min 53 s, the tests 4 min 49 s, and `check.jl` 2 min 11 s. Most of
+this is waiting for the processor; the processor times are 52 s, 14 min 49 s, 56 s, and 44 s.
 
 ## What is rigorous
 
@@ -106,8 +105,8 @@ point takes about 10 minutes.
   (`CertifiedGaps.LiftedSeed.purities`) and the doubling argument. The records
   `Leaderboard.Records.SpinOneHeisenberg.partial_spectra` and
   `Leaderboard.Records.BilinearBiquadratic.theta_m1_10` prove the gap from the two seed inequalities,
-  which they take as hypotheses. The trace table and the tail bound of `METHOD.md`, Section 3, rest on
-  this directory.
+  which they take as hypotheses. The sector decomposition of the traces, the trace table and the tail
+  bound (`METHOD.md`, Sections 1 to 3) are not formalized for these points.
 - **Not trusted:** the Lanczos vectors, the trial tensor, and the search for the seed parameters
   (`scripts/`). Their output enters only as data that the checker verifies.
 
@@ -124,7 +123,7 @@ The stored table is widened by $10^{-7}$, so that a replay with another BLAS lib
 | `src/TrialEnergy.jl` | upper bound on the energy of the matrix-product state |
 | `src/LiftedSeed.jl` | the two defects from the trace table |
 | `scripts/trial_state.jl`, `scripts/scan_seed.jl` | floating-point searches for the trial tensor and the seed |
-| `test/runtests.jl` | unit tests and perturbed certificates |
+| `test/runtests.jl` | unit tests, perturbed certificates, and a comparison with the exact traces of `code/models/spin1` |
 | `results/certificate_<id>.json` | certificates; `<id>` is `theta_0` or `theta_m1_10` |
 | `results/levels_<id>_n*_g*.json.gz` | enclosed levels per ring and twist ($g = 1, 2, 3$ for $1, P, C$) |
 | `results/trial_<id>.json` | trial tensor, integers in units of $2^{-30}$ |

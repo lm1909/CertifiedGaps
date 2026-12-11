@@ -134,6 +134,29 @@ end
     end
 end
 
+@testset "exact traces of the spin-1 certificate" begin
+    # 49/4 and κ = 700741/500000 are the parameters of `code/models/spin1`, whose integer
+    # calculation shares no code with the spectra here.
+    κ, β = Q(700741, 500000), Q(49, 4)
+    data, _ = B.rings(B.Point(0 // 1, κ, β, Q[2, 3], 12, 2, 1, 1),
+        n -> ntuple(g -> B.read_levels(B.level_path("theta_0", n, g), 0 // 1, n, g), 3))
+    file = joinpath(@__DIR__, "..", "..", "..", "..", "data", "models", "spin1", "source1.json")
+    rows = B.read_exact_json(file)["certificates"]
+    compared = 0
+    for ring in data
+        z = trace_bounds(ring, β, κ)
+        for g in 1:3
+            row = filter(r -> (B.int(r["n"]), B.int(r["twist"])) == (ring.n, g - 1), rows)
+            isempty(row) && continue
+            lo, hi = B.parse_rational.((only(row)["lower"], only(row)["upper"]))
+            @test z[g][1] <= hi && lo <= z[g][2]
+            @test z[g][2] - z[g][1] < 1e-3
+            compared += 1
+        end
+    end
+    @test compared >= 10
+end
+
 @testset "level files" begin
     mktempdir() do dir
         levels = partial_levels(6, c, 1; howmany = M -> 3, Mmax = 1)

@@ -205,6 +205,28 @@ records:
          method: 'temperature lifting, simpler estimate'}
       - {date: "2026-10-10", decimal: "0.016978269", lengths: 'even L ≥ 36', tier: certified, pr: null,
          method: 'OpenAI data, sharper estimate'}
+  - id: spin1-partial-spectra
+    family: spin1-heisenberg
+    parameter: 'periodic ring'
+    lengths: {L0: 56}
+    bound: {value: "150148//1000000", decimal: "0.150148"}
+    seed: {n0: 56, beta0: "667/32", text: 'Twisted traces on even rings $n \le 14$ at $\beta = 29/2$, lifted to $\beta_0 = 667/32$; a matrix-product state on 112 sites'}
+    numerical_gap: "0.41048"
+    tier: certified
+    method: 'temperature lifting, partial spectra with a reflection-positivity tail bound'
+    lean: {name: Leaderboard.Records.SpinOneHeisenberg.partial_spectra, r: "22864973/1000000", beta: "667/32", decimal: "0.150146"}
+    certificate: data/models/blbq_lifted_seed/certificate_theta_0.json
+    check: code/models/blbq_lifted_seed/check.jl
+    date: "2026-12-11"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      The calculation of the bilinear–biquadratic chain at $\theta = 0$. The rings of 4, 6, 8 sites have
+      complete verified spectra; on 10, 12, 14 sites only a few low levels per symmetry block are
+      enclosed, and reflection positivity bounds the weight of the others. The two sites beyond the
+      12-site traces of the OpenAI periodic preprint double the bound, for $L \ge 56$. The row
+      `spin1-temperature-lifting` also covers $36 \le L \le 54$. The Lean 4 theorem uses the purity
+      inequalities at the seed as hypotheses.
   - id: spin1-source1
     family: spin1-heisenberg
     parameter: 'periodic ring'
@@ -1346,6 +1368,7 @@ records:
     numerical_gap: "0.338"
     tier: certified
     method: 'temperature lifting, partial spectra with a reflection-positivity tail bound'
+    lean: {name: Leaderboard.Records.BilinearBiquadratic.theta_m1_10, r: "40032571/10000000", beta: "28", decimal: "0.049539"}
     certificate: data/models/blbq_lifted_seed/certificate_theta_m1_10.json
     date: "2026-12-11"
     pr: null

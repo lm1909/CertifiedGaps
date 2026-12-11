@@ -31,8 +31,8 @@ $n_0 = 24$–$34$. The correlation length is about 4.2 sites, and the gap is abo
 ## Choice
 
 Route 4 with the trace bound. The cost is one Lanczos run per block (largest dimension 41,835 at 14
-sites, 324,862 at 16 sites) and no spectrum beyond 8 sites. The scaling with $\beta_0$ is favorable, because a lower temperature
-needs fewer levels. The scaling with the ring is $3^n/n$ per block, with a small prefactor.
+sites, 324,862 at 16 sites) and no spectrum beyond 8 sites. The scaling with
+$\beta_0$ is favorable, because a lower temperature needs fewer levels. The scaling with the ring is $3^n/n$ per block, with a small prefactor.
 
 ## Outcome
 

@@ -21,6 +21,9 @@ weaker seed. The proof uses the proved moment inequalities and the chain, never 
 temperature, and covers the rings of 36 to 58 sites from the seed at 36 sites, `β = 49/4`, in one
 step. Its rate `r^{8/17}` at the bridge is checked as `r⁸ z¹⁷ < (1 - z)¹⁷`, since
 `(49/4) / (833/32) = 8/17`.
+
+`partial_spectra` starts from the ring of 56 sites at `β₀ = 667/32`. `code/models/blbq_lifted_seed`
+bounds its seed defects (point `theta_0`) from twisted traces on rings of at most 14 sites.
 -/
 
 namespace Leaderboard.Records.SpinOneHeisenberg
@@ -44,5 +47,14 @@ theorem temperature_lifting :
     rw [partitionFunction_spectrum]
     exact (spatialMomentBounds β hβ).mono (by norm_num)) _
     Chains.SpinOneHeisenberg.temperature_lifting_valid 8 17
+
+/-- The spin-1 Heisenberg chain, from the seed at 56 sites obtained from rings of at most 14
+sites. -/
+theorem partial_spectra :
+    Record.Seeded spectrum 56 22864973e-6 (667 / 32) 56 83823633e-10 16132177e-9 :=
+  Record.Seeded.of_chain spectrum (fun β hβ ↦ by
+    rw [partitionFunction_spectrum]
+    exact (spatialMomentBounds β hβ).mono (by norm_num)) _
+    Chains.SpinOneHeisenberg.partial_spectra_valid
 
 end Leaderboard.Records.SpinOneHeisenberg
