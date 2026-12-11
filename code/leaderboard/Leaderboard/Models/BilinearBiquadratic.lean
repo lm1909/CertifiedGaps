@@ -118,7 +118,7 @@ theorem bondMatrix_eq {θ : ℝ} (hs : sin θ ≤ 0) (hc : 0 ≤ cos θ) :
 theorem bondMatrix_eq_of_mem {θ : ℝ} (h : -(π / 2) ≤ θ) (h0 : θ ≤ 0) :
     (model θ).bondMatrix = (cos θ : ℂ) • exchange + (sin θ : ℂ) • (exchange * exchange) := by
   have hπ := pi_pos
-  simpa using bondMatrix_eq (sin_nonpos_of_nonpos_of_neg_pi_le h0 (by linarith))
+  exact bondMatrix_eq (sin_nonpos_of_nonpos_of_neg_pi_le h0 (by linarith))
     (cos_nonneg_of_neg_pi_div_two_le_of_le h (by linarith))
 
 /-- The bilinear–biquadratic chain has no on-site term. -/
