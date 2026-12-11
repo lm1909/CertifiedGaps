@@ -17,6 +17,20 @@ namespace Leaderboard.Chains.BilinearBiquadratic
 
 open CertifiedGaps
 
+/-- `blbq-theta-m1-20`: seed `(n₀, β₀) = (84, 30)` from
+`data/models/blbq_lifted_seed/certificate_theta_m1_20.json`; `log r / β₀ ≥ 0.103208`. -/
+def theta_m1_20 : ChainCertificate where
+  s := [84849952e-10, 59671337e-11, 16369883e-13, 81241181e-19, 15127761e-29, 46567811e-51,
+      43384068e-94, 37643551e-180, 28340739e-352, 1606395e-695, 51610098e-1385, 53272045e-2762,
+      56758216e-5516, 64429902e-11024, 83024246e-22040]
+  t := [16777952e-9, 6138069e-10, 7569224e-13, 1145878e-18, 26260728e-31, 13792517e-54,
+      38046706e-101, 28951037e-194, 16763251e-380, 56201317e-753, 63171761e-1498, 79813428e-2988,
+      12740367e-5967, 32463391e-11927, 21077436e-23846]
+  r := 22115096e-6
+  ε := 83024246e-22040
+
+theorem theta_m1_20_valid : theta_m1_20.Valid := by decide +kernel
+
 /-- `blbq-theta-m1-10`: seed `(n₀, β₀) = (84, 28)` from
 `data/models/blbq_lifted_seed/certificate_theta_m1_10.json`; `log r / β₀ ≥ 0.049539`. -/
 def theta_m1_10 : ChainCertificate where

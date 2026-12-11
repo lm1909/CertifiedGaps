@@ -13,6 +13,12 @@ namespace Leaderboard.Records.BilinearBiquadratic
 
 open CertifiedGaps Leaderboard.Models.BilinearBiquadratic
 
+/-- The spin-1 bilinear–biquadratic chain at `θ = -1/20`. The seed defects come from
+`code/models/blbq_lifted_seed` (point `theta_m1_20`). -/
+theorem theta_m1_20 :
+    Record.Seeded (model (-1 / 20)).spectrum 84 22115096e-6 30 84 84849952e-10 16777952e-9 :=
+  RPRing.seeded (model (-1 / 20)) _ Chains.BilinearBiquadratic.theta_m1_20_valid
+
 /-- The spin-1 bilinear–biquadratic chain at `θ = -1/10`. The seed defects come from
 `code/models/blbq_lifted_seed` (point `theta_m1_10`). -/
 theorem theta_m1_10 :

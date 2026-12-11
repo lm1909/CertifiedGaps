@@ -51,3 +51,5 @@ $(0.04731, 0.07365)$ gives $\Delta_L \ge 0.049541$ for even $L \ge 84$ (`README.
 - **$\theta = 0$:** the same calculation at the Heisenberg point gives $\Delta_L \ge 0.150148$ for even
   $L \ge 56$, twice the bound from 12-site traces (0.0729, for $L \ge 36$). In our scan the best seed at 48 sites
   gives 0.1288.
+- **$\theta = -1/20$:** $\Delta_L \ge 0.103210$ for even $L \ge 84$. The bound falls by about 0.05 per step of
+  $1/20$, so 14 sites probably do not reach much beyond $\theta = -1/10$ (not computed).

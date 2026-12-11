@@ -371,10 +371,10 @@
     },
     "metadata": {
         "source_sha256": {
-            "models/blbq_lifted_seed/check.jl": "638ceab293447f10dab823f62871b71120b13776f4289343e2fd380b5d55f4db",
+            "models/blbq_lifted_seed/check.jl": "a08e2c88955b97f54338f8232b82a722bb63e57db1c98bf362f648fd1ee348b8",
             "models/blbq_lifted_seed/src/TraceTable.jl": "aa29d003b67eadcc1b083e82e50e1af2d60ca320d4901c0eaa6048655d594bd4",
             "models/blbq_lifted_seed/src/TrialEnergy.jl": "7245d0786f510070b9173ea132c0c992ea0e57a3dec7611b2b7102ae64ab95ee",
-            "models/blbq_lifted_seed/src/points.jl": "33ccb7c2e03a46d080218b7853f87f2531cefe1dc14993c3984b43dc3dbd9985",
+            "models/blbq_lifted_seed/src/points.jl": "8c26f60fe51b64ab55473cf6fec319a2f763107d0a36fb3cab5acac30b3580c7",
             "models/blbq_lifted_seed/certify.jl": "b063c70c1781aa1447d0f0fa5b730297ba76e8bead7c73865f2c66cabf4df158",
             "models/blbq_lifted_seed/src/BLBQLiftedSeed.jl": "f8df6df6807fe209d8057bfc4bcc9dac3a063932235eb324add68cd04852f947",
             "models/blbq_lifted_seed/src/LiftedSeed.jl": "2c6785c051afa8c8e4f284beee31e3093fa881e792e78fc6691410e72eb784b0",
@@ -419,8 +419,8 @@
         "certified": true,
         "blas_threads": 1,
         "config": "point theta_0",
-        "created_utc": "2026-12-11T01:20:15.146",
-        "julia_threads": 2,
+        "created_utc": "2026-12-11T02:42:10.784",
+        "julia_threads": 1,
         "julia": "1.12.7",
         "IntervalArithmetic": "1.0.12"
     }

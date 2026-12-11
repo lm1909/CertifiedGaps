@@ -14,7 +14,7 @@ certificate contents or recompute numerical results.
 | `models/lean_seeds/` | Witness studies, exact arithmetic outputs, and cost diagnostics supporting the Lean seed generators |
 | `models/spin2/` | Stored trial certificates and local numerical studies; no uniform spin-2 gap certificate |
 | `models/blbq_haldane/` | Negative-result scan summaries and diagnostic data; no gap certificate |
-| `models/blbq_lifted_seed/` | Gap certificates at $\theta = 0$ (spin-1 Heisenberg) and $\theta = -1/10$, enclosed low levels of the twisted rings, and the trial tensor |
+| `models/blbq_lifted_seed/` | Gap certificates at $\theta = 0$ (spin-1 Heisenberg), $-1/20$ and $-1/10$, enclosed low levels of the twisted rings, and the trial tensor |
 | `models/aklt/` | Local, regenerable pilot outputs; no gap certificate and no shipped numerical dataset |
 | `references/` | External evidence and paper sources; see below |
 

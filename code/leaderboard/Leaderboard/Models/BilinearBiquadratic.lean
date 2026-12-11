@@ -114,15 +114,12 @@ theorem bondMatrix_eq {θ : ℝ} (hs : sin θ ≤ 0) (hc : 0 ≤ cos θ) :
   push_cast
   ring
 
-/-- The bond of the certified point `θ = -1/10`. -/
-theorem bondMatrix_neg_one_div_ten :
-    (model (-1 / 10)).bondMatrix = (cos (-1 / 10) : ℂ) • exchange +
-      (sin (-1 / 10) : ℂ) • (exchange * exchange) := by
-  have h := bondMatrix_eq (θ := -1 / 10)
-    (sin_nonpos_of_nonpos_of_neg_pi_le (by norm_num) (by linarith [two_le_pi]))
-    (cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [two_le_pi])
-      (by linarith [two_le_pi]))
-  simpa using h
+/-- The bond of `model θ` for every `θ ∈ [-π/2, 0]`, in particular at the certified points. -/
+theorem bondMatrix_eq_of_mem {θ : ℝ} (h : -(π / 2) ≤ θ) (h0 : θ ≤ 0) :
+    (model θ).bondMatrix = (cos θ : ℂ) • exchange + (sin θ : ℂ) • (exchange * exchange) := by
+  have hπ := pi_pos
+  simpa using bondMatrix_eq (sin_nonpos_of_nonpos_of_neg_pi_le h0 (by linarith))
+    (cos_nonneg_of_neg_pi_div_two_le_of_le h (by linarith))
 
 /-- The bilinear–biquadratic chain has no on-site term. -/
 theorem oc_eq (θ : ℝ) : (model θ).oc = 0 := by ext; simp [RPRing.oc, model]
