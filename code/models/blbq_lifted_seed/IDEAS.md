@@ -1,4 +1,4 @@
-# Routes to a certificate for the bilinear–biquadratic ring at $\theta = -1/10$
+# Routes to a certificate for the bilinear–biquadratic ring near $\theta = 0$
 
 The survey in [`code/models/blbq_haldane`](../blbq_haldane/README.md) proves reflection positivity and
 shows that seeds from complete spectra ($n_0 \le 6$) fail. It estimates the first unshifted seed near
@@ -48,3 +48,6 @@ $(0.04731, 0.07365)$ gives $\Delta_L \ge 0.049541$ for even $L \ge 84$ (`README.
   about 3 from 12 to 14 sites.
 - The trial energy does not limit the bound: bond dimension 40 gives $-1.6348764$ per site on 168
   sites, against $\kappa = 1.634876$.
+- **$\theta = 0$:** the same calculation at the Heisenberg point gives $\Delta_L \ge 0.150148$ for even
+  $L \ge 56$, twice the bound from 12-site traces (0.0729, for $L \ge 36$). In our scan the best seed at 48 sites
+  gives 0.1288.
