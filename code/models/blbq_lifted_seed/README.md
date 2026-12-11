@@ -79,7 +79,10 @@ julia --project=code/julia code/models/blbq_lifted_seed/test/runtests.jl
 julia --project=code/julia code/models/blbq_lifted_seed/certify.jl
 ```
 
-RUNTIMES
+Measured on a shared two-core aarch64 machine: `check.jl` 2 min 13 s, `julia -t 2 check.jl --full` 20 min
+37 s, the tests 6 min 36 s, and `certify.jl` from the stored levels 3 min. Most of this is waiting for the
+processor; the processor times are 38 s, 7 min 37 s, 58 s, and 44 s. Computing the levels for a new
+point takes about 10 minutes.
 
 ## What is rigorous
 

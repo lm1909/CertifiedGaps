@@ -2,10 +2,10 @@
     BLBQLiftedSeed
 
 Gap certificates for the spin-1 bilinear–biquadratic ring H_L = Σ_j [cos ϑ X_j + sin ϑ X_j²],
-X_j = S_j·S_{j+1}, from twisted traces on rings of at most 16 sites. The steps are
+X_j = S_j·S_{j+1}, from twisted traces on rings of at most 14 sites. The steps are
 
 1. `TwistedRings`: enclosed levels of the twisted rings (complete for n ≤ 8, the lowest ones for
-   n = 10, 12, 14, 16);
+   n = 10, 12, 14);
 2. `TraceTable`: two-sided trace bounds that cover the missed levels by reflection positivity;
 3. `TrialEnergy`: a matrix-product state on 4k sites with energy below −4kκ;
 4. `LiftedSeed`: the two seed defects in exact rationals (the conditions of the Lean
@@ -34,8 +34,7 @@ const RESULTS = joinpath(MODEL, "results")
 "Complete rings, recomputed by every check."
 const FULL_RINGS = (4, 6, 8)
 "Number of enclosed levels per block with S^z = 0, 1, 2, … on the larger rings."
-const LEVEL_COUNTS = (10 => (24, 24, 18, 12, 8), 12 => (16, 16, 12, 6), 14 => (8, 8, 4),
-    16 => (6, 6, 3))
+const LEVEL_COUNTS = (10 => (24, 24, 18, 12, 8), 12 => (16, 16, 12, 6), 14 => (8, 8, 4))
 const PARTIAL_RINGS = first.(LEVEL_COUNTS)
 
 counts(n) = last(only(filter(p -> first(p) == n, LEVEL_COUNTS)))
@@ -210,7 +209,7 @@ end
     certify(id; dir = RESULTS)
 
 Write the certificate of `POINTS[id]` from the stored trial tensor and the stored levels;
-levels that are not stored yet are computed first (about an hour on one core).
+levels that are not stored yet are computed first (minutes; `julia -t 2` uses two cores).
 """
 function certify(id; dir = RESULTS)
     p = POINTS[id]
@@ -242,7 +241,8 @@ function certify(id; dir = RESULTS)
             "weights" => [[string(inf(w)), string(sup(w))] for w in rp]),
         "shift" => string(p.κ), "table_beta" => string(p.β₀),
         "traces" => encode_bounds(traces), "tails" => tails,
-        "trial" => Dict("length" => trial_length(p), "energy_upper" => string(round_up_to(energy, 12))),
+        "trial" => Dict("length" => trial_length(p),
+            "energy_upper" => string(round_up_to(energy, 12))),
         "lifted_seed" => encode_seed(S),
         "seed" => Dict("n0" => n₀(p), "beta0" => string(β(p)), "eps_s" => string(S.εs),
             "eps_t" => string(S.εt)),
@@ -250,8 +250,8 @@ function certify(id; dir = RESULTS)
         "interval_bound_decimal" => bound,
         "lengths" => Dict("L0" => n₀(p), "parity" => "even", "boundary" => "periodic"),
         "input_sha256" => Dict(f => sha256_file(joinpath(dir, f)) for f in inputs),
-        "metadata" => model_metadata(MODEL, "point $id"; packages = (IntervalArithmetic, KrylovKit),
-            certified = true))
+        "metadata" => model_metadata(MODEL, "point $id";
+            packages = (IntervalArithmetic, KrylovKit), certified = true))
     write_result(certificate_path(id; dir), cert)
     println("$id: n0 = $(n₀(p)), beta = $(β(p)), eps_s = $(Float64(S.εs)), ",
         "eps_t = $(Float64(S.εt)), gap >= $bound (chain $(chain["gap_strict_lower"]))")
@@ -296,7 +296,9 @@ function check(id; full = false, dir = RESULTS)
         steps = length(cert["chain"]["finite_intervals"]))
     chain["gap_strict_lower"] == cert["gap_lower_bound"] || error("the chain bound differs")
     bound = certified_gap_bound(S.εs, S.εt, β(p)).bound
-    bound !== nothing && bound == parse(Float64, string(cert["interval_bound_decimal"])) ||
+    # Interval arithmetic may round its last digits differently on another platform.
+    stored = parse(Float64, string(cert["interval_bound_decimal"]))
+    bound !== nothing && isapprox(bound, stored; atol = 1e-12) ||
         error("the interval bound does not reproduce")
     println("$id: ok ($files sources); even L >= $(n₀(p)), gap >= $bound",
         full ? ", spectra recomputed" : "")

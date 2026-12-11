@@ -1,6 +1,7 @@
 # Unit and regression tests. From the repository root:
 #
-#     OPENBLAS_NUM_THREADS=1 julia --project=code/julia code/models/blbq_lifted_seed/test/runtests.jl
+#     OPENBLAS_NUM_THREADS=1 julia --project=code/julia \
+#         code/models/blbq_lifted_seed/test/runtests.jl
 using LinearAlgebra, Random, SparseArrays, Test
 include(joinpath(@__DIR__, "..", "src", "BLBQLiftedSeed.jl"))
 const B = BLBQLiftedSeed
@@ -104,8 +105,12 @@ end
 
 @testset "trial energy" begin
     rng = MersenneTwister(2)
-    ints = rand(rng, -2^28:2^28, 12)
-    A = tensor_from_integers(big.(ints), 2)
+    # The AKLT tensor (real in the S^z basis) plus noise.
+    aklt = zeros(2, 3, 2)
+    aklt[1, 1, 2], aklt[2, 3, 1] = sqrt(2 / 3), -sqrt(2 / 3)
+    aklt[1, 2, 1], aklt[2, 2, 2] = -sqrt(1 / 3), sqrt(1 / 3)
+    ints = round.(BigInt, vec(aklt .+ 0.1 .* randn(rng, 2, 3, 2)) .* 2.0^TENSOR_BITS)
+    A = tensor_from_integers(ints, 2)
     for L in (4, 6)
         ψ = map(CartesianIndices(ntuple(_ -> 3, L))) do s
             tr(prod(A[:, t, :] for t in reverse(Tuple(s))))        # first site slow

@@ -1,13 +1,14 @@
 # Floating-point search for the seed data (κ, β₀, β′, q, r, j, l) of a point with stored levels.
 #
 #     julia --project=code/julia code/models/blbq_lifted_seed/scripts/scan_seed.jl \
-#         <id> <κ> <β′ for 10, 12, 14, 16 sites> <comma-separated β₀> [longest ring]
+#         <id> <κ> <β′ for 10, 12, 14 sites> <comma-separated β₀> [longest ring]
 #
 # The trace bounds are the verified ones; the seed formulas of `LiftedSeed.build_seed` are
 # evaluated in Float64, so the output is a guide only. `certify.jl` decides.
 include(joinpath(@__DIR__, "..", "src", "BLBQLiftedSeed.jl"))
 using .BLBQLiftedSeed, .BLBQLiftedSeed.TraceTable, .BLBQLiftedSeed.LiftedSeed
-using .BLBQLiftedSeed: FULL_RINGS, PARTIAL_RINGS, Couplings, full_levels, level_path, read_levels
+using .BLBQLiftedSeed: FULL_RINGS, PARTIAL_RINGS, Couplings, full_levels, level_path, read_levels,
+    parse_rational, read_result
 using CertifiedGaps: certified_gap_bound
 
 "Float64 version of the seed defects (εs, εt), or `nothing` without dominance."
@@ -34,7 +35,7 @@ function defects(mass, cap, q, r, l)
 end
 
 function main(id, κ, tails, temperatures, longest)
-    ϑ = POINTS_ANGLE(id)
+    ϑ = parse_rational(read_result(level_path(id, 10, 1); exact = false)["angle"])
     data = [RingData(n, ntuple(g -> full_levels(n, Couplings(ϑ), g), 3)) for n in FULL_RINGS]
     for (n, β′) in zip(PARTIAL_RINGS, tails)
         n <= longest || break
@@ -63,7 +64,6 @@ function main(id, κ, tails, temperatures, longest)
     end
 end
 
-POINTS_ANGLE(id) = BLBQLiftedSeed.POINTS[id].angle
 number(x) = parse(BigInt, first(split(x, "//"))) // parse(BigInt, get(split(x, "//"), 2, "1"))
 main(ARGS[1], number(ARGS[2]), number.(split(ARGS[3], ",")), number.(split(ARGS[4], ",")),
-    length(ARGS) > 4 ? parse(Int, ARGS[5]) : 16)
+    length(ARGS) > 4 ? parse(Int, ARGS[5]) : 14)

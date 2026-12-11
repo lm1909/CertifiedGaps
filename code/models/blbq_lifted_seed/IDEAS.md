@@ -19,10 +19,10 @@ $n_0 = 24$–$34$. The correlation length is about 4.2 sites, and the gap is abo
      power $r$ and the lift $l/j$. The caps are too weak for the longer correlation length.
    - 14 or 16 sites by exact integer moments would cost about 9 or 81 times more memory.
 4. **Route 3 with partial spectra.** A trace at large $\beta_0$ is dominated by a few low levels. Lanczos gives
-   them on 16 sites in minutes, and `enclose_levels` verifies them. What is missing is an upper bound on the
+   them on 14 sites in minutes, and `enclose_levels` verifies them. What is missing is an upper bound on the
    weight of the levels that were not found. Candidates:
    - *Count times the highest listed level.* This needs a proof that no lower level was missed, that is,
-     an inertia count of a matrix of dimension $3 \times 10^5$. Fill-in makes that expensive.
+     an inertia count of sparse matrices of dimension $4 \times 10^4$ and more. Fill-in makes that expensive.
    - *A trace bound from the shorter rings.* Reflection positivity gives
      $\sum (v^2 - \lambda^2) \lambda^4 q(\lambda)^2 \ge 0$, so the traces of the rings up to $m$ sites bound the
      trace at $m + 2$ from above. Subtracting the listed weights at a smaller $\beta'$ bounds what is missed,
@@ -30,7 +30,21 @@ $n_0 = 24$–$34$. The correlation length is about 4.2 sites, and the gap is abo
 
 ## Choice
 
-Route 4 with the trace bound. The cost is one Lanczos run per block (largest dimension 324,862 at 16
-sites) and no spectrum beyond 8 sites. The scaling with $\beta_0$ is favorable, because a lower temperature
-needs fewer levels. The scaling with the ring is $3^n$, with a small prefactor; 18 sites would fit into about
-10 GB by an estimate, beyond this run.
+Route 4 with the trace bound. The cost is one Lanczos run per block (largest dimension 41,835 at 14
+sites, 324,862 at 16 sites) and no spectrum beyond 8 sites. The scaling with $\beta_0$ is favorable, because a lower temperature
+needs fewer levels. The scaling with the ring is $3^n/n$ per block, with a small prefactor.
+
+## Outcome
+
+Route 4 works with rings of at most 14 sites: the seed $(84, 28)$ with defects
+$(0.04731, 0.07365)$ gives $\Delta_L \ge 0.049541$ for even $L \ge 84$ (`README.md`).
+
+- **12 sites:** no seed. The best cap $v$ of the $I$ sector has $\log v / \beta_0 \approx 2 \times 10^{-4}$.
+- **14 sites:** $\log v / \beta_0 \approx 7.7 \times 10^{-5}$ at $\beta_0 = 14$, and the spatial defect of the
+  lifted seed drops into the admissible region.
+- **16 sites:** not completed. A block took one to two minutes on the shared two-core machine used
+  here, and there are 94 blocks for the three twists. The blocks that ran were enclosed within
+  $10^{-8}$. This is the most direct way to a larger bound, because the cap improved by a factor of
+  about 3 from 12 to 14 sites.
+- The trial energy does not limit the bound: bond dimension 40 gives $-1.6348764$ per site on 168
+  sites, against $\kappa = 1.634876$.

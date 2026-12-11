@@ -30,7 +30,7 @@ $\beta = (l/j)\beta_0$. It is OpenAI's Proposition 5.4 for the spin-1 Heisenberg
 
 The spin-1 certificate computes traces of rings with at most 12 sites from exact moments. The
 correlation length of this model at $\theta = -1/10$ is larger, and 12-site rings admit no seed. The new
-step below reaches 16 sites without a complete spectrum.
+step below reaches 14 sites without a complete spectrum.
 
 ## 2. Levels of the twisted rings
 
@@ -41,8 +41,8 @@ blocks with equal spectra, and only one of each class is built.
 
 - **$n = 4, 6, 8$:** the core `VerifiedSpectra.verified_eigen` encloses every eigenvalue, and the
   block dimensions with their multiplicities add up to $3^n$.
-- **$n = 10, 12, 14, 16$:** Lanczos proposes a few low eigenpairs $(\Lambda, V)$ per block with
-  $|M| \le 4, 3, 2, 2$. `enclose_levels` proves a radius from the residual and the Gram matrix.
+- **$n = 10, 12, 14$:** Lanczos proposes a few low eigenpairs $(\Lambda, V)$ per block with
+  $|M| \le 4, 3, 2$. `enclose_levels` proves a radius from the residual and the Gram matrix.
 
 **Lemma 1.** *Let $B$ be Hermitian, $V$ an $N \times k$ matrix with $\|V^\dagger V - 1\| \le \eta < 1$,
 and $\Lambda$ a real diagonal matrix. Put $p = \eta/(1 + \sqrt{1 - \eta})$ and
@@ -100,7 +100,7 @@ For $g = P, C$ the twisted ring in the uniform gauge is Hermitian, so its weight
 The bound is effective because the two temperatures play different roles. At a small $\beta'$ the
 extrapolation is precise, since the sector moments are dominated by few transfer eigenvalues, and $D$ is the
 weight of the levels that Lanczos did not resolve. Raising $D < 1$ to the power $\beta_0/\beta'$ then
-makes the missed weight at $\beta_0$ small. The rings are treated in the order $10, 12, 14, 16$, and each one
+makes the missed weight at $\beta_0$ small. The rings are treated in the order $10, 12, 14$, and each one
 uses the traces of all shorter ones at its own $\beta'$.
 
 ## 4. The trial state
