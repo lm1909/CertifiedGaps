@@ -375,9 +375,5 @@ enclosures (`spectral_gap_enclosure`) are core features; do not reimplement them
 
 ### Open targets (floating-point survey estimates; not certified)
 
-Certified models are listed in the root `README.md`. The table below gives floating-point seed estimates
-from a prior survey for models that do not yet have a certificate:
-
-| model | RP basis | estimated seed $(n_0, \beta_0)$ | float bound | exact gap |
-|---|---|---|---|---|
-| spin-1 bilinear–biquadratic $\theta = -0.1$ | Cartesian | $\approx (34, 31)$ estimated | $\approx 0.107$ | $\approx 0.338$ |
+Certified models are listed in the root `README.md`; the remaining targets and their estimates are the
+rows with `tier: target` in `home_page/_data/records.yml`.
