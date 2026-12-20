@@ -48,7 +48,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 |---|---:|---|---|---|
 | Spin-1 Heisenberg chain | 4 | $0.1501$ | even $L \ge 56$ ($0.0729$ for $L \ge 36$) | [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/), [`code/models/spin1`](code/models/spin1/) |
 | Spin-1 Heisenberg open chain | 1 | $0.0058$, at $h = 3/5$ | odd $n \ge 1921$ | [`code/lean/.../OpenChain.lean`](code/lean/CertifiedGaps/Heisenberg/OpenChain.lean) |
-| Transverse- and longitudinal-field Ising chain | 36 | $4.5202$, at $g = 3/4, h = 1$ | even $L \ge 6$ | [`code/models/tfim_longitudinal`](code/models/tfim_longitudinal/) |
+| Transverse- and longitudinal-field Ising chain | 36 (+4 unconditional) | $4.5202$, at $g = 3/4, h = 1$ | even $L \ge 6$ (unconditional Lean 4: $L \ge 4$ on $E_8$ line & $g = 2$) | [`code/models/tfim_longitudinal`](code/models/tfim_longitudinal/), [`code/models/ising_e8_unconditional`](code/models/ising_e8_unconditional/) |
 | Transverse-field Ising chain (free fermions, $h = 0$) | 3 | $1.9189$, at $g = 2$ | even $L \ge 128$ (at $g = 2$) | [`code/models/tfim_free_fermions`](code/models/tfim_free_fermions/) |
 | XY chain in a field ($J_x J_y < 0$, free fermions) | 3 | $1.8649$, at $J_x = -1, J_y = 1, h = 1$ | even $L \ge 128$ | [`code/models/xy_field`](code/models/xy_field/) |
 | Cluster chain in a transverse field (free fermions) | 1 | $0.9515$, at $g = 1/2$ | even $L \ge 128$ cells | [`code/models/cluster_chain`](code/models/cluster_chain/) |

@@ -5,6 +5,7 @@ Authors: CertifiedGaps contributors
 -/
 import Leaderboard.RPRing
 import Leaderboard.Chains.IsingLongitudinal
+import Leaderboard.Unconditional.IsingE8
 import SeedKernel.Ising.Seed
 
 /-! # Records: the longitudinal-field Ising chain -/
@@ -193,5 +194,43 @@ theorem g_11_10_h_0 :
     Record.Seeded (model (11 / 10) 0).spectrum 384 171506090000000 (359 / 2) 384
       60964519e-23 25256604e-22 :=
   RPRing.seeded (model (11 / 10) 0) _ Chains.IsingLongitudinal.g_11_10_h_0_valid
+
+/-- The longitudinal-field Ising chain on the `E₈` line, `g = 1`, `h = 1`, unconditional at
+`L₀ = 4`. -/
+theorem g_1_h_1_unconditional :
+    Record.Unconditional (model 1 1).spectrum 4 19050553e-4 3 :=
+  (RPRing.seeded (model 1 1) _ Chains.IsingLongitudinal.g_1_h_1_unconditional_valid
+    (n₀ := 4) (s := 14294e-8) (t := 16799e-8)).unconditional
+    (RPRing.seedBounds _ (by push_cast; exact Unconditional.IsingE8.seeds_g1_h1.1)
+      (by push_cast; exact Unconditional.IsingE8.seeds_g1_h1.2))
+
+/-- The longitudinal-field Ising chain on the `E₈` line, `g = 1`, `h = 1/2`, unconditional at
+`L₀ = 4`. -/
+theorem g_1_h_1_2_unconditional :
+    Record.Unconditional (model 1 (1 / 2)).spectrum 4 77300003e-6 (7 / 2) :=
+  (RPRing.seeded (model 1 (1 / 2)) _ Chains.IsingLongitudinal.g_1_h_1_2_unconditional_valid
+    (n₀ := 4) (s := 34107e-7) (t := 417843e-8)).unconditional
+    (RPRing.seedBounds _ (by
+        have h := Unconditional.IsingE8.seeds_g1_h1_2.1
+        push_cast; norm_num at h ⊢; exact h)
+      (by push_cast; exact Unconditional.IsingE8.seeds_g1_h1_2.2))
+
+/-- The longitudinal-field Ising chain on the `E₈` line, `g = 1`, `h = 1/4`, unconditional at
+`L₀ = 4`. -/
+theorem g_1_h_1_4_unconditional :
+    Record.Unconditional (model 1 (1 / 4)).spectrum 4 89422749e-7 (9 / 2) :=
+  (RPRing.seeded (model 1 (1 / 4)) _ Chains.IsingLongitudinal.g_1_h_1_4_unconditional_valid
+    (n₀ := 4) (s := 3725435e-8) (t := 2279341e-8)).unconditional
+    (RPRing.seedBounds _ (by push_cast; exact Unconditional.IsingE8.seeds_g1_h1_4.1)
+      (by push_cast; exact Unconditional.IsingE8.seeds_g1_h1_4.2))
+
+/-- The longitudinal-field Ising chain in the paramagnetic phase, `g = 2`, `h = 1`, unconditional
+at `L₀ = 4`. -/
+theorem g_2_h_1_unconditional :
+    Record.Unconditional (model 2 1).spectrum 4 3459897e-5 4 :=
+  (RPRing.seeded (model 2 1) _ Chains.IsingLongitudinal.g_2_h_1_unconditional_valid
+    (n₀ := 4) (s := 901544e-8) (t := 772166e-8)).unconditional
+    (RPRing.seedBounds _ (by push_cast; exact Unconditional.IsingE8.seeds_g2_h1.1)
+      (by push_cast; exact Unconditional.IsingE8.seeds_g2_h1.2))
 
 end Leaderboard.Records.IsingLongitudinal

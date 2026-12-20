@@ -479,4 +479,60 @@ def g_11_10_h_0 : ChainCertificate where
 
 theorem g_11_10_h_0_valid : g_11_10_h_0.Valid := by decide +kernel
 
+/-- `ising-g-1-h-1-unconditional`: seed `(n₀, β₀) = (4, 3)` from
+`data/models/ising_e8_unconditional/certificate_g1_h1.json`; `log r / β₀ ≥ 2.517422`. -/
+def g_1_h_1_unconditional : ChainCertificate where
+  s := [14294e-8, 10306144e-14, 34486554e-21, 28394597e-34, 16591499e-60, 55099712e-113,
+      60719605e-218, 73737409e-428, 10874411e-847, 23650563e-1687, 11186983e-3366,
+      25029718e-6725, 12529736e-13442, 31398857e-26877, 19717765e-53746]
+  t := [16799e-8, 56504388e-15, 63854968e-22, 81549139e-36, 13300525e-63, 35380794e-119,
+      25036012e-230, 12536038e-452, 3143045e-896, 19757464e-1786, 78071477e-3565, 12190312e-7121,
+      29720742e-14235, 17666451e-28462, 62420699e-56917]
+  r := 19050553e-4
+  ε := 19717765e-53746
+
+theorem g_1_h_1_unconditional_valid : g_1_h_1_unconditional.Valid := by decide +kernel
+
+/-- `ising-g-1-h-1-2-unconditional`: seed `(n₀, β₀) = (4, 7/2)` from
+`data/models/ising_e8_unconditional/certificate_g1_h1_2.json`; `log r / β₀ ≥ 1.242198`. -/
+def g_1_h_1_2_unconditional : ChainCertificate where
+  s := [34107e-7, 61396386e-12, 12591653e-15, 38529842e-23, 30722741e-38, 18899399e-68,
+      71437551e-129, 10206648e-249, 20835133e-491, 86820554e-975, 15075618e-1941, 45454852e-3875,
+      41322872e-7742, 34151596e-15476, 23326631e-30944]
+  t := [417843e-8, 35882713e-12, 25763193e-16, 13274845e-24, 35244302e-41, 24843217e-74,
+      12343709e-140, 30473431e-273, 185726e-536, 68988295e-1069, 95187697e-2130, 18121396e-4251,
+      65676999e-8495, 86269364e-16982, 14884807e-33955]
+  r := 77300003e-6
+  ε := 23326631e-30944
+
+theorem g_1_h_1_2_unconditional_valid : g_1_h_1_2_unconditional.Valid := by decide +kernel
+
+/-- `ising-g-1-h-1-4-unconditional`: seed `(n₀, β₀) = (4, 9/2)` from
+`data/models/ising_e8_unconditional/certificate_g1_h1_4.json`; `log r / β₀ ≥ 0.486842`. -/
+def g_1_h_1_4_unconditional : ChainCertificate where
+  s := [3725435e-8, 54136618e-10, 76039552e-12, 12206113e-15, 29882116e-23, 1785896e-37,
+      63788491e-69, 81379432e-130, 13245224e-251, 35087192e-495, 24622221e-982, 12125076e-1956,
+      29403494e-3905, 1729131e-7801, 59797881e-15597]
+  t := [2279341e-8, 13988986e-10, 41470199e-13, 3449729e-17, 23801467e-28, 11330197e-48,
+      25674673e-89, 13183777e-170, 34762396e-333, 24168484e-658, 11682313e-1308, 27295288e-2609,
+      14900655e-5210, 44405904e-10413, 39437687e-20818]
+  r := 89422749e-7
+  ε := 59797881e-15597
+
+theorem g_1_h_1_4_unconditional_valid : g_1_h_1_4_unconditional.Valid := by decide +kernel
+
+/-- `ising-g-2-h-1-unconditional`: seed `(n₀, β₀) = (4, 4)` from
+`data/models/ising_e8_unconditional/certificate_g2_h1.json`; `log r / β₀ ≥ 0.885955`. -/
+def g_2_h_1_unconditional : ChainCertificate where
+  s := [901544e-8, 34326348e-11, 33174558e-14, 24230158e-20, 11845514e-32, 28065393e-57,
+      15753326e-106, 49633457e-205, 49269602e-402, 48549874e-796, 47141806e-1584, 44446998e-3160,
+      39510713e-6312, 31221929e-12616, 19496178e-25224]
+  t := [772166e-8, 12756514e-11, 3264292e-14, 21311365e-22, 90834856e-37, 16501943e-65,
+      54462825e-123, 59323987e-238, 70386709e-468, 99085777e-928, 19635983e-1847, 77114366e-3687,
+      11893251e-7365, 28289884e-14723, 16006351e-29438]
+  r := 3459897e-5
+  ε := 19496178e-25224
+
+theorem g_2_h_1_unconditional_valid : g_2_h_1_unconditional.Valid := by decide +kernel
+
 end Leaderboard.Chains.IsingLongitudinal
