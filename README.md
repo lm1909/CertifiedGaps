@@ -52,7 +52,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Transverse-field Ising chain (free fermions, $h = 0$) | 3 | $1.9189$, at $g = 2$ | even $L \ge 128$ (at $g = 2$) | [`code/models/tfim_free_fermions`](code/models/tfim_free_fermions/) |
 | XY chain in a field ($J_x J_y < 0$, free fermions) | 3 | $1.8649$, at $J_x = -1, J_y = 1, h = 1$ | even $L \ge 128$ | [`code/models/xy_field`](code/models/xy_field/) |
 | Cluster chain in a transverse field (free fermions) | 1 | $0.9515$, at $g = 1/2$ | even $L \ge 128$ cells | [`code/models/cluster_chain`](code/models/cluster_chain/) |
-| Spin-½ Heisenberg chain in a staggered field | 6 | $1.3021$, at $h = 1$ | even $L \ge 8$ | [`code/models/heisenberg_staggered_field`](code/models/heisenberg_staggered_field/) |
+| Spin-½ Heisenberg chain in a staggered field | 6 (+2 unconditional) | $1.3021$, at $h = 1$ | even $L \ge 8$ (unconditional Lean 4: $L \ge 4$ at $h = 1, 3/4$) | [`code/models/heisenberg_staggered_field`](code/models/heisenberg_staggered_field/), [`code/models/staggered_heisenberg_unconditional`](code/models/staggered_heisenberg_unconditional/) |
 | Spin-½ dimerized Heisenberg chain | 4 | $0.6572$, at $\delta = 1/2$ | even $L \ge 4$ | [`code/models/dimerized_heisenberg`](code/models/dimerized_heisenberg/) |
 | Spin-1 dimerized Heisenberg chain | 3 | $0.7474$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/spin1_dimerized`](code/models/spin1_dimerized/) |
 | Dimerized $\mathrm{SU}(3)$ (purely biquadratic spin-1) chain | 7 | $2.4196$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/su3_dimerized`](code/models/su3_dimerized/) |

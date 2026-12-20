@@ -564,6 +564,28 @@ records:
          method: 'seed (8, 21/4) from complete 8- and 16-site spectra'}
       - {date: "2026-10-12", decimal: "1.148261", lengths: 'even L ≥ 8', tier: certified, pr: 2,
          method: 'an earlier computation from the same seed'}
+  - id: staggered-h-1-unconditional
+    family: heisenberg-staggered-field
+    parameter: '$h = 1$'
+    params: {h: "1"}
+    lengths: {L0: 4}
+    bound: {r: "9429087/2500000", beta: "4", decimal: "0.331877", display: '\log(3.7716348)/4'}
+    seed: {n0: 4, beta0: "4"}
+    numerical_gap: "1.87351193"
+    tier: lean-unconditional
+    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_1_unconditional, r: "9429087/2500000", beta: "4", decimal: "0.331877"}
+    certificate: data/models/staggered_heisenberg_unconditional/certificate_h1.json
+    check: code/models/staggered_heisenberg_unconditional/check.jl
+    date: "2026-12-20"
+    pr: null
+    contributors: ['lm1909']
+    method: 'unconditional Lean 4 kernel proof via Collatz–Wielandt stoquastic trace bounds at (4, 4)'
+    notes: >-
+      First unconditional Lean 4 spectral gap proof for an interacting Heisenberg chain, lowering
+      the threshold from $L_0 = 8$ to $L_0 = 4$. Both the $(4, 4)$ seed bounds (via a stoquastic
+      Collatz–Wielandt Loewner bound on the 4- and 8-site rings) and the 14 doubling steps are
+      checked inside the Lean 4 kernel (<code>Leaderboard.Unconditional.StaggeredHeisenberg</code>).
+      From the same seed, 48 interval-arithmetic doubling steps give 0.331891.
   - id: staggered-h-3-4
     family: heisenberg-staggered-field
     parameter: '$h = 3/4$'
@@ -586,6 +608,27 @@ records:
          method: 'seed (8, 21/4) from complete 8- and 16-site spectra'}
       - {date: "2026-10-12", decimal: "0.890782", lengths: 'even L ≥ 8', tier: certified, pr: 2,
          method: 'an earlier computation from the same seed'}
+  - id: staggered-h-3-4-unconditional
+    family: heisenberg-staggered-field
+    parameter: '$h = 3/4$'
+    params: {h: "3/4"}
+    lengths: {L0: 4}
+    bound: {r: "13503833/10000000", beta: "19/4", decimal: "0.063239", display: '\log(1.3503833)/(19/4)'}
+    seed: {n0: 4, beta0: "19/4"}
+    numerical_gap: "1.57089206"
+    tier: lean-unconditional
+    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_3_4_unconditional, r: "13503833/10000000", beta: "19/4", decimal: "0.063239"}
+    certificate: data/models/staggered_heisenberg_unconditional/certificate_h3_4.json
+    check: code/models/staggered_heisenberg_unconditional/check.jl
+    date: "2026-12-20"
+    pr: null
+    contributors: ['lm1909']
+    method: 'unconditional Lean 4 kernel proof via Collatz–Wielandt stoquastic trace bounds at (4, 19/4)'
+    notes: >-
+      Unconditional Lean 4 spectral gap proof for every even $L \ge 4$ via stoquastic
+      Collatz–Wielandt trace bounds on the 4- and 8-site rings
+      (<code>Leaderboard.Unconditional.StaggeredHeisenberg</code>). From the same seed, 48
+      interval-arithmetic doubling steps give 0.063251.
   - id: staggered-h-1-2
     family: heisenberg-staggered-field
     parameter: '$h = 1/2$'

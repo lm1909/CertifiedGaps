@@ -87,4 +87,32 @@ def h_1_4 : ChainCertificate where
 
 theorem h_1_4_valid : h_1_4.Valid := by decide +kernel
 
+/-- `staggered-h-1-unconditional`: seed `(n₀, β₀) = (4, 4)` from
+`data/models/staggered_heisenberg_unconditional/certificate_h1.json`; `log r / β₀ ≥ 0.331877`. -/
+def h_1_unconditional : ChainCertificate where
+  s := [9148698e-8, 30883407e-9, 24264688e-10, 12199233e-12, 29792504e-17, 17751882e-26,
+      63025863e-45, 79445189e-82, 12623077e-155, 31868415e-303, 20311918e-598, 82514803e-1189,
+      13617386e-2369, 37086641e-4731, 27508379e-9454]
+  t := [2962645e-8, 4592392e-9, 68483737e-12, 11127724e-15, 25432733e-23, 1294551e-37, 33517263e-69,
+      22468139e-130, 10096346e-252, 20387241e-497, 8312792e-986, 13820503e-1965, 38201261e-3923,
+      29186727e-7838, 17037301e-15668]
+  r := 37716348e-7
+  ε := 27508379e-9454
+
+theorem h_1_unconditional_valid : h_1_unconditional.Valid := by decide +kernel
+
+/-- `staggered-h-3-4-unconditional`: seed `(n₀, β₀) = (4, 19/4)` from
+`data/models/staggered_heisenberg_unconditional/certificate_h3_4.json`; `log r / β₀ ≥ 0.063239`. -/
+def h_3_4_unconditional : ChainCertificate where
+  s := [17539962e-8, 15119777e-8, 10458316e-8, 39617412e-9, 4011249e-9, 33371359e-12, 22292688e-16,
+      99392855e-25, 1975788e-40, 78074765e-75, 12191338e-141, 29725745e-275, 17672399e-542,
+      62462738e-1077, 78031873e-2146]
+  t := [5112751e-8, 4758989e-8, 26725502e-9, 49224079e-10, 97794781e-12, 26219873e-15, 14943508e-22,
+      44959236e-37, 40428435e-66, 32689168e-124, 21371635e-240, 91349357e-473, 16689411e-937,
+      55707288e-1867, 62066039e-3726]
+  r := 13503833e-7
+  ε := 78031873e-2146
+
+theorem h_3_4_unconditional_valid : h_3_4_unconditional.Valid := by decide +kernel
+
 end Leaderboard.Chains.StaggeredHeisenberg
