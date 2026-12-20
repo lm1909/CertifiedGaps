@@ -486,6 +486,28 @@ records:
       12-site traces of the OpenAI periodic preprint double the bound, for $L \ge 56$. The row
       `spin1-temperature-lifting` also covers $36 \le L \le 54$. The Lean 4 theorem uses the purity
       inequalities at the seed as hypotheses.
+  - id: spin1-all-even
+    family: spin1-heisenberg
+    parameter: 'periodic ring'
+    lengths: {L0: 2}
+    bound: {value: "150148//1000000", decimal: "0.150148"}
+    seed: {n0: 56, beta0: "667/32", text: 'Seed $(56, 667/32)$ of blbq_lifted_seed, bridged to $L_0 = 2$ by verified spectra ($L = 2..8$) and direct trace-and-trial bounds ($L = 10..54$)'}
+    numerical_gap: "0.41048"
+    tier: certified
+    method: 'temperature lifting + direct trace-and-trial finite-length bridge'
+    certificate: data/models/blbq_all_even/certificate_theta_0.json
+    check: code/models/blbq_all_even/check.jl
+    date: "2026-12-20"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      Extends the `spin1-partial-spectra` bound $\Delta_L \ge 0.150148$ from even $L \ge 56$ to
+      every even ring length $L \ge 2$, covering the previously uncertified short rings
+      $L = 2, 4, \dots, 34$ and raising $L = 36, \dots, 54$ from $0.0729$ to $0.150148$. Rings
+      $L = 2..8$ use complete verified spectra ($\Delta_L \ge 0.5935$); rings $L = 10..54$ combine
+      exact rational capped-mass trace bounds from the $q = 14$ sector table with verified
+      $\chi = 40$ MPS trial energies ($\min_{10 \le L \le 54} \Delta_L \ge 0.1841$ at $L = 20$).
+      The bridge inequality is formalized in `Leaderboard.FiniteBridge`.
   - id: spin1-source1
     family: spin1-heisenberg
     parameter: 'periodic ring'
@@ -2819,6 +2841,45 @@ records:
       $m + 2$ sites by the traces up to $m$ sites, and this covers the levels that are not listed.
       The seed conditions are those of the Lean 4 predicate `LiftedSeed.Valid`, checked in exact
       rationals. An earlier extrapolation estimated a direct seed near $(34, 31)$ with bound 0.107.
+  - id: blbq-theta-m1-20-all-even
+    family: spin1-blbq
+    parameter: '$\theta = -1/20$'
+    params: {theta: "-1/20"}
+    lengths: {L0: 2}
+    bound: {value: "103210//1000000", decimal: "0.103210"}
+    seed: {n0: 84, beta0: "30", text: 'Seed $(84, 30)$ of blbq_lifted_seed, bridged to $L_0 = 2$ by verified spectra ($L = 2..8$) and direct trace-and-trial bounds ($L = 10..82$)'}
+    tier: certified
+    method: 'temperature lifting + direct trace-and-trial finite-length bridge'
+    certificate: data/models/blbq_all_even/certificate_theta_m1_20.json
+    check: code/models/blbq_all_even/check.jl
+    date: "2026-12-20"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      Extends `blbq-theta-m1-20` ($\Delta_L \ge 0.103210$) from even $L \ge 84$ to every even ring
+      length $L \ge 2$. Verified spectra cover $L = 2..8$ ($\Delta_L \ge 0.6103$), and exact
+      rational capped-mass trace lifting with the $\chi = 40$ MPS trial covers all 37 even rings
+      $L = 10..82$ ($\min \Delta_L \ge 0.1265$ at $L = 20$).
+  - id: blbq-theta-m1-10-all-even
+    family: spin1-blbq
+    parameter: '$\theta = -1/10$'
+    params: {theta: "-1/10"}
+    lengths: {L0: 2}
+    bound: {value: "49541//1000000", decimal: "0.049541"}
+    seed: {n0: 84, beta0: "28", text: 'Seed $(84, 28)$ of blbq_lifted_seed, bridged to $L_0 = 2$ by verified spectra ($L = 2..8$) and direct trace-and-trial bounds ($L = 10..82$)'}
+    numerical_gap: "0.338"
+    tier: certified
+    method: 'temperature lifting + direct trace-and-trial finite-length bridge'
+    certificate: data/models/blbq_all_even/certificate_theta_m1_10.json
+    check: code/models/blbq_all_even/check.jl
+    date: "2026-12-20"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      Extends `blbq-theta-m1-10` ($\Delta_L \ge 0.049541$) from even $L \ge 84$ to every even ring
+      length $L \ge 2$. Verified spectra cover $L = 2..8$ ($\Delta_L \ge 0.6321$), and exact
+      rational capped-mass trace lifting with the $\chi = 40$ MPS trial covers all 37 even rings
+      $L = 10..82$ ($\min \Delta_L \ge 0.1030$ at $L = 22$).
   # ---------------------------------------------------------------- spin1-ladder
   - id: spin1-ladder-Jperp-16
     family: spin1-ladder

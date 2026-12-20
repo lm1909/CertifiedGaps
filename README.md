@@ -46,7 +46,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 
 | Model | Points | Largest certified gap | Lengths | Directory |
 |---|---:|---|---|---|
-| Spin-1 Heisenberg chain | 4 | $0.1501$ | even $L \ge 56$ ($0.0729$ for $L \ge 36$) | [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/), [`code/models/spin1`](code/models/spin1/) |
+| Spin-1 Heisenberg chain | 5 | $0.1501$ | even $L \ge 2$ | [`code/models/blbq_all_even`](code/models/blbq_all_even/), [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/), [`code/models/spin1`](code/models/spin1/) |
 | Spin-1 Heisenberg open chain | 1 | $0.0058$, at $h = 3/5$ | odd $n \ge 1921$ | [`code/lean/.../OpenChain.lean`](code/lean/CertifiedGaps/Heisenberg/OpenChain.lean) |
 | Transverse- and longitudinal-field Ising chain | 36 | $4.5202$, at $g = 3/4, h = 1$ | even $L \ge 6$ | [`code/models/tfim_longitudinal`](code/models/tfim_longitudinal/) |
 | Transverse-field Ising chain (free fermions, $h = 0$) | 3 | $1.9189$, at $g = 2$ | even $L \ge 128$ (at $g = 2$) | [`code/models/tfim_free_fermions`](code/models/tfim_free_fermions/) |
@@ -59,7 +59,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Spin-1 Heisenberg chain with single-ion anisotropy | 4 | $0.8994$, at $D = 4$ | even $L \ge 6$ | [`code/models/spin1_largeD`](code/models/spin1_largeD/) |
 | Spin-1 XXZ chain with single-ion anisotropy | 16 | $2.2455$, at $\Delta = 3, D = 7$ | even $L \ge 6$ | [`code/models/spin1_xxz_largeD`](code/models/spin1_xxz_largeD/) |
 | Two-leg spin-½ Heisenberg ladder | 7 | $1.4601$, at $J_\perp = 4$ | even $L \ge 4$ | [`code/models/heisenberg_ladder`](code/models/heisenberg_ladder/) |
-| Spin-1 bilinear–biquadratic chain | 2 | $0.1032$, at $\theta = -1/20$ | even $L \ge 84$ | [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/) |
+| Spin-1 bilinear–biquadratic chain | 4 | $0.1032$, at $\theta = -1/20$ | even $L \ge 2$ | [`code/models/blbq_all_even`](code/models/blbq_all_even/), [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/) |
 | Two-leg spin-1 Heisenberg ladder | 5 | $5.0624$, at $J_\perp = 16$ | even $L \ge 4$ | [`code/models/spin1_ladder`](code/models/spin1_ladder/) |
 | Two-leg transverse-field Ising ladder | 3 | $2.5466$, at $g = 4$ | even $L \ge 4$ | [`code/models/two_leg_tfim`](code/models/two_leg_tfim/) |
 | Quantum Ashkin–Teller chain (incl. 4-state Potts) | 10 | $4.2599$, at $\lambda = 1, g = 3$ | even $L \ge 2$ | [`code/models/ashkin_teller`](code/models/ashkin_teller/) |
