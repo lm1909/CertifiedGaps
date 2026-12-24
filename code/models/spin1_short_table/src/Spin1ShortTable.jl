@@ -114,8 +114,7 @@ function short_traces(levels; β′ = BETA_SHORT)
 end
 
 "The bound U on the shifted trace at β′: the table for 6, 8 sites, the shorter rings for 10."
-bound_short(next::NextLength, upper10, g, n) =
-    n == 10 ? upper10[g] : next.center[(g, n)] + TABLE_ERROR
+bound_short(center, upper10, g, n) = n == 10 ? upper10[g] : center[(g, n)] + TABLE_ERROR
 
 """
     design(levels; β′ = BETA_SHORT, ratio = RATIO, most = 200)
@@ -126,12 +125,12 @@ Propose all rational data from verified levels `levels[n][g]`. The certificate u
 function design(levels; β′ = BETA_SHORT, ratio = RATIO, most = 200)
     traces = short_traces(levels; β′)
     center = Dict(k => round_to(Float64((lo + hi) / 2), 6) for (k, (lo, hi)) in traces)
-    next = propose_next(center, SHORT_RINGS, TABLE_ACCEPTED, 10)
+    next = propose_next(centered_table(center, TABLE_ACCEPTED), SHORT_RINGS, 10)
     upper10 = ntuple(g -> round_up(trace_hi(next, g), 9), 3)
     enclosures = Dict((g, n) => propose_enclosure(energies(levels[n][g]), BETA, β′, ratio...,
-        KAPPA * n, bound_short(next, upper10, g, n), center60(g, n) - TABLE_ERROR,
+        KAPPA * n, bound_short(center, upper10, g, n), center60(g, n) - TABLE_ERROR,
         center60(g, n) + TABLE_ERROR; most) for n in TABLE_RINGS for g in 1:3)
-    return (; next, upper10, enclosures)
+    return (; center, next, upper10, enclosures)
 end
 
 # ------------------------------------------------------------------------------- verification
@@ -146,7 +145,7 @@ function verify_rules(d)
         C = d.enclosures[(g, n)]
         C.β == BETA && C.β′ == BETA_SHORT && (C.p, C.q) == RATIO && C.shift == KAPPA * n ||
             error("enclosure ($g, $n): wrong parameters")
-        C.U == bound_short(d.next, d.upper10, g, n) || error("enclosure ($g, $n): wrong U")
+        C.U == bound_short(d.center, d.upper10, g, n) || error("enclosure ($g, $n): wrong U")
         C.lo == center60(g, n) - TABLE_ERROR && C.hi == center60(g, n) + TABLE_ERROR ||
             error("enclosure ($g, $n): not the interval of TraceTable60")
         valid(C) || error("enclosure ($g, $n) is not valid")
@@ -159,7 +158,7 @@ function verify_short_table(d, levels)
     traces = short_traces(levels)
     for n in SHORT_RINGS, g in 1:3
         lo, hi = traces[(g, n)]
-        c = d.next.center[(g, n)]
+        c = d.center[(g, n)]
         c - TABLE_ERROR <= lo && hi <= c + TABLE_ERROR ||
             error("the trace ($g, $n) at β′ is not within $(TABLE_ERROR) of its center")
     end

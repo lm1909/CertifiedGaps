@@ -50,7 +50,7 @@ function lean_data(d)
     io = IOBuffer()
     emit(s...) = println(io, s...)
     print(io, LEAN_HEADER)
-    centers = ["[" * join((string(numerator(d.next.center[(g, n)] * 10^6)) for g in 1:3), ", ") *
+    centers = ["[" * join((string(numerator(d.center[(g, n)] * 10^6)) for g in 1:3), ", ") *
                "]" for n in SHORT_RINGS]
     emit()
     emit("/-- The table centers of the shifted traces at `β' = 3` in units `10⁻⁶`: rows ",
@@ -68,7 +68,7 @@ function lean_data(d)
         "`β' = 3`. -/")
     emit("def next10 : NextLength where")
     emit("  scheme := SectorScheme.ion")
-    emit("  table := TraceBounds.centered center3 [4, 6, 8] (", lean_rational(d.next.ε), ")")
+    emit("  table := TraceBounds.centered center3 [4, 6, 8] (", lean_rational(TABLE_ACCEPTED), ")")
     emit("  next := 10")
     pairs(f, wrap) = join((wrap("($(a), $(lean_list(q)))") for (a, q) in f), ",\n    ")
     emit("  capFilter := ![", pairs(d.next.cap_filter, identity), "]")

@@ -2,16 +2,17 @@
     Rules
 
 Exact rational mirror of the Lean definitions that the kernel checks in
-`code/leaderboard/Leaderboard/{NextLength,LevelEnclosure,SpinOneShortTable}.lean`: list
+`code/leaderboard/Leaderboard/{NextLength,LevelEnclosure,FixedEnclosure}.lean`: list
 polynomials, `pairingBound`, `linBound`, the cap check, the Taylor enclosures of the
-exponential, and the two `Valid` predicates. Every function works in `Rational{BigInt}`; a
-missing bound is `nothing` (Lean `none`).
+exponential, the fixed-point weights, and the three `Valid` predicates. Rational functions work
+in `Rational{BigInt}`, fixed-point ones in `BigInt`; a missing bound is `nothing` (Lean `none`).
 """
 module Rules
 
 export Q, Level, NextLength, LevelEnclosure, COEFF, INV, exp_lo, exp_hi, filter_poly, upper_poly,
-    lower_poly, pairing_bound, lin_bound, cap_check, centered, sector_lo, sector_hi, cap_bound,
-    next_lo, next_hi, trace_hi, trace_lo, listed_lo, listed_hi, valid, peval
+    lower_poly, pairing_bound, lin_bound, cap_check, centered, centered_table, sector_lo,
+    sector_hi, cap_bound, next_lo, next_hi, trace_hi, trace_lo, listed_lo, listed_hi, valid, peval,
+    Window, FixedEnclosure, WSCALE, w_lo, w_hi, listed_lo_n, listed_hi_n
 
 const Q = Rational{BigInt}
 
@@ -29,9 +30,13 @@ taylor_lo(y::Q) = y >= 0 ? taylor(y, 40) : 1 / (taylor(-y, 40) + (-y)^40 / facto
 "`BoundaryThermal.expHi`: an upper bound of e^y for |y| ≤ 20."
 taylor_hi(y::Q) = y >= 0 ? taylor(y, 40) + y^40 / factorial(big(40)) : 1 / taylor(-y, 40)
 "`Leaderboard.expLo2`: a lower bound of e^y for |y| ≤ 40."
-exp_lo(y::Q) = max(Q(0), taylor_lo(y / 2))^2
+exp_lo2(y::Q) = max(Q(0), taylor_lo(y / 2))^2
 "`Leaderboard.expHi2`: an upper bound of e^y for |y| ≤ 40."
-exp_hi(y::Q) = taylor_hi(y / 2)^2
+exp_hi2(y::Q) = taylor_hi(y / 2)^2
+"`Leaderboard.expLoT`: a lower bound of e^y for y ≤ 40; it is 0 below −40."
+exp_lo(y::Q) = y < -40 ? Q(0) : exp_lo2(y)
+"`Leaderboard.expHiT`: an upper bound of e^y for y ≤ 40; below −40 it is the bound of e^{−40}."
+exp_hi(y::Q) = y < -40 ? exp_hi2(Q(-40)) : exp_hi2(y)
 
 # ------------------------------------------------------------------------------ polynomials
 # Coefficient vectors, lowest degree first, as the Lean lists.
@@ -98,14 +103,13 @@ cap_check(p, v, B) = ray_check(p, v, B) && ray_check(preflect(p), v, B)
 
 # ------------------------------------------------------------------------------ next length
 """
-The data of `Leaderboard.NextLength` for the scheme `ion`: a centered table (centers `center`
-keyed by (g, n), lengths, error `ε`), the length `next`, and per sector the cap filter (a, q),
-the cap, the upper filter and the lower filter.
+The data of `Leaderboard.NextLength` for the scheme `ion`: a table of bounds (lo, hi) on the
+traces keyed by (g, n) at the lengths `lengths`, the length `next`, and per sector the cap
+filter (a, q), the cap, the upper filter and the lower filter.
 """
 struct NextLength
-    center::Dict{Tuple{Int,Int},Q}
+    bounds::Dict{Tuple{Int,Int},Tuple{Q,Q}}
     lengths::Vector{Int}
-    ε::Q
     next::Int
     cap_filter::NTuple{3,Tuple{Int,Vector{Q}}}
     cap::NTuple{3,Q}
@@ -113,9 +117,11 @@ struct NextLength
     lower::NTuple{3,Tuple{Int,Vector{Q}}}
 end
 
-"`TraceBounds.centered`: the bounds (lo, hi) of the trace with twist g at length n."
-centered(C::NextLength, g, n) = n in C.lengths ? (C.center[(g, n)] - C.ε, C.center[(g, n)] + C.ε) :
-                                (nothing, nothing)
+"`TraceBounds.centered` as a table of bounds: center ± ε."
+centered_table(center, ε::Q) = Dict(k => (c - ε, c + ε) for (k, c) in center)
+
+"The bounds (lo, hi) of the trace with twist g at length n; `nothing` off the table."
+centered(C::NextLength, g, n) = n in C.lengths ? C.bounds[(g, n)] : (nothing, nothing)
 "`TraceBounds.hiS`."
 function sector_hi(C::NextLength, s, n)
     n in C.lengths || return nothing
@@ -190,10 +196,83 @@ function valid(C::LevelEnclosure)
     return 0 < C.β′ <= C.β && C.q > 0 && C.β * C.q == C.β′ * C.p &&
            all(L[i].ρ + L[j].ρ <= abs(L[i].c - L[j].c)
                for i in eachindex(L) for j in (i+1):length(L)) &&
-           all(abs(arg_lo(C, C.β, l)) <= 40 && abs(arg_hi(C, C.β, l)) <= 40 &&
-               abs(arg_lo(C, C.β′, l)) <= 40 for l in L) &&
+           all(arg_lo(C, C.β, l) <= 40 && arg_hi(C, C.β, l) <= 40 &&
+               arg_lo(C, C.β′, l) <= 40 for l in L) &&
            C.T >= 0 && (C.U - listed_lo(C, C.β′))^C.p <= C.T^C.q &&
            C.lo <= listed_lo(C, C.β) && listed_hi(C, C.β) + C.T <= C.hi
+end
+
+# ------------------------------------------------------------------- fixed-point enclosure
+"`Leaderboard.wscale`: the scale of the fixed-point weights."
+const WSCALE = big(10)^30
+
+"`Leaderboard.loAux`: the Horner form of the Taylor polynomial, every step rounded down."
+function lo_aux(p::BigInt, q::BigInt, k::Int, a::BigInt)
+    for i in k:-1:1
+        a = WSCALE + (p * a) ÷ (q * i)
+    end
+    return a
+end
+"`Leaderboard.hiAux`: the same recursion with every step rounded up."
+function hi_aux(p::BigInt, q::BigInt, k::Int, a::BigInt)
+    for i in k:-1:1
+        a = WSCALE + (p * a) ÷ (q * i) + 1
+    end
+    return a
+end
+"`Leaderboard.expLoN`: a lower bound of WSCALE e^{∓p/q}."
+exp_lo_n(neg::Bool, p::BigInt, q::BigInt) =
+    neg ? (40q < p ? big(0) : WSCALE^3 ÷ hi_aux(p, 2q, 40, 2WSCALE)^2) :
+    lo_aux(p, 2q, 40, WSCALE)^2 ÷ WSCALE
+"`Leaderboard.expHiN`: an upper bound of WSCALE e^{∓p/q} (for p/q ≤ 40 if the sign is +)."
+exp_hi_n(neg::Bool, p::BigInt, q::BigInt) =
+    neg ? WSCALE^3 ÷ lo_aux(p, 2q, 40, WSCALE)^2 + 1 : hi_aux(p, 2q, 40, 2WSCALE)^2 ÷ WSCALE + 1
+"`Leaderboard.wLo`: a lower bound of WSCALE e^{−(bn/bd)(e/S)}."
+w_lo(bn, bd, S, e) = exp_lo_n(e >= 0, big(bn) * abs(big(e)), big(bd) * big(S))
+"`Leaderboard.wHi`: an upper bound of WSCALE e^{−(bn/bd)(e/S)}."
+w_hi(bn, bd, S, e) = exp_hi_n(e >= 0, big(bn) * abs(big(e)), big(bd) * big(S))
+
+"`Leaderboard.Window`: the open window (lo/S, hi/S) with m eigenvalues claimed inside."
+struct Window
+    lo::BigInt
+    hi::BigInt
+    m::Int
+end
+
+"`Leaderboard.FixedEnclosure`: β = bn/bd, β′ = bn′/bd′, β/β′ = p/q, shift in units 1/S."
+struct FixedEnclosure
+    windows::Vector{Window}
+    S::BigInt
+    shift::BigInt
+    bn::Int
+    bd::Int
+    bn′::Int
+    bd′::Int
+    p::Int
+    q::Int
+    U::Q
+    T::Q
+    lo::Q
+    hi::Q
+end
+"`FixedEnclosure.listedLoN`."
+listed_lo_n(C::FixedEnclosure, bn, bd) =
+    sum(w.m * w_lo(bn, bd, C.S, w.hi + C.shift) for w in C.windows; init = big(0))
+"`FixedEnclosure.listedHiN`."
+listed_hi_n(C::FixedEnclosure, bn, bd) =
+    sum(w.m * w_hi(bn, bd, C.S, w.lo + C.shift) for w in C.windows; init = big(0))
+
+"`FixedEnclosure.Valid`."
+function valid(C::FixedEnclosure)
+    W = C.windows
+    return C.S > 0 && C.bd > 0 && C.bd′ > 0 && C.bn′ > 0 && C.q > 0 &&
+           C.bn′ * C.bd <= C.bn * C.bd′ && C.bn * C.bd′ * C.q == C.bn′ * C.bd * C.p &&
+           all(w.lo <= w.hi for w in W) &&
+           all(W[i].hi <= W[i+1].lo for i in 1:length(W)-1) &&
+           all(w.lo + C.shift >= 0 || C.bn * abs(w.lo + C.shift) <= 40 * C.bd * C.S for w in W) &&
+           C.T >= 0 && (C.U - listed_lo_n(C, C.bn′, C.bd′) // WSCALE)^C.p <= C.T^C.q &&
+           C.lo <= listed_lo_n(C, C.bn, C.bd) // WSCALE &&
+           listed_hi_n(C, C.bn, C.bd) // WSCALE + C.T <= C.hi
 end
 
 end

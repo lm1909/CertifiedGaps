@@ -11,7 +11,7 @@ function encode(d, traces, counts)
     next = d.next
     return Dict{String,Any}(
         "short_table" => Dict(
-            "centers" => Dict(string(n) => rationals(next.center[(g, n)] for g in 1:3)
+            "centers" => Dict(string(n) => rationals(d.center[(g, n)] for g in 1:3)
                               for n in SHORT_RINGS),
             "verified_traces" => Dict(string(n) => [rationals(traces[(g, n)]) for g in 1:3]
                                       for n in SHORT_RINGS)),
@@ -36,7 +36,8 @@ function decode(cert)
     t, x = cert["short_table"], cert["next_length"]
     center = Dict((g, n) => parse_rational(t["centers"][string(n)][g])
                   for n in SHORT_RINGS for g in 1:3)
-    next = NextLength(center, SHORT_RINGS, TABLE_ACCEPTED, parse(Int, string(x["next"])),
+    next = NextLength(centered_table(center, TABLE_ACCEPTED), SHORT_RINGS,
+        parse(Int, string(x["next"])),
         three(decode_filter, x["cap_filters"]), three(parse_rational, x["caps"]),
         three(decode_filter, x["upper_filters"]), three(decode_filter, x["lower_filters"]))
     upper10 = three(parse_rational, x["trace_upper"])
@@ -48,7 +49,7 @@ function decode(cert)
             parse_rational(e["bound_short"]), parse_rational(e["tail"]),
             center60(g, n) - TABLE_ERROR, center60(g, n) + TABLE_ERROR)
     end for n in TABLE_RINGS for g in 1:3)
-    return (; next, upper10, enclosures)
+    return (; center, next, upper10, enclosures)
 end
 
 borrowed_hashes() = Dict(f => sha256_file(joinpath(BORROWED, f)) for f in BORROWED_FILES)

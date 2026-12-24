@@ -74,7 +74,7 @@ end
     trace(g, n) = sum(COEFF[g][s] * moment(s, n) for s in 1:3)
     @test all(sum(INV[s][g] * COEFF[g][t] for g in 1:3) == (s == t) for s in 1:3, t in 1:3)
     center = Dict((g, n) => round_to(Float64(trace(g, n)), 9) for n in (4, 6, 8) for g in 1:3)
-    C = propose_next(center, [4, 6, 8], Q(1, 10^8), 10)
+    C = propose_next(centered_table(center, Q(1, 10^8)), [4, 6, 8], 10)
     @test valid(C)
     for s in 1:3
         @test sector_lo(C, s, 6) <= moment(s, 6) <= sector_hi(C, s, 6)
@@ -84,7 +84,7 @@ end
     end
     @test all(trace_lo(C, g) <= trace(g, 10) <= trace_hi(C, g) for g in 1:3)
     # A cap below the largest eigenvalue is rejected.
-    bad = NextLength(C.center, C.lengths, C.ε, C.next, C.cap_filter, (Q(8, 10), C.cap[2], C.cap[3]),
+    bad = NextLength(C.bounds, C.lengths, C.next, C.cap_filter, (Q(8, 10), C.cap[2], C.cap[3]),
         C.upper, C.lower)
     @test !valid(bad)
 end
@@ -119,7 +119,7 @@ end
     for n in (4, 6), g in 1:3
         E = eigvals(Hermitian(dense_ring(n, SEAM[g])))
         z = sum(e -> exp(-3 * (e + Float64(S.KAPPA) * n)), E)
-        @test abs(z - Float64(d.next.center[(g, n)])) < 1e-6
+        @test abs(z - Float64(d.center[(g, n)])) < 1e-6
         n == 6 || continue
         C = d.enclosures[(g, n)]
         @test all(count(e -> abs(e - Float64(l.c)) < Float64(l.ρ), E) == l.m for l in C.levels)

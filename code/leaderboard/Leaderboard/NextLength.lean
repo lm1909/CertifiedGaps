@@ -239,4 +239,30 @@ theorem trace_bounds (hC : C.Valid) {Z : Fin (C.scheme.t + 1) → ℕ → ℝ}
 
 end NextLength
 
+/-! ### Tables from rows -/
+
+/-- The table with one row `(n, fun g ↦ (lo, hi))` per length. -/
+def tableOfRows {t : ℕ} (rows : List (ℕ × (Fin (t + 1) → ℚ × ℚ))) : TraceBounds t where
+  lengths := rows.map Prod.fst
+  lo g n := (rows.find? (·.1 == n)).map fun r ↦ (r.2 g).1
+  hi g n := (rows.find? (·.1 == n)).map fun r ↦ (r.2 g).2
+
+/-- A table of rows holds strictly if every row does. -/
+theorem holdsStrict_tableOfRows {t : ℕ} {rows : List (ℕ × (Fin (t + 1) → ℚ × ℚ))}
+    {Z : Fin (t + 1) → ℕ → ℝ}
+    (h : ∀ r ∈ rows, ∀ g, ((r.2 g).1 : ℝ) < Z g r.1 ∧ Z g r.1 < (r.2 g).2) :
+    (tableOfRows rows).HoldsStrict Z := by
+  intro n _ g b
+  have key : ∀ r, rows.find? (·.1 == n) = some r → r ∈ rows ∧ r.1 = n := fun r hr ↦
+    ⟨List.mem_of_find?_eq_some hr, by simpa using List.find?_some hr⟩
+  constructor
+  · intro hb
+    obtain ⟨r, hr, rfl⟩ := Option.map_eq_some_iff.1 hb
+    obtain ⟨hmem, rfl⟩ := key r hr
+    exact (h r hmem g).1
+  · intro hb
+    obtain ⟨r, hr, rfl⟩ := Option.map_eq_some_iff.1 hb
+    obtain ⟨hmem, rfl⟩ := key r hr
+    exact (h r hmem g).2
+
 end Leaderboard

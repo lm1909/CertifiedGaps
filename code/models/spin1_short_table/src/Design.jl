@@ -12,55 +12,94 @@ using ..Rules
 
 export propose_next, propose_enclosure, clusters, round_to, round_up
 
-round_to(x, digits) = Q(round(BigInt, big(x) * big(10)^digits), big(10)^digits)
+round_to(x, digits) = Q(round(BigInt, BigFloat(x) * big(10)^digits), big(10)^digits)
 round_up(x::Q, digits) = Q(cld(numerator(x) * big(10)^digits, denominator(x)), big(10)^digits)
 
 """
-    propose_next(center, lengths, ε, next) -> NextLength
+    propose_next(bounds, lengths, next; digits = 12) -> NextLength
 
-Filters for the sectors I, O, N. The cap filter x⁴(c₂x² + c₀)² follows the Christoffel
-direction of the moment matrix; the upper filter x⁴(x² + t)² and the lower filter x⁶(x² + u)²
-minimize the float bounds. The cap is the smallest multiple of 10⁻⁶ that `cap_check` accepts.
+Filters for the sectors I, O, N from the table `bounds[(g, n)]` = (lo, hi) at the even lengths
+4, 6, …, m, for the length `next` = m + 2. The cap filter x⁴q(x)² follows the Christoffel
+direction of the moment matrix (both parities of q are tried); the upper filter x⁴q(x)² and the
+lower filter x⁶q(x)², with q monic of degree (m − 4)/2, minimize the float bounds. The cap is
+the smallest multiple of 10⁻⁸ that `cap_check` accepts. All proposals are computed in
+`BigFloat`: the moment matrices are ill conditioned.
 """
-function propose_next(center::Dict{Tuple{Int,Int},Q}, lengths, ε::Q, next::Int)
-    lengths == [4, 6, 8] && next == 10 || error("the filters are laid out for 4, 6, 8 → 10")
-    S(s, n) = sum(Float64(INV[s][g]) * Float64(center[(g, n)]) for g in 1:3)
-    draft = NextLength(center, lengths, ε, next, ntuple(_ -> (2, Q[0, 0, 1]), 3),
-        ntuple(_ -> Q(1), 3), ntuple(_ -> (2, Q[0, 0, 1]), 3), ntuple(_ -> (3, Q[0, 0, 1]), 3))
+function propose_next(bounds::Dict{Tuple{Int,Int},Tuple{Q,Q}}, lengths, next::Int; digits = 12)
+    m = next - 2
+    lengths == collect(4:2:m) || error("the table must have the lengths 4, 6, …, $m")
+    mid(g, n) = (b = bounds[(g, n)]; BigFloat(b[1] + b[2]) / 2)
+    S(s, n) = sum(BigFloat(INV[s][g]) * mid(g, n) for g in 1:3)
+    unit = (2, Q[1])
+    draft = NextLength(bounds, lengths, next, (unit, unit, unit), (Q(1), Q(1), Q(1)),
+        (unit, unit, unit), (unit, unit, unit))
+    top = (m - 4) ÷ 2
     design = map(1:3) do s
-        H = [S(s, 4 + i + j) for i in (2, 0), j in (2, 0)]
-        Hi = inv(H)
-        christoffel(v) = v^4 * dot([v^2, 1.0], Hi * [v^2, 1.0])
-        # The last crossing of 1 from above: the function is not monotone between eigenvalues.
-        hi = 4.0
-        while hi > 0.002 && christoffel(hi - 0.001) > 1
-            hi -= 0.001
+        lo, hi = k -> sector_lo(draft, s, k), k -> sector_hi(draft, s, k)
+        best = nothing
+        for start in (top, top - 1)
+            start < 0 && continue
+            e = collect((start%2):2:start)
+            Hi = inv([S(s, 4 + i + j) for i in e, j in e])
+            christoffel(v) = (w = [v^i for i in e]; v^4 * dot(w, Hi * w))
+            # The last crossing of 1 from above: the function is not monotone between eigenvalues.
+            b = big"4.0"
+            while b > 0.002 && christoffel(b - big"0.001") > 1
+                b -= big"0.001"
+            end
+            a = b - big"0.001"
+            for _ in 1:60
+                c = (a + b) / 2
+                christoffel(c) <= 1 ? (a = c) : (b = c)
+            end
+            w = Hi * [b^i for i in e]
+            q = zeros(Q, start + 1)
+            for (i, c) in zip(e, w)
+                q[i+1] = round_to(c / w[end], digits)
+            end
+            p = filter_poly(2, q)
+            B = pairing_bound(p, lo, hi)
+            B === nothing && continue
+            v = round_up(Q(b), 8)
+            step = Q(1, 10^8)
+            tries = 0
+            while !cap_check(p, v, B) && tries < 60
+                v += step
+                step *= 2
+                tries += 1
+            end
+            cap_check(p, v, B) || continue
+            bad = round_up(Q(b), 8) - Q(1, 10^8)
+            while v - bad > Q(1, 10^8)
+                c = round_up((v + bad) / 2, 8)
+                c == v && break
+                cap_check(p, c, B) ? (v = c) : (bad = c)
+            end
+            (best === nothing || v < best.v) && (best = (; q, v))
         end
-        lo = hi - 0.001
-        for _ in 1:60
-            mid = (lo + hi) / 2
-            christoffel(mid) <= 1 ? (lo = mid) : (hi = mid)
+        best === nothing && error("no cap for sector $s")
+        V = BigFloat(best.v)
+        known(k) = k == next ? big(0.0) : S(s, k)
+        e = collect(top:-2:0)
+        function monic(form)
+            M = [form(i, j) for i in e, j in e]
+            q = zeros(Q, top + 1)
+            q[top+1] = 1
+            if length(e) > 1
+                c = -(M[2:end, 2:end] \ M[2:end, 1])
+                for (i, x) in zip(e[2:end], c)
+                    q[i+1] = round_to(x, digits)
+                end
+            end
+            return q
         end
-        c = Hi * [hi^2, 1.0]
-        capq = Q[round_to(c[2] / c[1], 8), 0, 1]
-        B = pairing_bound(filter_poly(2, capq), k -> sector_lo(draft, s, k),
-            k -> sector_hi(draft, s, k))
-        v = round_up(Q(hi), 6)
-        for _ in 1:100_000
-            cap_check(filter_poly(2, capq), v, B) && break
-            v += Q(1, 10^6)
-        end
-        cap_check(filter_poly(2, capq), v, B) || error("no cap for sector $s")
-        vf = Float64(v)
-        known(k) = k == next ? 0.0 : S(s, k)
-        M = [vf^2 * known(4 + i + j) - known(6 + i + j) for i in (2, 0), j in (2, 0)]
-        t = round_to(-M[2, 1] / M[2, 2], 8)
-        u = round_to(-S(s, 8) / S(s, 6), 8)
-        (; capq, v, t, u)
+        (; capq = best.q, v = best.v,
+            up = monic((i, j) -> V^2 * known(4 + i + j) - known(6 + i + j)),
+            low = monic((i, j) -> known(6 + i + j)))
     end
-    return NextLength(center, lengths, ε, next, ntuple(s -> (2, design[s].capq), 3),
-        ntuple(s -> design[s].v, 3), ntuple(s -> (2, Q[design[s].t, 0, 1]), 3),
-        ntuple(s -> (3, Q[design[s].u, 0, 1]), 3))
+    return NextLength(bounds, lengths, next, ntuple(s -> (2, design[s].capq), 3),
+        ntuple(s -> design[s].v, 3), ntuple(s -> (2, design[s].up), 3),
+        ntuple(s -> (3, design[s].low), 3))
 end
 
 "Clusters (lowest, highest, multiplicity) of sorted energies closer than `tol`."

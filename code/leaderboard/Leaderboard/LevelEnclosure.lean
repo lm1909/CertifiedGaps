@@ -57,6 +57,23 @@ theorem exp_mem_expLo2_expHi2 {y : ℚ} (hy : |y| ≤ 40) :
   exact ⟨pow_le_pow_left₀ (le_max_left _ _) (max_le hpos.le h1) 2,
     pow_le_pow_left₀ hpos.le h2 2⟩
 
+/-! ### The exponential on `(-∞, 40]` -/
+
+/-- A nonnegative rational lower bound of `e^y` for `y ≤ 40`: `0` below `-40`. -/
+def expLoT (y : ℚ) : ℚ := if y < -40 then 0 else expLo2 y
+
+/-- A rational upper bound of `e^y` for `y ≤ 40`: the bound of `e^{-40}` below `-40`. -/
+def expHiT (y : ℚ) : ℚ := if y < -40 then expHi2 (-40) else expHi2 y
+
+theorem exp_mem_expLoT_expHiT {y : ℚ} (hy : y ≤ 40) :
+    (expLoT y : ℝ) ≤ Real.exp y ∧ Real.exp y ≤ expHiT y := by
+  unfold expLoT expHiT
+  split_ifs with h
+  · have h40 := (exp_mem_expLo2_expHi2 (y := -40) (by norm_num)).2
+    have hy' : (y : ℝ) ≤ ((-40 : ℚ) : ℝ) := by exact_mod_cast h.le
+    exact ⟨by simpa using (Real.exp_pos (y : ℝ)).le, (Real.exp_le_exp.2 hy').trans h40⟩
+  · exact exp_mem_expLo2_expHi2 (abs_le.2 ⟨not_lt.1 h, hy⟩)
+
 /-! ### Certificates -/
 
 /-- A window `(c - ρ, c + ρ)` with `m` eigenvalues claimed inside. -/
@@ -103,16 +120,16 @@ def argLo (b : ℚ) (l : Level) : ℚ := -(b * (l.c + C.shift + l.ρ))
 def argHi (b : ℚ) (l : Level) : ℚ := -(b * (l.c + C.shift - l.ρ))
 
 /-- The lower bound on the listed weight at inverse temperature `b`. -/
-def listedLo (b : ℚ) : ℚ := (C.levels.map fun l ↦ (l.m : ℚ) * expLo2 (C.argLo b l)).sum
+def listedLo (b : ℚ) : ℚ := (C.levels.map fun l ↦ (l.m : ℚ) * expLoT (C.argLo b l)).sum
 
 /-- The upper bound on the listed weight at inverse temperature `b`. -/
-def listedHi (b : ℚ) : ℚ := (C.levels.map fun l ↦ (l.m : ℚ) * expHi2 (C.argHi b l)).sum
+def listedHi (b : ℚ) : ℚ := (C.levels.map fun l ↦ (l.m : ℚ) * expHiT (C.argHi b l)).sum
 
 /-- The rational conditions of a tail enclosure. -/
 def Valid : Prop :=
   0 < C.β' ∧ C.β' ≤ C.β ∧ 0 < C.q ∧ C.β * C.q = C.β' * C.p ∧
     C.levels.Pairwise (fun l l' ↦ l.ρ + l'.ρ ≤ |l.c - l'.c|) ∧
-    (∀ l ∈ C.levels, |C.argLo C.β l| ≤ 40 ∧ |C.argHi C.β l| ≤ 40 ∧ |C.argLo C.β' l| ≤ 40) ∧
+    (∀ l ∈ C.levels, C.argLo C.β l ≤ 40 ∧ C.argHi C.β l ≤ 40 ∧ C.argLo C.β' l ≤ 40) ∧
     0 ≤ C.T ∧ (C.U - C.listedLo C.β') ^ C.p ≤ C.T ^ C.q ∧
     C.lo ≤ C.listedLo C.β ∧ C.listedHi C.β + C.T ≤ C.hi
 
@@ -125,14 +142,14 @@ theorem sum_fin_eq (f : Level → ℝ) :
   Fin.sum_univ_fun_getElem C.levels f
 
 theorem cast_listedLo (b : ℚ) :
-    (C.listedLo b : ℝ) = (C.levels.map fun l ↦ (l.m : ℝ) * (expLo2 (C.argLo b l) : ℝ)).sum := by
+    (C.listedLo b : ℝ) = (C.levels.map fun l ↦ (l.m : ℝ) * (expLoT (C.argLo b l) : ℝ)).sum := by
   rw [listedLo, Rat.cast_list_sum, List.map_map]
   congr 1
   refine List.map_congr_left fun l _ ↦ ?_
   simp
 
 theorem cast_listedHi (b : ℚ) :
-    (C.listedHi b : ℝ) = (C.levels.map fun l ↦ (l.m : ℝ) * (expHi2 (C.argHi b l) : ℝ)).sum := by
+    (C.listedHi b : ℝ) = (C.levels.map fun l ↦ (l.m : ℝ) * (expHiT (C.argHi b l) : ℝ)).sum := by
   rw [listedHi, Rat.cast_list_sum, List.map_map]
   congr 1
   refine List.map_congr_left fun l _ ↦ ?_
@@ -183,17 +200,17 @@ theorem sum_mem (hC : C.Valid) {ι : Type*} [Fintype ι] (E : ι → ℝ)
   rw [sum_fin_eq (C := C)
     (fun l ↦ (l.m : ℝ) * Real.exp (-(C.β' * ((l.c : ℝ) + C.shift + l.ρ))))] at h1'
   -- Rational bounds on the listed weights.
-  have eLo (b : ℚ) (hb : ∀ l ∈ L, |C.argLo b l| ≤ 40) : (C.listedLo b : ℝ) ≤
+  have eLo (b : ℚ) (hb : ∀ l ∈ L, C.argLo b l ≤ 40) : (C.listedLo b : ℝ) ≤
       (L.map fun l ↦ (l.m : ℝ) * Real.exp (-(b * ((l.c : ℝ) + C.shift + l.ρ)))).sum := by
     rw [cast_listedLo]
     refine List.sum_le_sum fun l hl ↦ mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
-    have := (exp_mem_expLo2_expHi2 (hb l hl)).1
+    have := (exp_mem_expLoT_expHiT (hb l hl)).1
     simpa [argLo] using this
   have eHi : (L.map fun l ↦ (l.m : ℝ) * Real.exp (-(C.β * ((l.c : ℝ) + C.shift - l.ρ)))).sum ≤
       C.listedHi C.β := by
     rw [cast_listedHi]
     refine List.sum_le_sum fun l hl ↦ mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
-    have := (exp_mem_expLo2_expHi2 (harg l hl).2.1).2
+    have := (exp_mem_expLoT_expHiT (harg l hl).2.1).2
     simpa [argHi] using this
   have hlo' : (C.lo : ℝ) ≤ C.listedLo C.β := by exact_mod_cast hlo
   have hhi' : (C.listedHi C.β : ℝ) + C.T ≤ C.hi := by exact_mod_cast hhi

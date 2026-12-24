@@ -78,15 +78,15 @@ With $`\beta' = 3`$, $`\beta/\beta' = 7/2`$, the hypotheses of `traceTable60_of_
   | 8 | $`1`$ | 4 | 15 | $`8.0 \times 10^{-9}`$ | $`1.57 \times 10^{-6}`$ |
   | 8 | $`P`$ | 5 | 11 | $`4.3 \times 10^{-8}`$ | $`3.60 \times 10^{-6}`$ |
   | 8 | $`C`$ | 7 | 11 | $`1.7 \times 10^{-8}`$ | $`5.50 \times 10^{-6}`$ |
-  | 10 | $`1`$ | 5 | 21 | $`1.0 \times 10^{-8}`$ | $`3.56 \times 10^{-6}`$ |
+  | 10 | $`1`$ | 5 | 21 | $`1.0 \times 10^{-8}`$ | $`3.55 \times 10^{-6}`$ |
   | 10 | $`P`$ | 10 | 24 | $`1.7 \times 10^{-8}`$ | $`6.57 \times 10^{-6}`$ |
   | 10 | $`C`$ | 11 | 18 | $`1.1 \times 10^{-8}`$ | $`8.08 \times 10^{-6}`$ |
 
   51 windows and 115 eigenvalues in all; the windows are in
   `code/leaderboard/Leaderboard/SpinOneShortTableData.lean` and `results/certificate.json`.
 
-The upper bounds on $`e^{-30\kappa} Z_{10}(3, g)`$ from the shorter rings are $`2.243591`$,
-$`1.661790`$, $`1.795985`$ for $`g = 1, P, C`$; the true values are $`2.239670`$, $`1.652149`$,
+The upper bounds on $`e^{-30\kappa} Z_{10}(3, g)`$ from the shorter rings are $`2.243588`$,
+$`1.661787`$, $`1.795983`$ for $`g = 1, P, C`$; the true values are $`2.239670`$, $`1.652149`$,
 $`1.795832`$ (floating point), so the slack is $`3.9 \times 10^{-3}`$, $`9.6 \times 10^{-3}`$,
 $`1.5 \times 10^{-4}`$.
 
