@@ -101,7 +101,11 @@ The [spin-2 Heisenberg chain](code/models/spin2/#result) has a conditional Lean 
 of $E_1(L)-E_0(L)>1/100$ for even $L\ge512$. The numerical and spectral hypotheses remain open.
 Other pilot studies without a gap certificate include the
 [bilinear–biquadratic chain with complete spectra](code/models/blbq_haldane/) and
-[honeycomb AKLT](code/models/aklt/).
+[honeycomb AKLT](code/models/aklt/). The
+[short-ring reduction of the spin-1 trace table](code/models/spin1_short_table/) proves in
+Lean that the table behind the conditional spin-1 gap for even $L\ge60$ follows from traces at
+$\beta'=3$ on rings of at most eight sites and 51 eigenvalue window counts; both inputs are
+certified in interval arithmetic and remain hypotheses in Lean.
 
 ## Layout
 

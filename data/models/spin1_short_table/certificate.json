@@ -1,0 +1,636 @@
+{
+    "format": "spin-1 trace table from short rings v1 (Lean reduction data and evidence)",
+    "parameters": {
+        "beta": "21//2",
+        "table_error": "1//100000",
+        "kappa": "700741//500000",
+        "ratio": [
+            7,
+            2
+        ],
+        "table60_units_1e-6": {
+            "10": [
+                2327547,
+                721090,
+                1002613
+            ],
+            "6": [
+                8945303,
+                346734,
+                939987
+            ],
+            "8": [
+                3741281,
+                567167,
+                984108
+            ]
+        },
+        "table_accepted_error": "101//10000000",
+        "beta_short": "3//1"
+    },
+    "enclosures": {
+        "10": [
+            {
+                "bound_short": "560897713//250000000",
+                "tail": "888879//250000000000",
+                "windows": [
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "103//10000000000",
+                        "center": "-140941299549//10000000000"
+                    },
+                    {
+                        "eigenvalues": 3,
+                        "verified_count": 3,
+                        "radius": "8533//10000000000",
+                        "center": "-27138644009//2000000000"
+                    },
+                    {
+                        "eigenvalues": 5,
+                        "verified_count": 5,
+                        "radius": "1//10000",
+                        "center": "-125970509181//10000000000"
+                    },
+                    {
+                        "eigenvalues": 6,
+                        "verified_count": 6,
+                        "radius": "1//10000",
+                        "center": "-1245847599//100000000"
+                    },
+                    {
+                        "eigenvalues": 6,
+                        "verified_count": 6,
+                        "radius": "1//10000",
+                        "center": "-30665352597//2500000000"
+                    }
+                ]
+            },
+            {
+                "bound_short": "166178943//100000000",
+                "tail": "3284159//500000000000",
+                "windows": [
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "167//10000000000",
+                        "center": "-27964283927//2000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "2167//2000000000",
+                        "center": "-5434079509//400000000"
+                    },
+                    {
+                        "eigenvalues": 4,
+                        "verified_count": 4,
+                        "radius": "218087//10000000000",
+                        "center": "-131672560543//10000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "1//10000",
+                        "center": "-31959800547//2500000000"
+                    },
+                    {
+                        "eigenvalues": 4,
+                        "verified_count": 4,
+                        "radius": "1//10000",
+                        "center": "-62870703251//5000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-31183430381//2500000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "1//10000",
+                        "center": "-15499965039//1250000000"
+                    },
+                    {
+                        "eigenvalues": 4,
+                        "verified_count": 4,
+                        "radius": "1//10000",
+                        "center": "-60697388871//5000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-119892666447//10000000000"
+                    },
+                    {
+                        "eigenvalues": 4,
+                        "verified_count": 4,
+                        "radius": "1//10000",
+                        "center": "-29802552251//2500000000"
+                    }
+                ]
+            },
+            {
+                "bound_short": "35919699//20000000",
+                "tail": "8078289//1000000000000",
+                "windows": [
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "109//10000000000",
+                        "center": "-140138067431//10000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "5131//5000000000",
+                        "center": "-27162591051//2000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "20579//5000000000",
+                        "center": "-133829984467//10000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-12905959213//1000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "1//10000",
+                        "center": "-63575168449//5000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-125981639043//10000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-125133697611//10000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-124697321571//10000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-61953343599//5000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "1//10000",
+                        "center": "-123535262739//10000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-24244005103//2000000000"
+                    }
+                ]
+            }
+        ],
+        "6": [
+            {
+                "bound_short": "2542027//1000000",
+                "tail": "659127//200000000000",
+                "windows": [
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "33//5000000000",
+                        "center": "-43087115909//5000000000"
+                    },
+                    {
+                        "eigenvalues": 3,
+                        "verified_count": 3,
+                        "radius": "42931//10000000000",
+                        "center": "-4935497387//625000000"
+                    }
+                ]
+            },
+            {
+                "bound_short": "137457//125000",
+                "tail": "396183//100000000000",
+                "windows": [
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "1169//10000000000",
+                        "center": "-83059226133//10000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "26343//5000000000",
+                        "center": "-3971654559//500000000"
+                    },
+                    {
+                        "eigenvalues": 4,
+                        "verified_count": 4,
+                        "radius": "1//10000",
+                        "center": "-3571008509//500000000"
+                    }
+                ]
+            },
+            {
+                "bound_short": "1406369//1000000",
+                "tail": "2370377//500000000000",
+                "windows": [
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "159//5000000000",
+                        "center": "-42011467543//5000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "44473//10000000000",
+                        "center": "-9915062447//1250000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-75466136201//10000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "1//10000",
+                        "center": "-67147190737//10000000000"
+                    }
+                ]
+            }
+        ],
+        "8": [
+            {
+                "bound_short": "1137301//500000",
+                "tail": "78697//50000000000",
+                "windows": [
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "1//125000000",
+                        "center": "-113369560779//10000000000"
+                    },
+                    {
+                        "eigenvalues": 3,
+                        "verified_count": 3,
+                        "radius": "6787//5000000000",
+                        "center": "-21486801647//2000000000"
+                    },
+                    {
+                        "eigenvalues": 5,
+                        "verified_count": 5,
+                        "radius": "1//10000",
+                        "center": "-19193119893//2000000000"
+                    },
+                    {
+                        "eigenvalues": 6,
+                        "verified_count": 6,
+                        "radius": "1//10000",
+                        "center": "-18687192279//2000000000"
+                    }
+                ]
+            },
+            {
+                "bound_short": "276877//200000",
+                "tail": "900693//250000000000",
+                "windows": [
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "427//10000000000",
+                        "center": "-4462476929//400000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "6163//2500000000",
+                        "center": "-21539909299//2000000000"
+                    },
+                    {
+                        "eigenvalues": 4,
+                        "verified_count": 4,
+                        "radius": "1//10000",
+                        "center": "-102081594431//10000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "1//10000",
+                        "center": "-4930836423//500000000"
+                    },
+                    {
+                        "eigenvalues": 4,
+                        "verified_count": 4,
+                        "radius": "1//10000",
+                        "center": "-95856187959//10000000000"
+                    }
+                ]
+            },
+            {
+                "bound_short": "1594151//1000000",
+                "tail": "687229//125000000000",
+                "windows": [
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "87//5000000000",
+                        "center": "-56046736031//5000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "18849//10000000000",
+                        "center": "-53817345929//5000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "39287//2500000000",
+                        "center": "-1049548527//100000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-49315930017//5000000000"
+                    },
+                    {
+                        "eigenvalues": 1,
+                        "verified_count": 1,
+                        "radius": "1//10000",
+                        "center": "-24408871523//2500000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-96075510017//10000000000"
+                    },
+                    {
+                        "eigenvalues": 2,
+                        "verified_count": 2,
+                        "radius": "1//10000",
+                        "center": "-95171106949//10000000000"
+                    }
+                ]
+            }
+        ]
+    },
+    "next_length": {
+        "upper_filters": [
+            {
+                "polynomial": [
+                    "-7134789//100000000",
+                    "0//1",
+                    "1//1"
+                ],
+                "a": 2
+            },
+            {
+                "polynomial": [
+                    "-4740597//100000000",
+                    "0//1",
+                    "1//1"
+                ],
+                "a": 2
+            },
+            {
+                "polynomial": [
+                    "-1911021//12500000",
+                    "0//1",
+                    "1//1"
+                ],
+                "a": 2
+            }
+        ],
+        "next": 10,
+        "cap_filters": [
+            {
+                "polynomial": [
+                    "-7122499//100000000",
+                    "0//1",
+                    "1//1"
+                ],
+                "a": 2
+            },
+            {
+                "polynomial": [
+                    "-235467//5000000",
+                    "0//1",
+                    "1//1"
+                ],
+                "a": 2
+            },
+            {
+                "polynomial": [
+                    "-15286917//100000000",
+                    "0//1",
+                    "1//1"
+                ],
+                "a": 2
+            }
+        ],
+        "trace_upper": [
+            "560897713//250000000",
+            "166178943//100000000",
+            "35919699//20000000"
+        ],
+        "trace_upper_exact": [
+            "448718170319983075515559899417784007//200000000000000000000000000000000000",
+            "332357885965641451067254087766640839//200000000000000000000000000000000000",
+            "1077590969637996024815449756755122659//600000000000000000000000000000000000"
+        ],
+        "caps": [
+            "1060363//1000000",
+            "504597//1000000",
+            "412799//500000"
+        ],
+        "lower_filters": [
+            {
+                "polynomial": [
+                    "-112222321//100000000",
+                    "0//1",
+                    "1//1"
+                ],
+                "a": 3
+            },
+            {
+                "polynomial": [
+                    "-11867399//50000000",
+                    "0//1",
+                    "1//1"
+                ],
+                "a": 3
+            },
+            {
+                "polynomial": [
+                    "-61719003//100000000",
+                    "0//1",
+                    "1//1"
+                ],
+                "a": 3
+            }
+        ],
+        "sector_bounds": [
+            [
+                "1076238241307529508543619//600000000000000000000000",
+                "359398625782011864734751252251707553//200000000000000000000000000000000000"
+            ],
+            [
+                "151226927009892347201//150000000000000000000000",
+                "214640775168965620449417757466643//200000000000000000000000000000000000"
+            ],
+            [
+                "6867505341677086227099//50000000000000000000000",
+                "57871264965907083033795450293713//390625000000000000000000000000000"
+            ]
+        ]
+    },
+    "borrowed_sha256": {
+        "TwistedRings.jl": "44b106f47b811f441dc95912edf65eafe74180f16e94bb8a3c00590077ade5b0",
+        "TraceTable.jl": "aa29d003b67eadcc1b083e82e50e1af2d60ca320d4901c0eaa6048655d594bd4"
+    },
+    "metadata": {
+        "source_sha256": {
+            "models/spin1_short_table/check.jl": "88715eebe2173dea28450e9283efc21a2010cc54456892e4124812af0e3f2864",
+            "models/spin1_short_table/src/Certificate.jl": "6e2030e4b83727fe2bc61e7aba20d884c84751bf2b5b784bc6ff7cc493287882",
+            "models/spin1_short_table/src/Spin1ShortTable.jl": "8cfb2596c45c49a21a29f773afed683b7eef564ebc118ba35fd24303270269c3",
+            "models/spin1_short_table/src/LeanData.jl": "afe600d3f67d8efe068ca60da513a57838768b6fa1615aa2460b96d877f3912e",
+            "models/spin1_short_table/src/Design.jl": "1f77a6aa5caafa58d88fa601d85b2024517621ebb1751be24d532e89b97d09cb",
+            "models/spin1_short_table/src/Rules.jl": "360573982d4591b2442bef0d2ad8e8b16ca00338f8fe0792c154f6ce6703b647",
+            "models/spin1_short_table/certify.jl": "1c8be25c6c8480c806401ab80a20fcc6ab396de82f971cddbea85b6eec6a0df4"
+        },
+        "KrylovKit": "0.10.4",
+        "core_sha256": {
+            "julia/src/ExactDiagonalization.jl": "521e0b95085eb898e62fd37a09342bb4d3ad5b8a010e5ee3f8290d07cee1805a",
+            "julia/src/ReflectionPositivity.jl": "e8d5d3446f680f377bed27d0d9ba44dda8182b7c3055165b9b61701fe736040c",
+            "julia/src/Recurrence.jl": "2dc12e517f9739e2064f5de119510c52caa0a2cfba53d0eb8b5d6c85e02f9729",
+            "julia/src/RingModels.jl": "d7f542f0db121ee3c2afffb4b7c4909df76842fb6530b730025be838441bf3ab",
+            "julia/src/Seeds.jl": "b3d279b067886bec760fb4c5710d7cb8f0bd2dfe15d3d32f67029850b4984c37",
+            "julia/src/recurrence/map.jl": "bcd8ed97ed6701d6b030a8d834207b29276542993d1cb7f30d503bf430e43f61",
+            "julia/src/VerifiedSpectra.jl": "34a496d08c5980c0692a460dfbe7344cfac0e128168207a03d1cc28d02a6c21b",
+            "julia/src/CertifiedMPO/GaugeSearch.jl": "96d9fcdcf031b5b84c502a7582ae5715022752276d3385db724143477b2eb4f5",
+            "julia/src/CertifiedMPO/CertifiedMPO.jl": "1d57e931d6929a3fd143201862c2f079008f9b7fd8288f7b95b0c17e536ef9e0",
+            "julia/src/CertifiedMPO/SchattenBridge.jl": "2300c4f86790906274adf9d50ac8bd43a7ef1ccbfc49e4a9aaafbbe2addc290f",
+            "julia/src/recurrence/rational.jl": "2200190e83ddfca094cdbf41b0c959c4254c9244b361fc0ee647b1a7ea2a49f7",
+            "julia/src/CertifiedMPO/AdjointTrace.jl": "38f76a39b09196e1b1cd3d5fc754945e998c2b570d3ae277bd57765396908892",
+            "julia/src/CertifiedMPO/Norms.jl": "6aa188bc7a1725a51e7dd0806b7f0565ac434e5bfc6aba84e5dfdce73d749f8d",
+            "julia/src/CertifiedMPO/MPOAlgebra.jl": "e6da21eb0db582018d480677a4e8cb85e501277259c79d6035cea60f5c58811d",
+            "julia/src/Models.jl": "299d8bc7b0e377361276b26a99023e5a6130e73058639b0bdb13783b51855b2e",
+            "julia/src/Purification.jl": "ea8a4b1a03a8a38b01d0289b06da72a8ea255e79287008ccf58456cfda9fadf3",
+            "julia/src/ExactArithmetic.jl": "77feece9b1e56011667bd8241ff159864943433d2121f01f351dccefae769882",
+            "julia/src/GapCertificates.jl": "f564a423408628aa7416b6e6baabf8c9b04afdadbb4a1f2f54dabbe7dc13059a",
+            "julia/src/Results.jl": "fbe920dfa26574a36bb8eb6ea277126a82a36f92d33925bdb474b0f1a2468dcf",
+            "julia/src/CertifiedMPO/Products.jl": "5207b7d80375c538d531c67c699d048a0014409cf410425ffc633299959a9230",
+            "julia/src/CertifiedMPO/Squaring.jl": "9e454f12d3149482d734f33d3a1f47b6c4dab21144329753cdd2826d05c5b03c",
+            "julia/src/Exclusions.jl": "e04adc2f798497a47e087912dd21df57be73c5b6b6d5dec1069e1926092a7358",
+            "julia/src/Spins.jl": "0474b313ac520bebeff4f986dc7bab369af04f8094640c2f68dd3832f2a962c9",
+            "julia/src/CertifiedGaps.jl": "a1cfdc03eb960cf46738b6f3049d4dd2a05dc563b1322da7e8c3e7bbc3c47114",
+            "julia/src/RitzBounds.jl": "ce00ee9ea25262088f844710c3ab95f22af7a94694b76eeb924a72773ab6cf5c",
+            "julia/src/CertifiedMPO/ChargeBlocks.jl": "75304ed0190a6965a056bc24c042cd242afa097ceb1b8aef434e9bd46821b34c",
+            "julia/src/CertifiedMPO/OperatorError.jl": "e13b4fa7c095cf278a77a0f4b36f15b94f6df3af73fa8ea658aa24b624884fd7",
+            "julia/Manifest.toml": "422dd9dcc0c0257c0ccd5852c56a5bb43b214080ece90651b2ddd9209eff9b7f",
+            "julia/src/CertifiedMPO/PolynomialBounds.jl": "7acd92b77ef6bf1c22322a93bc33ff1eae741f5cd0f43330f47a6c632ab3ec4a",
+            "julia/Project.toml": "f9426a1bf9b3fb43b7d0efd3ff8ae1d603fe6354befce98fca4a41be195bc0ed",
+            "julia/src/CertifiedMPO/PositiveBounds.jl": "8921e7de4f45a27260dfc22e00719b06651674fc3dd792d6580e294b5fd68382",
+            "julia/src/recurrence/certified.jl": "3ea9426f0a87aed65cbd66f65d442c88437be11056aeb55b386c3b80eb9527e8"
+        },
+        "status": "certified",
+        "certified": true,
+        "blas_threads": 1,
+        "config": "short-ring reduction of TraceTable60",
+        "created_utc": "2026-12-24T18:51:14.910",
+        "julia_threads": 1,
+        "julia": "1.12.7",
+        "IntervalArithmetic": "1.0.12"
+    },
+    "short_table": {
+        "centers": {
+            "4": [
+                "3753211//1000000",
+                "372697//500000",
+                "151081//125000"
+            ],
+            "6": [
+                "2542017//1000000",
+                "549823//500000",
+                "1406359//1000000"
+            ],
+            "8": [
+                "71081//31250",
+                "443//320",
+                "1594141//1000000"
+            ]
+        },
+        "verified_traces": {
+            "4": [
+                [
+                    "3753211342902922353//1000000000000000000",
+                    "3753211342914625881//1000000000000000000"
+                ],
+                [
+                    "93174283888687287//125000000000000000",
+                    "186348567777964519//250000000000000000"
+                ],
+                [
+                    "1208647588420778351//1000000000000000000",
+                    "1208647588424705433//1000000000000000000"
+                ]
+            ],
+            "6": [
+                [
+                    "508403390894940621//200000000000000000",
+                    "63550423863915817//25000000000000000"
+                ],
+                [
+                    "549822921841192191//500000000000000000",
+                    "1099645843721550609//1000000000000000000"
+                ],
+                [
+                    "351589773736470601//250000000000000000",
+                    "1406359094993999249//1000000000000000000"
+                ]
+            ],
+            "8": [
+                [
+                    "568647959182576379//250000000000000000",
+                    "454918367814338609//200000000000000000"
+                ],
+                [
+                    "346093666190837923//250000000000000000",
+                    "173046833287609253//125000000000000000"
+                ],
+                [
+                    "31882813054495589//20000000000000000",
+                    "1594140654449211159//1000000000000000000"
+                ]
+            ]
+        }
+    },
+    "lean": {
+        "status": "reduction proved in Lean; TraceTable3 and LevelCounts are hypotheses there",
+        "theorem": "Leaderboard.SpinOneShortTable.traceTable60_of_short",
+        "data_file": "code/leaderboard/Leaderboard/SpinOneShortTableData.lean",
+        "data_sha256": "c229ac9eb1df8d4c47977c9095acc893b7a5e227cd262cd29b3067c139e4b97a"
+    }
+}

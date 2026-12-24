@@ -218,6 +218,25 @@ theorem card_le_card_window {k : Type*} [Fintype k] (Z : Matrix n k 𝕜) {c ρ 
     exact hx0 (mulVec_zero _)
   exact (hZ y hy0).not_ge (le_nsq_residual_of_mem_eigSpan hA hfar hxE)
 
+/-- **Window count in another basis.** If `Vᴴ A V = B` with `V` unitary, a certificate for `B`
+(for instance integer vectors in a basis where `B` has integer entries) counts eigenvalues of
+`A`. -/
+theorem card_le_card_window_of_conj {V B : Matrix n n 𝕜} (hV : Vᴴ * V = 1)
+    (hB : Vᴴ * A * V = B) {k : Type*} [Fintype k] (Z : Matrix n k 𝕜) {c ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hZ : ∀ y : k → 𝕜, y ≠ 0 →
+      nsq (B *ᵥ (Z *ᵥ y) - (c : 𝕜) • (Z *ᵥ y)) < ρ ^ 2 * nsq (Z *ᵥ y)) :
+    Fintype.card k ≤ (window hA.eigenvalues c ρ).card := by
+  have hV' : V * Vᴴ = 1 := mul_eq_one_comm.1 hV
+  have hAV : A * V = V * B := by
+    rw [← hB, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hV', Matrix.one_mul]
+  refine card_le_card_window hA (V * Z) hρ fun y hy ↦ ?_
+  have e : A *ᵥ ((V * Z) *ᵥ y) - (c : 𝕜) • ((V * Z) *ᵥ y) =
+      V *ᵥ (B *ᵥ (Z *ᵥ y) - (c : 𝕜) • (Z *ᵥ y)) := by
+    rw [← mulVec_mulVec, mulVec_mulVec (Z *ᵥ y) A V, hAV, ← mulVec_mulVec, mulVec_sub,
+      mulVec_smul]
+  rw [e, ← mulVec_mulVec, nsq_mulVec_of_unitary hV, nsq_mulVec_of_unitary hV]
+  exact hZ y hy
+
 omit [DecidableEq n] in
 /-- The hypothesis of `card_le_card_window` from the Gram matrices of `Z` and of the residual
 `W = A Z - c Z`: it suffices that the `k × k` matrix `ρ² Zᴴ Z - Wᴴ W` is positive definite. -/

@@ -21,7 +21,9 @@ This file replaces that hypothesis by two smaller ones and no eigenvalue count b
 * `LevelCounts`: for each of the nine rings `n = 6, 8, 10`, `g = 1, P, C`, every window of
   `levelRows` contains at least its listed number of eigenvalues (`51` windows, `115`
   eigenvalues in total). A window count follows from Ritz vectors and a residual bound by
-  `TailEnclosure.card_le_card_window`.
+  `TailEnclosure.card_le_card_window`; for the twists `1` and `P` the vectors may be given in
+  the `S^z` basis, where the Hamiltonian has integer entries (`card_le_card_window_one`,
+  `card_le_card_window_p`).
 
 The proof (`traceTable60_of_short`):
 
@@ -39,7 +41,7 @@ open Finset Real Matrix
 
 namespace Leaderboard.SpinOneShortTable
 
-open CertifiedGaps CertifiedGaps.SpinOneHeisenberg TailEnclosure
+open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg TailEnclosure
 
 /-! ### The hypotheses -/
 
@@ -75,6 +77,28 @@ Hamiltonian. -/
 def LevelCounts : Prop :=
   ∀ n ∈ [6, 8, 10], ∀ g : Fin 3, ∀ l ∈ levels g n,
     l.m ≤ (window (ham_isHermitian g n).eigenvalues l.c l.ρ).card
+
+/-! ### Window counts from vectors in the `S^z` basis -/
+
+/-- A window count of the untwisted ring from vectors in the `S^z` basis, in which the
+Hamiltonian `hamiltonianZ n` has integer entries. -/
+theorem card_le_card_window_one {n : ℕ} (hn : n ≠ 1) {k : Type*} [Fintype k]
+    (Z : Matrix (Fin n → Fin 3) k ℂ) {c ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hZ : ∀ y : k → ℂ, y ≠ 0 →
+      nsq (hamiltonianZ n *ᵥ (Z *ᵥ y) - (c : ℂ) • (Z *ᵥ y)) < ρ ^ 2 * nsq (Z *ᵥ y)) :
+    Fintype.card k ≤ (window (ham_isHermitian 0 n).eigenvalues c ρ).card :=
+  card_le_card_window_of_conj (ham_isHermitian 0 n) (szFrame_conjTranspose_mul_self n)
+    (conj_hamiltonian hn) Z hρ hZ
+
+/-- A window count of the `P`-twisted ring from vectors in the `S^z` basis, in which the
+Hamiltonian `twistedHamiltonianZ n` has integer entries. -/
+theorem card_le_card_window_p {n : ℕ} (hn : n ≠ 1) {k : Type*} [Fintype k]
+    (Z : Matrix (Fin n → Fin 3) k ℂ) {c ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hZ : ∀ y : k → ℂ, y ≠ 0 →
+      nsq (twistedHamiltonianZ n *ᵥ (Z *ᵥ y) - (c : ℂ) • (Z *ᵥ y)) < ρ ^ 2 * nsq (Z *ᵥ y)) :
+    Fintype.card k ≤ (window (ham_isHermitian 1 n).eigenvalues c ρ).card :=
+  card_le_card_window_of_conj (ham_isHermitian 1 n) (szFrame_conjTranspose_mul_self n)
+    (conj_twistedHamiltonian hn) Z hρ hZ
 
 /-! ### The certificates -/
 
