@@ -6,6 +6,9 @@ Authors: CertifiedGaps contributors
 import Leaderboard.Record
 import Leaderboard.RPRing
 import Leaderboard.TwoSeeded
+import Leaderboard.LanePacked
+import Leaderboard.LanePackedRing
+import Leaderboard.LanePackedTotals
 import Leaderboard.OddSeed.Moment
 import Leaderboard.OddSeed.Criterion
 import Leaderboard.OddSeed.Dimerized
