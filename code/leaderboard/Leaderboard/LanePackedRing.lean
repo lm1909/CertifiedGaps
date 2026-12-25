@@ -15,7 +15,8 @@ import Leaderboard.LanePacked
 every term is well formed (`ringCfg_ok`), and the terms sum to the band (`ringCfg_sem_zero`,
 `ringCfg_sem_one`).
 
-`hornerTotal_eq_of_table` then gives the integer total `hornerTotal n g` of
+`specTotal_eq_of_table` (any coefficients below `2^57`) and its instance
+`hornerTotal_eq_of_table` then give the integer total `hornerTotal n g` of
 `Heisenberg/ThermalTable.lean` from a table of rows `(ρ, ν, v)`: `v` is the squared norm of
 column `ρ` returned by the packed recursion, and `ν` the number of words with the
 representative `ρ`. The representatives of all words are supplied in pieces (`RepsOk`) and
@@ -504,15 +505,19 @@ theorem hornerTotal_eq_sum_range {n : ℕ} (hn : 2 ≤ n) (g : Fin 2) :
     (wordNum (m + 2) (thermalRep x)) (thermalCoeffs.map (↑)) k ^ 2)]
   exact Finset.sum_congr rfl fun w _ ↦ by rw [thermalColumn_eq hD]
 
-/-- **The integer total from the columns of the representatives**: if every row `(ρ, ν, v)` of
-the table holds the squared norm `v` of column `ρ` computed by the packed recursion, and the
-table passes the test of the representatives, then `W_{n,g} = ∑ ν v`. -/
-theorem hornerTotal_eq_of_table {n : ℕ} (hn : 2 ≤ n) {g : Fin 2} {gb : Bool}
+/-- **The sum over all words of the squared column norms of their representatives**, for any
+list of coefficients `cs` below `2^57`: if every row `(ρ, ν, v)` of the table holds the squared
+norm `v` of column `ρ` computed by the packed recursion, and the table passes the test of the
+representatives, then the sum is `∑ ν v`. -/
+theorem specTotal_eq_of_table {n : ℕ} {g : Fin 2} {gb : Bool}
     (hsem : (ringCfg n gb).Sem (ringBand n g)) (hok : (ringCfg n gb).Ok) {t : ℕ}
-    (ht : 3 ^ n ≤ 2 ^ t) {pieces : List (ℕ × ℕ × List ℕ)} {table : List (ℕ × ℕ × ℕ)}
-    (hcols : ColsOk (ringCfg n gb) t (poissonCoeffs 98 280 192 55) table)
+    (ht : 3 ^ n ≤ 2 ^ t) {cs : List ℕ} (hcs : ∀ c ∈ cs, c < 2 ^ 57)
+    {pieces : List (ℕ × ℕ × List ℕ)} {table : List (ℕ × ℕ × ℕ)}
+    (hcols : ColsOk (ringCfg n gb) t cs table)
     (hreps : RepsOk n pieces) (hchk : repCheck n pieces table = true) :
-    hornerTotal n g = ((table.map fun e ↦ e.2.1 * e.2.2).sum : ℕ) := by
+    ∑ x ∈ range (3 ^ n), ∑ k ∈ range (3 ^ n),
+      specCol (ringBand n g) 32 (repNum n x) (cs.map (↑)) k ^ 2 =
+      ((table.map fun e ↦ e.2.1 * e.2.2).sum : ℕ) := by
   simp only [repCheck, Bool.and_eq_true, List.all_eq_true, beq_iff_eq, decide_eq_true_eq]
     at hchk
   obtain ⟨⟨⟨⟨htile, hd⟩, hν⟩, hkeys⟩, hpack⟩ := hchk
@@ -539,11 +544,10 @@ theorem hornerTotal_eq_of_table {n : ℕ} (hn : 2 ≤ n) {g : Fin 2} {gb : Bool}
       (fun i _ ↦ lt_of_le_of_lt List.count_le_length (hlen ▸ hd))
       (fun i _ ↦ lt_of_le_of_lt (tcount_le table i) hν) hpack hρ
   obtain ⟨F, hFdef⟩ : ∃ F : ℕ → ℤ, F = fun ρ ↦ ∑ k ∈ range (3 ^ n),
-      specCol (ringBand n g) 32 ρ (thermalCoeffs.map (↑)) k ^ 2 := ⟨_, rfl⟩
+      specCol (ringBand n g) 32 ρ (cs.map (↑)) k ^ 2 := ⟨_, rfl⟩
   have hF : ∀ e ∈ table, F e.1 = e.2.2 := fun e he ↦ by
-    have h1 := Cfg.colSq_spec hok hsem (ρ := e.1) (hkeys e he) ht poissonCoeffs_lt
+    have h1 := Cfg.colSq_spec hok hsem (ρ := e.1) (hkeys e he) ht hcs
       (colsOk_mem hcols e he)
-    rw [poissonCoeffs_eq] at h1
     rw [hFdef]
     exact h1.symm
   have h2 : ((List.range (3 ^ n)).map fun x ↦ F (repNum n x)) =
@@ -551,10 +555,10 @@ theorem hornerTotal_eq_of_table {n : ℕ} (hn : 2 ≤ n) {g : Fin 2} {gb : Bool}
     rw [← hL, List.map_map]
     rfl
   have h3 : ∑ x ∈ range (3 ^ n), ∑ k ∈ range (3 ^ n),
-      specCol (ringBand n g) 32 (repNum n x) (thermalCoeffs.map (↑)) k ^ 2 =
+      specCol (ringBand n g) 32 (repNum n x) (cs.map (↑)) k ^ 2 =
       ((List.range (3 ^ n)).map fun x ↦ F (repNum n x)).sum := by
     rw [list_sum_range, hFdef]
-  rw [hornerTotal_eq_sum_range hn g, h3, h2, sum_map_eq_sum_count F _ hLlt,
+  rw [h3, h2, sum_map_eq_sum_count F _ hLlt,
     Finset.sum_congr rfl fun ρ hρ ↦ by rw [hcount ρ (mem_range.1 hρ)],
     sum_tcount F table hkeys, Nat.cast_list_sum, List.map_map]
   congr 1
@@ -563,5 +567,16 @@ theorem hornerTotal_eq_of_table {n : ℕ} (hn : 2 ≤ n) {g : Fin 2} {gb : Bool}
   rw [hF e he]
   push_cast
   rfl
+
+/-- **The integer total from the columns of the representatives**: with the coefficients of
+`thermal72.tex`, `W_{n,g} = ∑ ν v`. -/
+theorem hornerTotal_eq_of_table {n : ℕ} (hn : 2 ≤ n) {g : Fin 2} {gb : Bool}
+    (hsem : (ringCfg n gb).Sem (ringBand n g)) (hok : (ringCfg n gb).Ok) {t : ℕ}
+    (ht : 3 ^ n ≤ 2 ^ t) {pieces : List (ℕ × ℕ × List ℕ)} {table : List (ℕ × ℕ × ℕ)}
+    (hcols : ColsOk (ringCfg n gb) t (poissonCoeffs 98 280 192 55) table)
+    (hreps : RepsOk n pieces) (hchk : repCheck n pieces table = true) :
+    hornerTotal n g = ((table.map fun e ↦ e.2.1 * e.2.2).sum : ℕ) := by
+  rw [hornerTotal_eq_sum_range hn g, ← poissonCoeffs_eq]
+  exact specTotal_eq_of_table hsem hok ht poissonCoeffs_lt hcols hreps hchk
 
 end Leaderboard.LanePacked
