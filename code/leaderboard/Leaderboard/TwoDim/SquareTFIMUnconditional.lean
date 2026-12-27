@@ -3,6 +3,7 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
+import Leaderboard.TwoDim.SquareTFIMBounds42
 import Leaderboard.TwoDim.SquareTFIMBounds44
 
 /-!
@@ -95,7 +96,7 @@ def RayParams.Ok (p : RayParams) : Bool :=
   decide (0 < h32) && decide (0 < h1) && decide (0 < h2o) &&
   decide (0 < h3) && decide (0 < h4) && decide (0 < h5) &&
   decide (0 < h6) && decide (0 < h7) &&
-  decide (0 ≤ dx) && decide (0 ≤ dt) &&
+  decide (0 ≤ dx) && decide (dx ≤ 1) && decide (0 ≤ dt) && decide (dt ≤ 1) &&
   decide (0 ≤ 1 - p.ex) && decide (0 ≤ 1 - p.et) &&
   decide ((1 - p.ex) * (1 + R42) ^ 2 ≤ 1 - dx + dx ^ 2 / 2 - dx ^ 3 / 6) &&
   decide ((1 - p.et) * (1 + R44) ^ 2 ≤ 1 - dt + dt ^ 2 / 2 - dt ^ 3 / 6)
@@ -190,11 +191,11 @@ theorem unconditional_ray (p : RayParams) (cert : CubeChainCertificate)
     GapGT (physicalSpectrum g L) (Real.log (cert.r : ℝ) / (p.α : ℝ) * g) := by
   simp only [RayParams.Ok, Bool.and_eq_true, decide_eq_true_eq] at hok
   rcases hok with
-    ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hg₀q, hαq⟩, hg42_2⟩, hg42_21⟩, hg42_4⟩, hg42_41⟩,
+    ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hg₀q, hαq⟩, hg42_2⟩, hg42_21⟩, hg42_4⟩, hg42_41⟩,
       he42⟩, he421⟩, hg44_2⟩, hg44_21⟩, hg44_4⟩, hg44_41⟩, he44⟩, he441⟩,
       hg12q⟩, hg1q⟩, hg2oq⟩, hg3q⟩, hg4q⟩, hg5q⟩,
       hh32q⟩, hh1q⟩, hh2oq⟩, hh3q⟩, hh4q⟩, hh5q⟩, hh6q⟩, hh7q⟩,
-      hdxq⟩, hdtq⟩, -⟩, -⟩, hpxq⟩, hptq⟩
+      hdxq⟩, hdx1q⟩, hdtq⟩, hdt1q⟩, -⟩, -⟩, hpxq⟩, hptq⟩
   have hg₀ : (0 : ℝ) < (p.g₀ : ℝ) := by exact_mod_cast hg₀q
   have hα : (0 : ℝ) < (p.α : ℝ) := by exact_mod_cast hαq
   have hg_pos : 0 < g := hg₀.trans_le hg
@@ -301,7 +302,8 @@ theorem unconditional_ray (p : RayParams) (cert : CubeChainCertificate)
     have hexp_lb : 1 - (dxq : ℝ) + (dxq : ℝ) ^ 2 / 2 - (dxq : ℝ) ^ 3 / 6 ≤
         Real.exp (-(2 * β * (2 * d42 - 8 * g / (g ^ 2 + 2)))) := by
       have hdx0 : (0 : ℝ) ≤ (dxq : ℝ) := by exact_mod_cast hdxq
-      exact (exp_neg_ge_cubic hdx0).trans (Real.exp_le_exp.2 (neg_le_neg hdx_le))
+      have hdx1 : (dxq : ℝ) ≤ 1 := by exact_mod_cast hdx1q
+      exact (exp_neg_ge_cubic hdx0 hdx1).trans (Real.exp_le_exp.2 (neg_le_neg hdx_le))
     have hpx_r : (1 - (p.ex : ℝ)) * (1 + (R42q : ℝ)) ^ 2 ≤
         1 - (dxq : ℝ) + (dxq : ℝ) ^ 2 / 2 - (dxq : ℝ) ^ 3 / 6 := by
       exact_mod_cast hpxq
@@ -424,7 +426,8 @@ theorem unconditional_ray (p : RayParams) (cert : CubeChainCertificate)
     have hexp_lb : 1 - (dtq : ℝ) + (dtq : ℝ) ^ 2 / 2 - (dtq : ℝ) ^ 3 / 6 ≤
         Real.exp (-(2 * β * (d44 - 8 * g / (g ^ 2 + 2)))) := by
       have hdt0 : (0 : ℝ) ≤ (dtq : ℝ) := by exact_mod_cast hdtq
-      exact (exp_neg_ge_cubic hdt0).trans (Real.exp_le_exp.2 (neg_le_neg hdt_le))
+      have hdt1 : (dtq : ℝ) ≤ 1 := by exact_mod_cast hdt1q
+      exact (exp_neg_ge_cubic hdt0 hdt1).trans (Real.exp_le_exp.2 (neg_le_neg hdt_le))
     have hpt_r : (1 - (p.et : ℝ)) * (1 + (R44q : ℝ)) ^ 2 ≤
         1 - (dtq : ℝ) + (dtq : ℝ) ^ 2 / 2 - (dtq : ℝ) ^ 3 / 6 := by
       exact_mod_cast hptq
