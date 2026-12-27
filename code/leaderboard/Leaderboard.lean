@@ -43,5 +43,7 @@ import Leaderboard.Records.DimerizedHeisenbergStaggered
 import Leaderboard.Records.FrustratedTwoLegIsing
 import Leaderboard.Records.FrustratedXXZLadder
 import Leaderboard.Records.XYZStaggeredField
+import Leaderboard.TwoDim.SquareTFIMSeeded
+import Leaderboard.TwoDim.SquareTFIMUnconditional
 
 /-! # The spectral-gap leaderboard: record statements and records (see `leaderboard/README.md`) -/

@@ -92,14 +92,17 @@ spin-1 dimerized Heisenberg and XXZ chains, where it is the weak pair.
 | Frustrated two-leg spin-½ XXZ ladder | 25 | $1.9839$, at $J_\times = 1, \Delta = 2, J_\perp = 5/2$ | even $L \ge 4$ rungs | [`code/models/frustrated_xxz_ladder`](code/models/frustrated_xxz_ladder/) |
 | Spin-½ XYZ chain in a staggered field | 12 | $1.7348$, at $J_x = 1, J_y = 1/2, J_z = 3, h = 1/2$ | even $L \ge 6$ | [`code/models/xyz_staggered_field`](code/models/xyz_staggered_field/) |
 
-The following genuinely two-dimensional result uses verified Julia seed arithmetic and the
-three-direction theorem in the [2+1 dimensional note](paper/thermal-mpo-gap-2plus1d.tex).
-Its spatial-transfer proof is supplied in the model's `METHOD.md`; it is not yet formalized
-in Lean and is not included in the Lean leaderboard.
+The following genuinely two-dimensional result uses the three-direction theorem in the
+[2+1 dimensional note](paper/thermal-mpo-gap-2plus1d.tex). Its spatial-transfer construction,
+Hadamard unitary equivalence, transpose symmetry, direct-temperature prefix, seeded bounds for
+$`g/J \in \{15, 16, 18, 20, 24\}`$, and unconditional high-field bounds for the entire infinite ray
+$g/J \ge 19$ are formalized in Lean 4 under
+[`code/leaderboard/Leaderboard/TwoDim/`](code/leaderboard/Leaderboard/TwoDim/) (outside the 1D
+`leaderboard_audit` table, which indexes one-dimensional `Record` rows).
 
 | Model | Points | Largest certified gap | Sizes | Directory |
 |---|---:|---|---|---|
-| Square-lattice transverse-field Ising | 5 ($g/J=15,16,18,20,24$) | $8.14192J$, at $g/J=24$ | every even square side $L\ge4$ | [`code/models/square_tfim`](code/models/square_tfim/) |
+| Square-lattice transverse-field Ising | 5 seeded ($g/J=15,16,18,20,24$) + unconditional ray $g/J \ge 19$ | $8.14192J$ at $g/J=24$ (seeded); $> 0.4635g$ for $g/J \ge 40$ (unconditional Lean 4) | every even square side $L\ge4$ | [`code/models/square_tfim`](code/models/square_tfim/) |
 
 The [spin-2 Heisenberg chain](code/models/spin2/#result) has a conditional Lean bound
 of $E_1(L)-E_0(L)>1/100$ for even $L\ge512$. The numerical and spectral hypotheses remain open.
