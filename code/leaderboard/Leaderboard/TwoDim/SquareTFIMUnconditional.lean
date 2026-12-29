@@ -126,12 +126,15 @@ private theorem diff_x_mono {g₀ g s : ℝ} (hg₀ : 0 < g₀) (hle : g₀ ≤ 
   have hrew : ∀ x : ℝ, 0 < x → 0 < 4 * x - s →
       (1 / x) * (2 * (24 / (4 * x - s)) - 8 * x / (x ^ 2 + 2)) =
         (16 + 8 * s / x + 96 / x ^ 2) / ((4 - s / x) * (x ^ 2 + 2)) := fun x hx hdx ↦ by
+    have hx' : x ≠ 0 := hx.ne'
+    have hdx' : 4 * x - s ≠ 0 := hdx.ne'
+    have h4x : x * 4 - s ≠ 0 := by linarith
     have h4 : 4 - s / x ≠ 0 := by
       have : 0 < 4 - s / x := by
         rw [sub_pos, div_lt_iff₀ hx]; linarith
       exact this.ne'
     have hx2 : x ^ 2 + 2 ≠ 0 := by positivity
-    field_simp [hx.ne', hdx.ne', h4, hx2]
+    field_simp
     ring
   rw [hrew g hg hden, hrew g₀ hg₀ hden0]
   have hnum : 16 + 8 * s / g + 96 / g ^ 2 ≤ 16 + 8 * s / g₀ + 96 / g₀ ^ 2 := by
@@ -143,7 +146,7 @@ private theorem diff_x_mono {g₀ g s : ℝ} (hg₀ : 0 < g₀) (hle : g₀ ≤ 
   have hden2 : 4 - s / g₀ ≤ 4 - s / g := by
     have : s / g ≤ s / g₀ := div_le_div_of_nonneg_left hs hg₀ hle
     linarith
-  have hden3 : g₀ ^ 2 + 2 ≤ g ^ 2 + 2 := by nlinarith only [hg₀, hg]
+  have hden3 : g₀ ^ 2 + 2 ≤ g ^ 2 + 2 := by nlinarith only [hg₀, hle]
   have hden_le : (4 - s / g₀) * (g₀ ^ 2 + 2) ≤ (4 - s / g) * (g ^ 2 + 2) :=
     mul_le_mul hden2 hden3 (by positivity) (by linarith)
   exact div_le_div₀ (by positivity) hnum (by positivity) hden_le
@@ -157,12 +160,15 @@ private theorem diff_t_mono {g₀ g s : ℝ} (hg₀ : 0 < g₀) (hle : g₀ ≤ 
   have hrew : ∀ x : ℝ, 0 < x → 0 < 4 * x - s →
       (1 / x) * (32 / (4 * x - s) - 8 * x / (x ^ 2 + 2)) =
         (8 * s / x + 64 / x ^ 2) / ((4 - s / x) * (x ^ 2 + 2)) := fun x hx hdx ↦ by
+    have hx' : x ≠ 0 := hx.ne'
+    have hdx' : 4 * x - s ≠ 0 := hdx.ne'
+    have h4x : x * 4 - s ≠ 0 := by linarith
     have h4 : 4 - s / x ≠ 0 := by
       have : 0 < 4 - s / x := by
         rw [sub_pos, div_lt_iff₀ hx]; linarith
       exact this.ne'
     have hx2 : x ^ 2 + 2 ≠ 0 := by positivity
-    field_simp [hx.ne', hdx.ne', h4, hx2]
+    field_simp
     ring
   rw [hrew g hg hden, hrew g₀ hg₀ hden0]
   have hnum : 8 * s / g + 64 / g ^ 2 ≤ 8 * s / g₀ + 64 / g₀ ^ 2 := by
@@ -174,7 +180,7 @@ private theorem diff_t_mono {g₀ g s : ℝ} (hg₀ : 0 < g₀) (hle : g₀ ≤ 
   have hden2 : 4 - s / g₀ ≤ 4 - s / g := by
     have : s / g ≤ s / g₀ := div_le_div_of_nonneg_left hs hg₀ hle
     linarith
-  have hden3 : g₀ ^ 2 + 2 ≤ g ^ 2 + 2 := by nlinarith only [hg₀, hg]
+  have hden3 : g₀ ^ 2 + 2 ≤ g ^ 2 + 2 := by nlinarith only [hg₀, hle]
   have hden_le : (4 - s / g₀) * (g₀ ^ 2 + 2) ≤ (4 - s / g) * (g ^ 2 + 2) :=
     mul_le_mul hden2 hden3 (by positivity) (by linarith)
   exact div_le_div₀ (by positivity) hnum (by positivity) hden_le
@@ -218,7 +224,7 @@ theorem unconditional_ray (p : RayParams) (cert : CubeChainCertificate)
   -- Upper bound on Z(4, 2, 2β)
   set s42 : ℝ := 6 * (p.γ₄₂_₂ : ℝ) + 10 * (p.γ₄₂_₄ : ℝ)
   set d42 : ℝ := 24 / (4 * g - s42)
-  have hg12_0 : 0 < 4 * (p.g₀ : ℝ) - s42 := by exact_mod_cast hg12q
+  have hg12_0 : 0 < 4 * (p.g₀ : ℝ) - s42 := by simp only [s42]; exact_mod_cast hg12q
   have hg1_0 : 0 < 2 * (p.g₀ : ℝ) - 4 - 12 * (p.η₄₂ : ℝ) := by exact_mod_cast hg1q
   have hg2o_0 : 0 < 4 * (p.g₀ : ℝ) - 6 / (p.γ₄₂_₂ : ℝ) - 10 := by exact_mod_cast hg2oq
   have hg3_0 : 0 < 6 * (p.g₀ : ℝ) - 3 / (p.η₄₂ : ℝ) - 13 := by exact_mod_cast hg3q
@@ -323,7 +329,8 @@ theorem unconditional_ray (p : RayParams) (cert : CubeChainCertificate)
         rw [div_mul_eq_div_div, ← Real.exp_sub]
         congr 2; ring
       rw [← hnum_eq]
-      exact div_le_div₀ (Real.exp_pos _).le hZ44_lb (sq_pos_of_pos (Z_pos g 4 2 (2 * β))) hsq_ub
+      exact div_le_div₀ (Z_pos g 4 4 (2 * β)).le hZ44_lb
+        (sq_pos_of_pos (Z_pos g 4 2 (2 * β))) hsq_ub
     have hstep1 : 1 - (p.ex : ℝ) ≤
         Real.exp (-(2 * β * (2 * d42 - 8 * g / (g ^ 2 + 2)))) / (1 + (R42q : ℝ)) ^ 2 := by
       rw [le_div_iff₀ (sq_pos_of_pos hR42_pos)]
@@ -332,7 +339,7 @@ theorem unconditional_ray (p : RayParams) (cert : CubeChainCertificate)
   -- Upper bound on Z(4, 4, β)
   set s44 : ℝ := 6 * (p.γ₄₄_₂ : ℝ) + 25 * (p.γ₄₄_₄ : ℝ)
   set d44 : ℝ := 32 / (4 * g - s44)
-  have hh32_0 : 0 < 4 * (p.g₀ : ℝ) - s44 := by exact_mod_cast hh32q
+  have hh32_0 : 0 < 4 * (p.g₀ : ℝ) - s44 := by simp only [s44]; exact_mod_cast hh32q
   have hh1_0 : 0 < 2 * (p.g₀ : ℝ) - 4 - 28 * (p.η₄₄ : ℝ) := by exact_mod_cast hh1q
   have hh2o_0 : 0 < 4 * (p.g₀ : ℝ) - 8 / (p.γ₄₄_₂ : ℝ) - 24 := by exact_mod_cast hh2oq
   have hh3_0 : 0 < 6 * (p.g₀ : ℝ) - 3 / (p.η₄₄ : ℝ) - 29 := by exact_mod_cast hh3q
@@ -447,7 +454,7 @@ theorem unconditional_ray (p : RayParams) (cert : CubeChainCertificate)
         rw [div_mul_eq_div_div, ← Real.exp_sub]
         congr 2; ring
       rw [← hnum_eq]
-      exact div_le_div₀ (Real.exp_pos _).le hZ44_lb (sq_pos_of_pos (Z_pos g 4 4 β)) hsq_ub
+      exact div_le_div₀ (Z_pos g 4 4 (2 * β)).le hZ44_lb (sq_pos_of_pos (Z_pos g 4 4 β)) hsq_ub
     have hstep1 : 1 - (p.et : ℝ) ≤
         Real.exp (-(2 * β * (d44 - 8 * g / (g ^ 2 + 2)))) / (1 + (R44q : ℝ)) ^ 2 := by
       rw [le_div_iff₀ (sq_pos_of_pos hR44_pos)]
@@ -495,8 +502,8 @@ private theorem valid_ge_19 : chain_ge_19.Valid = true := by decide +kernel
 
 /-- **Unconditional 2+1D spectral gap on the infinite ray `g ≥ 19`.**
 For every `g ≥ 19` and every even `L × L` square torus (`L ≥ 4`),
-`Δ_{L,L}(g) > (log(10459 / 10000) / 10) * g ≈ 0.004488 * g`
-(at `g = 19`: `> 0.0853`). -/
+`Δ_{L,L}(g) > (log(10459 / 10000) / 10) * g ≈ 0.004487 * g`
+(at `g = 19`: `> 0.0852`). -/
 theorem unconditional_ge_19 {g : ℝ} (hg : (19 : ℝ) ≤ g)
     {L : ℕ} (hL : 4 ≤ L) (hLe : Even L) :
     GapGT (physicalSpectrum g L) (Real.log (10459 / 10000 : ℝ) / 10 * g) := by
@@ -508,7 +515,7 @@ theorem unconditional_ge_19 {g : ℝ} (hg : (19 : ℝ) ≤ g)
     simp only [chain_ge_19, ray_ge_19]; norm_num
   rwa [heq] at h
 
-/-- Concrete specialization at `g = 19`: `Δ_{L,L}(19) > 0.0853` for even `L ≥ 4`. -/
+/-- Concrete specialization at `g = 19`: `Δ_{L,L}(19) > 0.0852` for even `L ≥ 4`. -/
 theorem unconditional_g19 {L : ℕ} (hL : 4 ≤ L) (hLe : Even L) :
     GapGT (physicalSpectrum 19 L)
       (Real.log (10459 / 10000 : ℝ) / 10 * 19) :=
@@ -548,8 +555,8 @@ private theorem valid_ge_20 : chain_ge_20.Valid = true := by decide +kernel
 
 /-- **Unconditional 2+1D spectral gap on the infinite ray `g ≥ 20`.**
 For every `g ≥ 20` and every even `L × L` square torus (`L ≥ 4`),
-`Δ_{L,L}(g) > (log(12847 / 6250) / 10) * g ≈ 0.072053 * g`
-(at `g = 20`: `> 1.4411`). -/
+`Δ_{L,L}(g) > (log(12847 / 6250) / 10) * g ≈ 0.072052 * g`
+(at `g = 20`: `> 1.4410`). -/
 theorem unconditional_ge_20 {g : ℝ} (hg : (20 : ℝ) ≤ g)
     {L : ℕ} (hL : 4 ≤ L) (hLe : Even L) :
     GapGT (physicalSpectrum g L) (Real.log (12847 / 6250 : ℝ) / 10 * g) := by
@@ -561,7 +568,7 @@ theorem unconditional_ge_20 {g : ℝ} (hg : (20 : ℝ) ≤ g)
     simp only [chain_ge_20, ray_ge_20]; norm_num
   rwa [heq] at h
 
-/-- Concrete specialization at `g = 20`: `Δ_{L,L}(20) > 1.4411` for even `L ≥ 4`. -/
+/-- Concrete specialization at `g = 20`: `Δ_{L,L}(20) > 1.4410` for even `L ≥ 4`. -/
 theorem unconditional_g20 {L : ℕ} (hL : 4 ≤ L) (hLe : Even L) :
     GapGT (physicalSpectrum 20 L)
       (Real.log (12847 / 6250 : ℝ) / 10 * 20) :=
@@ -602,7 +609,7 @@ private theorem valid_ge_24 : chain_ge_24.Valid = true := by decide +kernel
 /-- **Unconditional 2+1D spectral gap on the infinite ray `g ≥ 24`.**
 For every `g ≥ 24` and every even `L × L` square torus (`L ≥ 4`),
 `Δ_{L,L}(g) > (log(157893 / 25000) / 9) * g ≈ 0.204782 * g`
-(at `g = 24`: `> 4.9148`). -/
+(at `g = 24`: `> 4.9147`). -/
 theorem unconditional_ge_24 {g : ℝ} (hg : (24 : ℝ) ≤ g)
     {L : ℕ} (hL : 4 ≤ L) (hLe : Even L) :
     GapGT (physicalSpectrum g L) (Real.log (157893 / 25000 : ℝ) / 9 * g) := by
@@ -614,7 +621,7 @@ theorem unconditional_ge_24 {g : ℝ} (hg : (24 : ℝ) ≤ g)
     simp only [chain_ge_24, ray_ge_24]; norm_num
   rwa [heq] at h
 
-/-- Concrete specialization at `g = 24`: `Δ_{L,L}(24) > 4.9148` for even `L ≥ 4`. -/
+/-- Concrete specialization at `g = 24`: `Δ_{L,L}(24) > 4.9147` for even `L ≥ 4`. -/
 theorem unconditional_g24 {L : ℕ} (hL : 4 ≤ L) (hLe : Even L) :
     GapGT (physicalSpectrum 24 L)
       (Real.log (157893 / 25000 : ℝ) / 9 * 24) :=
@@ -654,8 +661,8 @@ private theorem valid_ge_30 : chain_ge_30.Valid = true := by decide +kernel
 
 /-- **Unconditional 2+1D spectral gap on the infinite ray `g ≥ 30`.**
 For every `g ≥ 30` and every even `L × L` square torus (`L ≥ 4`),
-`Δ_{L,L}(g) > (log(1000213 / 50000) / 9) * g ≈ 0.332883 * g`
-(at `g = 30`: `> 9.9865`). -/
+`Δ_{L,L}(g) > (log(1000213 / 50000) / 9) * g ≈ 0.332882 * g`
+(at `g = 30`: `> 9.9864`). -/
 theorem unconditional_ge_30 {g : ℝ} (hg : (30 : ℝ) ≤ g)
     {L : ℕ} (hL : 4 ≤ L) (hLe : Even L) :
     GapGT (physicalSpectrum g L) (Real.log (1000213 / 50000 : ℝ) / 9 * g) := by
@@ -667,7 +674,7 @@ theorem unconditional_ge_30 {g : ℝ} (hg : (30 : ℝ) ≤ g)
     simp only [chain_ge_30, ray_ge_30]; norm_num
   rwa [heq] at h
 
-/-- Concrete specialization at `g = 30`: `Δ_{L,L}(30) > 9.9865` for even `L ≥ 4`. -/
+/-- Concrete specialization at `g = 30`: `Δ_{L,L}(30) > 9.9864` for even `L ≥ 4`. -/
 theorem unconditional_g30 {L : ℕ} (hL : 4 ≤ L) (hLe : Even L) :
     GapGT (physicalSpectrum 30 L)
       (Real.log (1000213 / 50000 : ℝ) / 9 * 30) :=
