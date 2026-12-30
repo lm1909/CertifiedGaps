@@ -60,6 +60,10 @@ julia --project=code/julia code/models/spin1_pressure/check.jl --full
 julia --project=code/julia code/models/spin1_pressure/test/runtests.jl
 ```
 
+Measured wall times on a shared aarch64 machine with Julia 1.12.7 and correctly
+rounded interval functions, including queue time, were 71 s for generation,
+104 s for checking, 371 s for full replay and 33 s for the tests.
+
 ## What is rigorous
 
 - The source certificate verifies the reflection-positive identity and sector
