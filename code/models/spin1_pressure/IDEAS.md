@@ -33,4 +33,12 @@ large part of the predicted gap without computing any new eigenvectors.
 
 ## Outcome
 
-The initial floating-point test supports this route. Certification is pending.
+The finite comparison works. The trial-energy calculation that divides two traces
+lost too much precision at long lengths. At 4096 sites its upper bound per site
+was about $-1.401465$, insufficient even for a shift of $1.401483$. Centering the
+energy insertion and contracting eight sites on each side before the long power
+certifies a shift of $1.4014839$ on 8210 sites.
+
+The resulting seed $(4104,960)$ and the short-ring bounds give a computer-certified
+gap of at least $0.256$ for every even $L\ge2$. The longest ring on which eigenvalues
+are needed still has 14 sites. See [METHOD.md](METHOD.md) for the comparison proof.

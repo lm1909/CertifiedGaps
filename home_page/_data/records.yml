@@ -500,24 +500,28 @@ records:
     family: spin1-heisenberg
     parameter: 'periodic ring'
     lengths: {L0: 2}
-    bound: {value: "150148//1000000", decimal: "0.150148"}
-    seed: {n0: 56, beta0: "667/32", text: 'Seed $(56, 667/32)$ of blbq_lifted_seed, bridged to $L_0 = 2$ by verified spectra ($L = 2..8$) and direct trace-and-trial bounds ($L = 10..54$)'}
+    bound: {value: "32/125", decimal: "0.256"}
+    seed:
+      n0: 4104
+      beta0: "960"
+      text: 'Finite pressure comparison from twisted traces at $29/2$ and an 8210-site trial'
     numerical_gap: "0.41048"
     tier: certified
-    method: 'temperature lifting + direct trace-and-trial finite-length bridge'
-    certificate: data/models/blbq_all_even/certificate_theta_0.json
-    check: code/models/blbq_all_even/check.jl
-    date: "2026-12-20"
+    method: 'finite pressure comparison with triplet counting'
+    certificate: data/models/spin1_pressure/certificate.json
+    check: code/models/spin1_pressure/check.jl
+    date: "2026-12-31"
     pr: null
     contributors: ['lm1909']
     notes: >-
-      Extends the `spin1-partial-spectra` bound $\Delta_L \ge 0.150148$ from even $L \ge 56$ to
-      every even ring length $L \ge 2$, covering the previously uncertified short rings
-      $L = 2, 4, \dots, 34$ and raising $L = 36, \dots, 54$ from $0.0729$ to $0.150148$. Rings
-      $L = 2..8$ use complete verified spectra ($\Delta_L \ge 0.5935$); rings $L = 10..54$ combine
-      exact rational capped-mass trace bounds from the $q = 14$ sector table with verified
-      $\chi = 40$ MPS trial energies ($\min_{10 \le L \le 54} \Delta_L \ge 0.1841$ at $L = 20$).
-      The bridge inequality is formalized in `Leaderboard.FiniteBridge`.
+      The same partial spectra through 14 sites and bond-dimension-40 trial tensor as
+      spin1-partial-spectra yield a seed at $L=4104$ by comparing ordinary traces at
+      multiple lengths and temperatures. Triplet counting uses Theorem 1 of the general-spin
+      note. Interpolation covers even $30\le L<4104$, with direct trial bounds and verified
+      spectra below 30. The pressure comparison is computer-certified.
+    history:
+      - {date: "2026-12-20", decimal: "0.150148", lengths: 'even L ≥ 2', tier: certified,
+         pr: 194, method: 'temperature lifting and a finite-length bridge'}
   - id: spin1-source1
     family: spin1-heisenberg
     parameter: 'periodic ring'

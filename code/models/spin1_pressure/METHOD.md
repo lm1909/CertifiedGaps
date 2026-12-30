@@ -1,0 +1,276 @@
+# Comparing ordinary traces on a finite rectangle
+
+The problem with lifting a trace at a single length is that its excited weight at
+moderate inverse temperature grows with length. Conversely, a small ring has a
+ground energy per site that differs appreciably from the bulk value. We use a finite
+list of upper bounds on these two effects. A maximum argument checks both lists
+simultaneously. It needs one variational energy on the longest ring, and no estimate
+of the energy density in the thermodynamic limit.
+
+## 1. Two directions
+
+Write $`Z_n(t)=\mathrm{Tr}\,e^{-tH_n}`$ and $E_n=\min\mathrm{spec}(H_n)$ for the
+periodic spin-1 Heisenberg ring. Use only even lengths. We need two facts.
+
+1. For fixed $t>0$, $Z_n(t)$ is a power sum in $n$ of nonnegative weights. It also
+   suffices that these traces are limits of such sums on every finite list of lengths.
+   This follows from the reflection-positive transfer construction in
+   [the paper](../../../paper/sections/main.tex), `eq:core-gram`. Take square roots
+   of the eigenvalues of the two-site transfer matrix. In particular
+   $\log Z_n(t)/n$ is nonincreasing in $n$ by power-sum monotonicity.
+2. For fixed $n$, $Z_n(t)$ is a power sum in $t$. The largest weight is simple and
+   the next largest has multiplicity at least three. This uses
+   [Theorem 1, Triplet first](../../../supplementary/general-spin/general-spin-gap.tex),
+   which credits the argument of Yuan, Li, Jiang and Qi. The even ring is connected
+   and bipartite, has positive exchange, and has equal total spin on its sublattices.
+   The theorem gives a unique singlet ground state and a triplet at the first excited
+   energy. Other states at that same energy would also be allowed.
+
+Both facts persist under any shift by a constant per site. The limit as $t$ tends to
+infinity in the spatial monotonicity inequality, after division by $t$, gives
+$E_n/n\le E_N/N$ for $n\le N$. Fix $N=8210$, set $a=-E_N/N$, and write
+
+```math
+F(n,t)=e^{-ant} Z_n(t),\qquad
+D(n)=-E_n/n-a,\qquad P(t)=\frac{\log F(N,t)}{Nt}.
+```
+
+Thus $D(n)\ge0$, $D(N)=0$ and $F(n,t)\ge1$ throughout the rectangle.
+The largest thermal summand of $F(n,t)$ is $e^{ntD(n)}$. Each spatial summand
+is at most $F(N,t)^{n/N}=e^{ntP(t)}$. Also, for every $n\le N$,
+
+```math
+\max(D(n),P(t))\le\frac{\log F(n,t)}{nt}.
+```
+
+## 2. Initial upper bounds and the long trial
+
+We use the $t_0=29/2$ table at $\theta=0$ from
+[the partial-spectrum certificate](../blbq_lifted_seed/METHOD.md).
+Its shift is $\kappa=1.401483$. In each of the three spatial sectors let $M$
+be the certified mass at $q=14$ and $v$ the bound on absolute eigenvalues.
+At any even $n\ge q$, the sector contributes at most
+
+```math
+\min(M,v^q)^{n/q} + (M-v^q)_+^{n/q}.
+```
+
+Indeed $M\le2v^q$ and the most concentrated allowed list has these two masses
+at length $q$, before raising to $n/q$. Sum with multiplicities $1,2,3$ to obtain
+$U_n\ge e^{-\kappa nt_0}Z_n(t_0)$. For $n=10,12,14$ use the untwisted table
+entry directly. The imported checker verifies the exact reflection-positivity
+identity, the underlying traces, and the polynomial sector filters.
+
+We show $a\ge s=1.4014839$ using the same bond-dimension-40 trial tensor. Therefore
+$F(n,t_0)\le U_n e^{-(s-\kappa)nt_0}$. For the trial norm transfer matrix $E$
+and bond insertion $E_h$ of Section 4 in the linked method, the expectation of
+$H_N+sN$ in the unnormalized trial state divided by $N$ is
+
+```math
+\mathrm{Tr}\left(E^8(E_h+sE^2)E^8 E^{8192}\right).
+```
+
+A strictly negative upper bound proves the state is nonzero and the energy test
+holds. Centering the insertion before contracting the long power matters. In a
+Frobenius ball product, the error of the long power is then multiplied by the
+small norm of the centered, padded insertion.
+
+`prepare_trial` supplies balls for $E_h$ and the binary powers of $E$. The bond
+matrix is exact here. For centers $H,B$ of $E_h,E^2$ with radii $r_H,r_B$,
+`centered_trace` encloses the centered insertion with radius
+
+```math
+r_H+s r_B+\gamma_4(\|H\|_F+s\|B\|_F)+10d^2\,\mathrm{TINY},
+\qquad d=40^2.
+```
+
+The shift conversion is checked within $\gamma_1s$. Combining it with a rounded
+product and addition costs at most $\gamma_4$ componentwise on the absolute
+inputs. The last term covers underflow in the $d^2$ entries. The remaining matrix
+products and final trace use the existing `TrialEnergy` ball operations.
+
+## 3. Capped power sums
+
+Let $w_i\ge0$ have sum at most $S$, largest entry $g\le C$, and each remaining
+entry at most $g$. If the next entry occurs at least $m$ times, or if $m=1$,
+then for $r\ge1$,
+
+```math
+\sum_i w_i^r \le C^r+m^{1-r}(S-C)_+^r.
+```
+
+For $C\ge S$ this follows by bounding the sum by $S^r$. Otherwise the remaining
+entries are at most $(S-g)/m$, so the sum is at most
+$f(g)=g^r+m^{1-r}(S-g)^r$. This function increases on $[S/(m+1),S]$.
+If $g<S/(m+1)$, use $\sum_i w_i^r\le S g^{r-1}\le f(S/(m+1))$, the minimum of
+$f$. This last case is important when an upper bound on the mass is loose.
+
+Apply the inequality with $m=3$ in time and $m=1$ in space. For the limiting
+transfer construction, use the actual mass and the cap given by the $N$-site
+moment of the approximant, then pass to the limit by continuity. The right side
+is nondecreasing in $S$. Any larger cap also works by applying the same argument
+with that cap (or its maximum with the approximating cap before taking limits).
+
+## 4. Checking the finite comparison
+
+The certificate proposes nonnegative rates $x_n,y_t$ on the two grids with $x_N=0$.
+We must prove $D(n)\le x_n$ and $P(t)\le y_t$. To avoid assuming the conclusion,
+put
+
+```math
+\mu=\max\left(0,\max_n(D(n)-x_n),\max_t(P(t)-y_t)\right),\qquad
+G(n,t)=e^{-\mu nt}F(n,t).
+```
+
+For $G$, the proposed caps hold by definition. Its base values are at most the
+initial upper bounds of Section 2. Build upper bounds $1+A(n,t)$ on $G(n,t)$ in
+increasing time, then increasing length. Each step uses one earlier entry.
+
+| Move | Earlier entry | Exponent $r$ | Cap $C$ there | $m$ |
+|---|---|---|---|---|
+| Time | $(n,u)$ with $u<t$ | $t/u$ | $e^{nu x_n}$ | 3 |
+| Space | $(l,t)$ with $l<n$ | $n/l$ | $e^{lt y_t}$ | 1 |
+
+If the earlier excess bound is $A'$, Section 3 permits
+$A(n,t)=C^r-1+m^{1-r}(A'-(C-1))_+^r$, rounded up. This remains valid even when
+$G$ is below one. `expm1` evaluates the small differences from one. The binary64
+search only selects an earlier entry. Every accepted move is recomputed in
+interval arithmetic, using a lower bound for $C-1$ in the subtraction.
+
+For each $n<N$ the checker requires a $t$ with $1+A(n,t)<e^{nt x_n}$.
+For every $t$ it requires an $n$ with $1+A(n,t)<e^{nt y_t}$.
+If $\mu>0$, one of the finite maxima defining it is attained away from $D(N)$.
+Section 1 then gives $\log G(n,t)/(nt)\ge x_n$ along that entire length row,
+or $\log G(n,t)/(nt)\ge y_t$ along that entire temperature column.
+Either case contradicts its strict comparison. Hence $\mu=0$ and every computed
+bound applies to $F$ itself. No convergence assumption on the search is needed.
+
+This argument uses the maximum comparison idea of the
+[spin-2 projected criterion](../../../blueprint/src/chapter/projected.tex).
+The finite end ring and the two independent lists of rates let us use ordinary
+traces and arbitrary earlier entries, without a projected spectrum or an
+infinite sequence of estimates.
+
+## 5. From the rectangle to all even lengths
+
+At $n_0=4104$, $\beta_0=960$, the numerators of both purities in the shifted
+normalization are at least one, since $2n_0\le N$. Thus the spatial and thermal
+defects are bounded by $2A(n_0,\beta_0)$ and $2A(2n_0,\beta_0)$ respectively,
+using $1-(1+z)^{-2}\le2z$ for $z\ge0$. The ordinary two-purity doubling criterion
+then covers every even $L\ge n_0$.
+
+For adjacent grid lengths $l,h$ up to $n_0$ and even $l\le L\le h$,
+
+```math
+1+3e^{-t\Delta_L}\le F(L,t)\le (1+A(l,t))^{h/l}.
+```
+
+The left side counts the ground state and triplet, the right uses power-sum
+monotonicity. For each pair the checker finds a grid time making the right side
+strictly less than $1+3e^{-0.256t}$. This covers $30\le L\le4104$.
+For even $10\le L\le28$ it instead checks
+
+```math
+1+3e^{-t_0\Delta_L}
+\le e^{t_0 E_L} Z_L(t_0)
+\le e^{t_0(E_{\rm trial}(L)+\kappa L)} U_L
+<1+3e^{-0.256t_0}
+```
+
+using the [short-ring trial contractions](../blbq_all_even/README.md).
+Complete verified spectra handle $L=2,4,6,8$, including both bonds at $L=2$.
+
+## 6. Why the first excited weight occurs at least three times
+
+Here is the part of the triplet argument needed for the certificate, specialized
+to this ring. It follows the strand approach of
+[Yuan, Li, Jiang and Qi][spin-two]
+and Theorem 1 of the general-spin note. We give the details because using a
+numerically observed degeneracy in Section 3 would leave the bound unproved.
+
+**Heat kernel.** Embed each spin 1 as the symmetric pair of two spin-$1/2$
+strands. The spin operator is the sum of those on the pair, so an exchange bond
+becomes the sum of four strand exchanges. Conjugate by the sign $(-1)^k$ where
+$k$ counts the up strands on one sublattice. This preserves the symmetric pairs.
+Let $W$ be the isometric embedding in the occupation basis (one up spin embeds
+as the normalized symmetric sum) and $H'$ the signed spin-1 operator. On strand
+subsets the real symmetric matrix $D_r=W e^{-rH'}W^T$ is the signed full strand
+heat operator times the product of the pair symmetrizers. Indeed the full sum
+of exchanges commutes with each within-site swap.
+
+For a matrix $K$ on strand subsets use the polynomial
+$`\sum_{A,B}K(A,B)x^A u^{B^c}`$, where a subset exponent denotes the product of
+its variables. Call it stable if it never vanishes with all variables in the
+open upper half-plane. The identity on one strand has polynomial $x+u$.
+For a pair, the signed exchange heat gate at time $t$ and the symmetrizer have
+polynomials, up to positive factors,
+
+```math
+(x+u)(y+v)+c(x+y)(u+v),\qquad
+xy+uv+(x+y)(u+v)/2,\qquad c=(e^t-1)/2.
+```
+
+The first follows from the strand singlet projector, whose signed vector is
+proportional to $|10\rangle+|01\rangle$. Both real quadratics are nonpositive
+on the hyperplane $x+y+u+v=0$. For the second, use $4xy\le(x+y)^2$ and
+$4uv\le(u+v)^2$. Hence each has at most one positive direction. A zero at
+$a+ib$ with $b>0$ would give two orthogonal positive directions for the form,
+since $Q(a)=Q(b)>0$ and its mixed term vanishes. This proves stability.
+
+Composition preserves it. Multiply the two polynomials and identify each
+intermediate input variable of the first factor with the corresponding output
+variable of the second. Extract degree one in each identified variable. The
+complement in the definition makes this exactly matrix multiplication.
+Identification preserves stability. Differentiation and specialization to a real
+number preserve stability up to the zero polynomial by Gauss-Lucas and Hurwitz
+(the degree in one variable cannot drop at interior values of the others, since
+its leading coefficient is a limit obtained along the positive imaginary axis).
+These operations implement the extraction. The product formula for exponentials
+and Hurwitz now give a stable polynomial for the nonzero $D_r$.
+
+**Neighboring subsets.** Write $`A=I\cup\{i\}`$, $`A'=I\cup\{j\}`$ for two distinct
+half-filled subsets differing by one exchange and $B=A\cup A'$. Put
+$d_J=D_r(J,J)$ and $b=D_r(A,A')$. Extract the coefficient with exactly $x^I$
+and $u^{B^c}$ outside the two free strands. The remaining stable quadratic is
+
+```math
+d_B xy + d_I uv + d_A xv + d_{A'} yu + b(xu+yv).
+```
+
+Fix $y,u>0$. Stability in $x,v$ implies
+$`(d_B y+b u)(b y+d_I u)\ge d_A d_{A'} y u`$ by solving for $v$ and requiring
+its imaginary part to be nonpositive when $x$ is in the upper half-plane.
+All diagonals are positive because $W^T$ maps each basis vector to a nonzero
+multiple of an occupation vector. Take $y=\sqrt{d_I}$ and $u=\sqrt{d_B}$.
+Then $`\sqrt{d_A d_{A'}}\le b+\sqrt{d_Bd_I}`$. Together with positivity of the
+matrix and its entries this gives
+
+```math
+0\le d_A d_{A'}-b^2\le2\sqrt{d_Bd_I d_A d_{A'}}.
+```
+
+**Energies.** Denote the sector minima by $\epsilon_m$ in total magnetization
+$m$, and the second energy in sector zero by $\epsilon_{0,2}$. The signed
+Hamiltonian has nonpositive off-diagonals and a connected hopping graph within
+each sector. Indeed adjacent strand transpositions on a connected graph generate
+all permutations, and projecting their action to site occupations gives the
+allowed hops. Perron-Frobenius gives a simple strictly positive sector ground
+vector. In sector zero it overlaps a product of nearest-neighbor spin-1 singlets
+whose coefficients after the sign change are nonnegative up to a global sign.
+Thus the physical sector ground vector is a singlet by spin symmetry. Every
+multiplet contains a zero-magnetization state, so this ground state is unique.
+
+Embed orthonormal first and second sector-zero vectors by $W$. Their ratios
+cannot be constant along every edge of the connected graph of half-filled
+subsets related by one exchange. Hence some fixed $A,A'$ have a nonzero
+two-by-two minor of those vectors. By Cauchy-Binet the determinant on the left
+above is at least that minor squared times
+$e^{-r(\epsilon_0+\epsilon_{0,2})}$. Each diagonal on the right is bounded by
+$e^{-r\epsilon_m}$ in its own sector, by the spectral theorem. Taking logarithms,
+dividing by $r$ and passing to infinity gives
+$`\epsilon_{0,2}\ge(\epsilon_{-1}+\epsilon_1)/2=\epsilon_1`$.
+The multiplet at $\epsilon_1$ has spin at least one, so it contains at least
+three states and also appears in sector zero. This proves the claimed lower
+bound on the multiplicity at the gap.
+
+[spin-two]: https://github.com/yuand17/Computer-Assisted-Proof-of-Spin-2-Haldane-Conjecture
