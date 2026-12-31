@@ -253,6 +253,16 @@ defects are bounded by $2A(n_0,\beta_0)$ and $2A(2n_0,\beta_0)$ respectively,
 using $1-(1+z)^{-2}\le2z$ for $z\ge0$. The ordinary two-purity doubling criterion
 then covers every even $L\ge n_0$.
 
+On the grid of 81 lengths and 65 inverse temperatures, the two computed
+excess bounds were about $2.12016\times10^{-258}$ and
+$4.24032\times10^{-258}$. The checker compares twice each unrounded
+upper endpoint with its respective defect bound, $10^{-257}$ and
+$2\times10^{-257}$. For these inputs the core interval recurrence gives
+more than $0.3502176$. The exact rational chain uses two steps with
+upward rounding to multiples of $10^{-1100}$, then the uniform tail
+estimate. It gives a strict lower bound of $0.350132111$. The extra
+digits in the rounding grid let the second squaring retain information.
+
 For adjacent grid lengths $l,h$ up to $n_0$ and even $l\le L\le h$,
 
 ```math
@@ -378,6 +388,17 @@ states can all be taken at momentum $\pi$.
 [spin-two]: https://github.com/yuand17/Computer-Assisted-Proof-of-Spin-2-Haldane-Conjecture
 
 ## 7. A band of finite-ring variational states
+
+For background on momentum eigenstates built from one tensor insertion, see
+[Variational matrix product ansatz for dispersion relations](https://arxiv.org/abs/1103.2286).
+The optional search in `scripts/magnon.jl` starts with the 40-dimensional
+ground-state tensor. It fits a generator of virtual spin rotations by least
+squares, changes to its charge basis and keeps 24 directions using the left
+and right transfer fixed points. It then solves a generalized eigenvalue
+problem for a **single real** insertion at $\pi+0.065$. This proposal uses
+an infinite environment, summing translated overlaps by a resolvent.
+After rounding to dyadic numbers, we reuse the same tensor at all momenta.
+Each energy used in the proof is recomputed on the actual finite ring.
 
 The trial tensors are inputs. Here is everything we require of them. In the
 physical basis with $m=1,0,-1$ take real matrices $A^m,B^m$ of size 24, with

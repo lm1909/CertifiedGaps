@@ -50,7 +50,7 @@ spin-1 dimerized Heisenberg and XXZ chains, where it is the weak pair.
 
 | Model | Points | Largest certified gap | Lengths | Directory |
 |---|---:|---|---|---|
-| Spin-1 Heisenberg chain | 5 | $0.1501$ | even $L \ge 2$ | [`code/models/blbq_all_even`](code/models/blbq_all_even/), [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/), [`code/models/spin1`](code/models/spin1/) |
+| Spin-1 Heisenberg chain | 5 | $0.35$ | even $L \ge 2$ | [trials][s1p], [lift][s1l], [spin1][s1] |
 | Spin-1 Heisenberg open chain | 1 | $0.0058$, at $h = 3/5$ | odd $n \ge 1921$ | [`code/lean/.../OpenChain.lean`](code/lean/CertifiedGaps/Heisenberg/OpenChain.lean) |
 | Transverse- and longitudinal-field Ising chain | 36 | $4.5202$, at $g = 3/4, h = 1$ | even $L \ge 6$ | [`code/models/tfim_longitudinal`](code/models/tfim_longitudinal/) |
 | Transverse-field Ising chain (free fermions, $h = 0$) | 3 | $1.9189$, at $g = 2$ | even $L \ge 128$ (at $g = 2$) | [`code/models/tfim_free_fermions`](code/models/tfim_free_fermions/) |
@@ -92,6 +92,10 @@ spin-1 dimerized Heisenberg and XXZ chains, where it is the weak pair.
 | Frustrated two-leg spin-½ XXZ ladder | 25 | $1.9839$, at $J_\times = 1, \Delta = 2, J_\perp = 5/2$ | even $L \ge 4$ rungs | [`code/models/frustrated_xxz_ladder`](code/models/frustrated_xxz_ladder/) |
 | Spin-½ XYZ chain in a staggered field | 12 | $1.7348$, at $J_x = 1, J_y = 1/2, J_z = 3, h = 1/2$ | even $L \ge 6$ | [`code/models/xyz_staggered_field`](code/models/xyz_staggered_field/) |
 | Kondo necklace (spin-½ chain with a local moment on every site) | 15 | $1.9519$, at $D = 0, J = 4$ | even $L \ge 4$ cells ($L \ge 8$ at weak coupling) | [`code/models/kondo_necklace`](code/models/kondo_necklace/) |
+
+[s1p]: code/models/spin1_excitations/
+[s1l]: code/models/blbq_lifted_seed/
+[s1]: code/models/spin1/
 
 The following genuinely two-dimensional result uses verified Julia seed arithmetic and the
 three-direction theorem in the [2+1 dimensional note](paper/thermal-mpo-gap-2plus1d.tex).

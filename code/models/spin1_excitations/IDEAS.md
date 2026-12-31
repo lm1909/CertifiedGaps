@@ -35,4 +35,25 @@ ordinary two-purity doubling criterion at the resulting seed.
 
 ## Outcome
 
-Investigation in progress. No improved bound claimed here yet.
+The three routes combine to give a computer-certified gap of at least
+$0.35$ for the periodic unit-exchange chain at every even length from two.
+The [proof](METHOD.md) uses only even spatial moments, through 16 sites.
+At inverse temperature $29/2$ a filter bounds the leading eigenvalue
+in the shifted first sector by $1.0002506$. This step uses partial spectra
+of just 27 additional blocks at length 16.
+
+The useful trial was a translated charged tensor insertion with bond
+dimension 24. A variational energy alone does not determine the gap.
+Instead, distinct momentum pairs account for states outside the lowest
+triplet. The checker subtracts their guaranteed weight on direct time
+moves, with an allowance for the power sum at the new temperature.
+Using a whole dispersion curve from an infinite system would have left
+an uncontrolled finite-size error.
+
+The spatial multiplicity route succeeded through a different Trotter
+approximation. One strand of each spin interacts to the left, the other
+to the right, and projection between layers recovers spin one. The
+rotated network admits the stable polynomial argument after squaring its
+transfer matrix. This provides a factor of three on spatial moves as well.
+The resulting comparison leads to the seed $(8200,1685)$ without
+diagonalization on either seed ring.
