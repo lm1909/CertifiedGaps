@@ -61,8 +61,11 @@ julia --project=code/julia code/models/spin1_excitations/check.jl --full
 julia --project=code/julia code/models/spin1_excitations/test/runtests.jl
 ```
 
-Generation took 195 s on a shared aarch64 machine with Julia 1.12.7 and correctly
-rounded interval functions, including queue time.
+Measured wall times on a shared aarch64 machine with Julia 1.12.7 and correctly
+rounded interval functions, including queue time, were 195 s for generation,
+90 s for checking, 793 s for full spectral replay and 50 s for the tests.
+Generating the 16-site levels separately took 277 s. The optional variational
+search took 71 s.
 
 ## What is rigorous
 
