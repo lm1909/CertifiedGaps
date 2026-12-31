@@ -8,6 +8,7 @@ const B = S.BLBQLiftedSeed
 const Q = S.Q
 const M = S.Momenta
 include("momenta.jl")
+include("spatial.jl")
 
 @testset "power sums with an excited multiplet" begin
     # Exhaust both sides of the minimum of c^r + (X-c)^r / m^(r-1), including
@@ -33,6 +34,8 @@ end
         l = B.TwistedRings.full_levels(n, c, 1)
         @test sum(b.multiplicity * count(x -> abs(x - e - gap) < 1e-8, b.center)
             for b in l) == 3
+        # The three reserved states must be at pi for the momentum accounting.
+        @test all(b -> b.m == n ÷ 2 || all(x -> abs(x - e - gap) > 1e-8, b.center), l)
     end
 end
 
@@ -48,6 +51,16 @@ end
         bound = C.ball(cap)^r + C.tail(s - 1, C.ball(cap - 1) + credit, r, 3) +
             2 * C.ball(b // 10)^r
         @test inf(exact) <= sup(bound)
+    end
+    # Exact equality at the boundary g = d*S/4, and with a nontrivial
+    # subtraction that leaves exactly three excited weights to lift.
+    for (g, u, b) in ((1, 1, 0), (1, 1//2, 3//8), (3//2, 1//2, 1//4))
+        s = g + 3u + 2b
+        z = C.ball(g - 1) + 2 * C.ball(b)
+        lifted = C.ball(g)^2 + C.tail(s - 1, z, 2, 3) + 2 * C.ball(b)^2
+        exact = g^2 + 3u^2 + 2b^2
+        @test inf(lifted) <= exact <= sup(lifted)
+        @test radius(lifted) < 1e-50
     end
 end
 

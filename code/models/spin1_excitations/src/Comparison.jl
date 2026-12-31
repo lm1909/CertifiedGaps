@@ -8,12 +8,12 @@ using IntervalArithmetic
 using CertifiedGaps.ExactArithmetic: RationalBig as Q
 
 const START = 40
-const N = 8210
-const SEED = 4104
-const BETA = 900
+const N = 16402
+const SEED = 8200
+const BETA = 1685
 const BASE = Q(29, 2)
 const SHIFT = Q(14014839, 10^7)
-const DEFECTS = (Q(3, big(10)^133), Q(6, big(10)^133))
+const DEFECTS = (Q(1, big(10)^257), Q(2, big(10)^257))
 
 # Use half units in time and even lengths in space. Include both seed lengths explicitly.
 function mesh(a, b, extra...)
@@ -27,10 +27,9 @@ end
 const LENGTHS = 2 .* mesh(START ÷ 2, N ÷ 2, SEED ÷ 2, SEED)
 const TIMES = mesh(Int(2BASE), 3600, 2BETA) .// 2
 const M, K = length(LENGTHS), length(TIMES)
-const Step = Tuple{Int,Int}
 
 # If an earlier sum is ≤ 1+a and each weight ≤ 1+c, its r-th power sum is at most
-# 1+expm1(r log1p(c)) + m (max(0,a-c)/m)^r. Only the time direction uses m=3.
+# 1+expm1(r log1p(c)) + m (max(0,a-c)/m)^r. Sections 6 and 8 give m=3 in both directions.
 function propose_steps(base, band, x, y)
     steps = fill((0, 0), M, K)
     a = fill(Inf, M, K)
@@ -52,7 +51,7 @@ function propose_steps(base, band, x, y)
         for h in 1:i-1
             l = LENGTHS[h]
             residual = max(0.0, a[h, j] - expm1(l * b * y[j]))
-            z = c + residual^(n / l)
+            z = c + 3 * (residual / 3)^(n / l)
             if z < a[i, j]
                 a[i, j], steps[i, j] = z, (h, j)
             end
@@ -68,7 +67,7 @@ function search(base, band)
     x[end] = 0.0
     y = fill(x[end-1], K)
     area = LENGTHS * transpose(Float64.(TIMES))
-    for _ in 1:300
+    for _ in 1:600
         a, _ = propose_steps(base, band, x, y)
         rates = slack .* log1p.(a) ./ area
         xx = min.(x, vec(minimum(rates; dims = 2)))
@@ -106,9 +105,9 @@ function verify(base, band, x, y, steps)
         n, b = LENGTHS[i], TIMES[j]
         h, k = steps[i, j]
         if h == i && 1 <= k < j
-            rate, r, m = x[i], b / TIMES[k], 3
+            rate, r = x[i], b / TIMES[k]
         elseif k == j && 1 <= h < i
-            rate, r, m = y[j], n // LENGTHS[h], 1
+            rate, r = y[j], n // LENGTHS[h]
         else
             error("invalid predecessor at ($n,$b)")
         end
@@ -117,7 +116,7 @@ function verify(base, band, x, y, steps)
         # The same virtual weights raised to r must be added back at the new time.
         k == 1 && (c += band[i, 1])
         extra = k == 1 ? band[i, j] : ball(0)
-        a[i, j] = sup(offset(rate, n, b) + tail(a[h, k], c, r, m) + extra)
+        a[i, j] = sup(offset(rate, n, b) + tail(a[h, k], c, r, 3) + extra)
     end
     # After removing a hypothetical common excess, every pressure attaining it would
     # have to lie strictly below its own cap. The last thermal cap is exact by definition.

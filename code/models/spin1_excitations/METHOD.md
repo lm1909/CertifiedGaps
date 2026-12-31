@@ -18,7 +18,9 @@ periodic spin-1 Heisenberg ring. Use only even lengths. We need two facts.
    suffices that these traces are limits of such sums on every finite list of lengths.
    This follows from the reflection-positive transfer construction in
    [the paper](../../../paper/sections/main.tex), `eq:core-gram`. Take square roots
-   of the eigenvalues of the two-site transfer matrix. In particular
+   of the eigenvalues of the two-site transfer matrix. Section 8 gives a specific
+   approximating sequence in which the second weight occurs at least three times.
+   In particular
    $\log Z_n(t)/n$ is nonincreasing in $n$ by power-sum monotonicity.
 2. For fixed $n$, $Z_n(t)$ is a power sum in $t$. The largest weight is simple and
    the next largest has multiplicity at least three. This uses
@@ -30,7 +32,7 @@ periodic spin-1 Heisenberg ring. Use only even lengths. We need two facts.
 
 Both facts persist under any shift by a constant per site. The limit as $t$ tends to
 infinity in the spatial monotonicity inequality, after division by $t$, gives
-$E_n/n\le E_N/N$ for $n\le N$. Fix $N=8210$, set $a=-E_N/N$, and write
+$E_n/n\le E_N/N$ for $n\le N$. Fix $N=16402$, set $a=-E_N/N$, and write
 
 ```math
 F(n,t)=e^{-ant} Z_n(t),\qquad
@@ -103,7 +105,7 @@ and bond insertion $E_h$ of Section 4 in the linked method, the expectation of
 $H_N+sN$ in the unnormalized trial state divided by $N$ is
 
 ```math
-\mathrm{Tr}\left(E^8(E_h+sE^2)E^8 E^{8192}\right).
+\mathrm{Tr}\left(E^8(E_h+sE^2)E^8 E^{16384}\right).
 ```
 
 A strictly negative upper bound proves the state is nonzero and the energy test
@@ -141,7 +143,7 @@ $f(g)=g^r+m^{1-r}(S-g)^r$. This function increases on $[S/(m+1),S]$.
 If $g<S/(m+1)$, use $\sum_i w_i^r\le S g^{r-1}\le f(S/(m+1))$, the minimum of
 $f$. This last case is important when an upper bound on the mass is loose.
 
-Apply the inequality with $m=3$ in time and $m=1$ in space. For the limiting
+Apply the inequality with $m=3$ in both time and space. For the limiting
 transfer construction, use the actual mass and the cap given by the $N$-site
 moment of the approximant, then pass to the limit by continuity. The right side
 is nondecreasing in $S$. Any larger cap also works by applying the same argument
@@ -203,7 +205,7 @@ increasing time, then increasing length. Each step uses one earlier entry.
 | Move | Earlier entry | Exponent $r$ | Cap $C$ there | $m$ |
 |---|---|---|---|---|
 | Time | $(n,u)$ with $u<t$ | $t/u$ | $e^{nu x_n}$ | 3 |
-| Space | $(l,t)$ with $l<n$ | $n/l$ | $e^{lt y_t}$ | 1 |
+| Space | $(l,t)$ with $l<n$ | $n/l$ | $e^{lt y_t}$ | 3 |
 
 If the earlier excess bound is $A'$, Section 3 permits
 $A(n,t)=C^r-1+m^{1-r}(A'-(C-1))_+^r$, rounded up. This remains valid even when
@@ -245,7 +247,7 @@ infinite sequence of estimates.
 
 ## 5. From the rectangle to all even lengths
 
-At $n_0=4104$, $\beta_0=900$, the numerators of both purities in the shifted
+At $n_0=8200$, $\beta_0=1685$, the numerators of both purities in the shifted
 normalization are at least one, since $2n_0\le N$. Thus the spatial and thermal
 defects are bounded by $2A(n_0,\beta_0)$ and $2A(2n_0,\beta_0)$ respectively,
 using $1-(1+z)^{-2}\le2z$ for $z\ge0$. The ordinary two-purity doubling criterion
@@ -259,14 +261,14 @@ For adjacent grid lengths $l,h$ up to $n_0$ and even $l\le L\le h$,
 
 The left side counts the ground state and triplet, the right uses power-sum
 monotonicity. For each pair the checker finds a grid time making the right side
-strictly less than $1+3e^{-t/3}$. This covers $40\le L\le4104$.
+strictly less than $1+3e^{-7t/20}$. This covers $40\le L\le8200$.
 For even $10\le L\le38$ it uses $u=11$ and checks
 
 ```math
 1+3e^{-u\Delta_L}
 \le e^{u E_L} Z_L(u)
 \le e^{u(E_{\rm trial}(L)+\kappa L)} U_L(u)
-<1+3e^{-u/3}
+<1+3e^{-7u/20}
 ```
 
 using the [short-ring trial contractions](../blbq_all_even/README.md).
@@ -368,7 +370,7 @@ bound on the multiplicity at the gap.
 **Momentum.** The translation permutes configurations in sector one and
 commutes with the signed Hamiltonian. By uniqueness and positivity, the
 signed sector ground vector is translation invariant. Undoing the sign
-gives translation eigenvalue $-1$: a one-site translation exchanges the
+gives translation eigenvalue $-1$. A one-site translation exchanges the
 sublattices and the total up-strand count is $n+1$, odd for these rings.
 Translations commute with global spin rotations, so the three reserved
 states can all be taken at momentum $\pi$.
@@ -482,3 +484,117 @@ $\gamma_j=ju_*/(1-ju_*)$, $u_*=2^{-53}$ and
 $\mathrm{TINY}=2^{-1021}$. These bounds allow any summation order
 and fused multiply-add with binary64 rounding to nearest and gradual
 underflow. Final Fourier sums, cosine values and divisions use intervals.
+
+## 8. Triplet counting in the spatial direction
+
+Here is a Trotter approximation in which the first subleading **absolute**
+transfer eigenvalue also has multiplicity at least three. This gives the
+factor three on spatial moves in Section 4. We need the property at finite
+Trotter number only. We never infer a transfer multiplicity from numerical
+eigenvalues or exchange limits in length and time.
+
+### Rotating the strand network
+
+Fix even $n$ and write $b$ for the number of time slices. Use the two
+spin-$1/2$ strands of Section 6, called left and right at each site.
+Let $\Pi$ project onto the symmetric pair at each site. In a layer, couple
+the right strand of each site to the left strand of the next. All $n$
+strand bonds are disjoint. Write $V$ for the sum of their spin-$1/2$
+Heisenberg interactions. Each strand spin compresses to half the physical
+spin by symmetry, so on the physical space $\Pi V\Pi=H_n/4$.
+Consequently
+
+```math
+Z_n(t)=\lim_{b\to\infty}
+\mathrm{Tr}\left[(\Pi e^{-4tV/b})^b\right].
+```
+
+Indeed insert $\Pi$ on the right of each exponential as well by cyclicity
+and idempotence. The compressed factor is $I-tH_n/b+O(b^{-2})$ in fixed
+finite dimension. The trace on the complement vanishes.
+
+After the sign of Section 6, a strand bond gate is
+$e^{-t/b}(I+cJ)$, where $c=(e^{4t/b}-1)/2>0$ and
+$J=(|01\rangle+|10\rangle)(\langle01|+\langle10|)$.
+The on-site symmetrizer is $(I+R)/2$ for the two-bit swap $R$.
+In one slice denote the before and after bits on the right strand of one
+site by $u,x$ and those on the left strand of the next site by $v,y$.
+For propagation to the right, index the input of the bond by $(1-x,u)$
+and the output by $(y,1-v)$. Its matrix, apart from the scalar, becomes
+
+```math
+K_0=J+cI .
+```
+
+In fact the two equalities $x=u,y=v$ require a mixed pair of bits at
+both ends. The other term requires $x+y=u+v=1$, which identifies input
+and output. The site between two such bonds acts across time. Now
+$y,x$ are the left and right **after** bits on that site and $v,u$ the
+left and right **before** bits of the next slice. Its horizontal input
+is $(y,1-v)$ and output $(1-x,u)$. The equalities $y=v,x=u$ again give
+$J$, and $y=u,x=v$ give the swap. Thus its matrix is
+
+```math
+W_0=(J+R)/2=(I+J)R/2 .
+```
+
+Let $K$ be the product of $K_0$ on the $b$ disjoint pairs of bits
+within slices, and $W$ the product of $W_0$ on the other matching,
+pairing each after bit with the before bit of the next slice, cyclically.
+Both are real symmetric, and $K$ is positive definite. Horizontal
+contraction gives
+
+```math
+\mathrm{Tr}\left[(\Pi e^{-4tV/b})^b\right]
+=e^{-nt}\mathrm{Tr}[(KW)^n]
+=e^{-nt}\mathrm{Tr}[T^n],\qquad T=K^{1/2} W K^{1/2}.
+```
+
+The second equality is similarity. $W$ need not be positive semidefinite.
+For even lengths we can use $T^2$ and the exponent $n/2$.
+
+### Spin symmetry, positivity and stability
+
+The $2b$ bits conserve occupation. The positive square root of each
+$K_0$ is $\sqrt c\,I+(\sqrt{c+2}-\sqrt c)J/2$ since $J^2=2J$.
+Thus $T$ has nonnegative entries and positive diagonal. Within any
+occupation sector its graph is connected, since either matching can swap
+unequal bits with the other factors staying diagonal. This applies also
+to $T^2$. The symbol of $T$ is stable by Section 6. Indeed, positive
+combinations $aI+dJ$ with $a,d>0$ are its stable heat gates, and
+$W_0$ additionally permutes inputs. Tensor products multiply symbols on
+disjoint variables and composition preserves stability.
+
+To recover spin symmetry, conjugate by $D$, the sign of the occupation
+of alternate bits around the time circle. On either matching $J$ becomes
+twice the singlet projector. The simultaneous swap of all pairs of the
+second matching picks up $(-1)^p$ on total occupation $p$, since it
+exchanges the two sublattices. Hence $DTD=(-1)^p U$, where $U$ commutes
+with global spin rotations. Its factors involve only singlet projectors,
+identities and ordinary swaps. As $U$ conserves occupation, $DT^2D=U^2$
+commutes with these rotations too.
+
+### Multiplicity
+
+Apply the neighboring-subset argument of Section 6 to $D_r=(T^2)^r$
+for positive integers $r$. These matrices are positive semidefinite,
+entrywise nonnegative and have stable symbols. Perron-Frobenius in
+occupation $b$ and overlap with a signed product of singlets show that
+the top eigenvalue of $T^2$ is simple, just as in Section 6.
+Write $\lambda_m$ for the largest eigenvalue of $T^2$ at occupation
+$b+m$, and $\lambda_{0,2}$ for the second at occupation $b$.
+The same nonzero minor of the top two sector-zero vectors gives, for some
+constant $c_*>0$ independent of $r$,
+
+```math
+c_*(\lambda_0\lambda_{0,2})^r
+\le 2\left(\lambda_0\sqrt{\lambda_1\lambda_{-1}}\right)^r .
+```
+
+Taking roots of order $r$ gives $\lambda_{0,2}\le\lambda_1$ by spin symmetry.
+Conversely an eigenvector at $\lambda_1$ in sector one belongs to a
+multiplet containing a sector-zero state orthogonal to the ground
+singlet. Thus equality holds. Since every multiplet contains a
+sector-zero state, the second eigenvalue overall occurs at least three
+times. The spatial inequality now follows by applying Section 3 to the
+finite power sums of $T^2$ and passing to the limit at fixed lengths.

@@ -11,8 +11,8 @@ using IntervalArithmetic, KrylovKit
 const MODEL = dirname(@__DIR__)
 const CERTIFICATE = joinpath(MODEL, "results", "certificate.json")
 const POINT = "theta_0"
-const CLAIM = Q(1, 3)
-const LONG = 8192
+const CLAIM = Q(7, 20)
+const LONG = 16384
 const PAD = 8
 
 include(joinpath(MODEL, "..", "blbq_all_even", "src", "BLBQAllEven.jl"))
@@ -154,7 +154,7 @@ end
 function chain_bound()
     bound = certified_gap_bound(DEFECTS..., Q(BETA)).bound
     !isnothing(bound) && Q(bound) >= CLAIM || error("interval bound fails")
-    chain = rational_gap_chain(DEFECTS..., SEED, Q(BETA); steps = 2)
+    chain = rational_gap_chain(DEFECTS..., SEED, Q(BETA); steps = 2, grid = big(10)^1100)
     q = parse_rational(chain["gap_strict_lower"])
     q > CLAIM || error("rational chain fails")
     println("interval bound $bound, rational chain > $q")
@@ -175,8 +175,9 @@ function fields(x, y, q)
         "seed" => Dict("n0" => string(SEED), "beta0" => string(BETA),
             "eps_s" => string(DEFECTS[1]), "eps_t" => string(DEFECTS[2])),
         "gap_lower_bound" => string(CLAIM),
-        "interval_bound_decimal" => string(CLAIM),
-        "chain" => Dict("steps" => "2", "gap_strict_lower" => string(q)),
+        "interval_bound_decimal" => "0.35",
+        "chain" => Dict("steps" => "2", "grid" => string(big(10)^1100),
+            "gap_strict_lower" => string(q)),
         "end_ring" => Dict("length" => string(N), "shift" => string(SHIFT)),
         "length_grid" => string.(LENGTHS), "beta_grid" => string.(TIMES),
         "thermal_rates" => string.(x), "spatial_rates" => string.(y),
